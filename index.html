@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0a192f" />
   <title>لعبة المافيا والمهام</title>
   <link rel="manifest" href="manifest.json" />
-  <link id="dynamicFavicon" rel="icon" type="image/svg+xml" href="" />
-  <link id="dynamicAppleIcon" rel="apple-touch-icon" href="" />
+  <link rel="icon" type="image/jpeg" href="icon.jpg" />
+  <link rel="apple-touch-icon" href="icon.jpg" />
   <style>
     * {
       box-sizing: border-box;
@@ -288,7 +288,7 @@
         <button type="button" id="musicMuteBtn" class="secondary">إيقاف / تشغيل الموسيقى</button>
 
         <div class="toggle-row" style="margin-top: 12px;">
-          <span>أصوات الضغط (النقر على الأزرار)</span>
+          <span>أصوات الضغط (النقر على الأزرار - بدون صوت بالليل)</span>
           <button type="button" id="clickSoundToggle" class="toggle-btn success">شغال</button>
         </div>
       </div>
@@ -451,26 +451,12 @@
   </div>
 
   <script>
-    // --- توليد صور فنية تلقائية بالـ SVG مدمجة داخل index.html ---
+    // --- صور خلفية فنية مدمجة لتعمل عند تفعيل صور الخلفية مع ألوان المرحلة ---
     function createGeneratedArtworkDataUrl(kind, hexColor) {
       const safeHex = hexColor || "#194878";
       let svg = "";
 
-      if (kind === "icon") {
-        svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
-          <defs>
-            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#0f172a"/>
-              <stop offset="100%" stop-color="#38bdf8"/>
-            </linearGradient>
-          </defs>
-          <rect width="256" height="256" rx="56" fill="url(#g)"/>
-          <circle cx="128" cy="112" r="46" fill="#f8fafc" opacity="0.92"/>
-          <path d="M56 212c10-38 42-56 72-56s62 18 72 56" fill="#f8fafc" opacity="0.92"/>
-          <circle cx="192" cy="66" r="24" fill="#ef4444"/>
-          <text x="192" y="73" text-anchor="middle" fill="#fff" font-size="22" font-weight="bold">M</text>
-        </svg>`;
-      } else if (kind === "night") {
+      if (kind === "night") {
         svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
           <rect width="800" height="600" fill="${safeHex}"/>
           <circle cx="620" cy="135" r="54" fill="#fef08a" opacity="0.85"/>
@@ -502,15 +488,11 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
-    const iconUrl = createGeneratedArtworkDataUrl("icon", "#38bdf8");
-    document.getElementById("dynamicFavicon").href = iconUrl;
-    document.getElementById("dynamicAppleIcon").href = iconUrl;
-
-    // --- نظام الموسيقى الخاصة لكل مرحلة + أصوات الضغط (ملفات MP3 + توليد صوتي بديل فوري) ---
+    // --- نظام الموسيقى الخاصة لكل مرحلة + أصوات الضغط (إلغاء صوت الأزرار بالكامل في الليل) ---
     let musicMuted = false;
     let musicVolume = 0.8;
     let clickSoundEnabled = true;
-    let currentMusicMode = "day";
+    let currentMusicMode = "day"; // "night" | "day" | "vote"
     let audioCtx = null;
     let synthLoopTimer = null;
 
@@ -544,6 +526,8 @@
     }
 
     function playSynthClick() {
+      // في الليل لا يوجد أي صوت أزرار نهائياً
+      if (currentMusicMode === "night") return;
       if (!clickSoundEnabled || musicMuted || musicVolume <= 0) return;
       const ctx = ensureAudioContext();
       if (!ctx) return;
@@ -575,10 +559,11 @@
 
     function startSynthMusicLoop(mode) {
       stopSynthMusicLoop();
+      // في الليل نعتمد على أغنية night.mp3 فقط ولا نولد نغمات اصطناعية
+      if (mode === "night") return;
       if (musicMuted || musicVolume <= 0) return;
 
       const patterns = {
-        night: { notes: [146.83, 174.61, 196.0, 164.81], interval: 900, type: "sine", baseGain: 0.045 },
         day: { notes: [261.63, 329.63, 392.0, 329.63], interval: 650, type: "triangle", baseGain: 0.04 },
         vote: { notes: [220.0, 233.08, 220.0, 196.0], interval: 520, type: "sawtooth", baseGain: 0.035 }
       };
@@ -587,7 +572,7 @@
       let step = 0;
 
       const triggerNote = () => {
-        if (musicMuted || musicVolume <= 0) return;
+        if (currentMusicMode === "night" || musicMuted || musicVolume <= 0) return;
         const ctx = ensureAudioContext();
         if (!ctx || ctx.state !== "running") return;
         try {
@@ -615,7 +600,7 @@
     }
 
     const modeArabicNames = {
-      night: "الليل",
+      night: "الليل (أغنية الليل فقط)",
       day: "الصباح والنهار",
       vote: "التصويت"
     };
@@ -636,9 +621,10 @@
         track.volume = musicVolume;
         track.muted = effectiveMuted;
       });
+      const blockClick = (!clickSoundEnabled || currentMusicMode === "night");
       clickTrack.volume = Math.max(0.2, Math.min(1, musicVolume || 0.8));
-      clickTrack.muted = !clickSoundEnabled;
-      if (effectiveMuted) {
+      clickTrack.muted = blockClick;
+      if (effectiveMuted || currentMusicMode === "night") {
         stopSynthMusicLoop();
       }
       updateStatusLabel();
@@ -661,6 +647,14 @@
       }
 
       const targetTrack = phaseTracks[mode];
+      if (mode === "night") {
+        stopSynthMusicLoop();
+        if (targetTrack && targetTrack.paused) {
+          targetTrack.play().catch(() => {});
+        }
+        return;
+      }
+
       if (targetTrack && targetTrack.readyState >= 2) {
         stopSynthMusicLoop();
         if (targetTrack.paused) {
@@ -677,6 +671,7 @@
     }
 
     function playClickSound() {
+      if (currentMusicMode === "night") return;
       if (!clickSoundEnabled) return;
       if (clickTrack && clickTrack.readyState >= 2) {
         try {
