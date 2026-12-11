@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#0a192f" />
-  <title>لعبة المافيا والزومبي</title>
+  <title>لعبة المافيا والزومبي والمستذئب</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
   <link rel="apple-touch-icon" href="icon.jpg" />
@@ -274,7 +274,7 @@
       <button type="button" id="quickMusicBtn" class="mini-btn">🎵 الموسيقى: <span id="quickMusicLabel">80%</span></button>
       <button type="button" id="openSettingsBtn" class="mini-btn">⚙️ الإعدادات</button>
     </div>
-    <div class="music-status" id="musicModeStatus">موسيقى المرحلة: الصباح والنهار</div>
+    <div class="music-status" id="musicModeStatus">موسيقى المرحلة: المقدمة والوظائف والأسماء</div>
 
     <!-- شاشة الإعدادات -->
     <div id="settingsScreen" class="hidden">
@@ -284,10 +284,30 @@
       <div class="box">
         <h3>الموسيقى الخاصة وأصوات الضغط</h3>
         <div class="input-group">
-          <label for="musicSlider">مستوى موسيقى المراحل (ليل / صباح / تصويت): <strong id="musicValueText">80%</strong></label>
+          <label for="musicSlider">مستوى موسيقى المراحل: <strong id="musicValueText">80%</strong></label>
           <input type="range" id="musicSlider" min="0" max="100" step="5" value="80" />
         </div>
         <button type="button" id="musicMuteBtn" class="secondary">إيقاف / تشغيل الموسيقى</button>
+
+        <div class="input-group" style="margin-top: 12px;">
+          <label>أغنية المقدمة والوظائف والأسماء</label>
+          <div class="grid-2" id="startTrackChoices"></div>
+        </div>
+
+        <div class="input-group">
+          <label>أغنية المساء والليل</label>
+          <div class="grid-2" id="nightTrackChoices"></div>
+        </div>
+
+        <div class="input-group">
+          <label>أغنية الصباح والنهار</label>
+          <div class="grid-2" id="dayTrackChoices"></div>
+        </div>
+
+        <div class="input-group">
+          <label>أغنية التصويت</label>
+          <div class="grid-2" id="voteTrackChoices"></div>
+        </div>
 
         <div class="toggle-row" style="margin-top: 12px;">
           <span>أصوات الضغط (النقر على الأزرار - بدون صوت بالليل)</span>
@@ -324,14 +344,15 @@
     <!-- 1. اختيار طور اللعب وعدد اللاعبين والأدوار والوقت -->
     <div id="countScreen">
       <div class="center"><span class="sub-pill">إعدادات الجولة</span></div>
-      <h1>لعبة المافيا والزومبي</h1>
+      <h1>لعبة المافيا والزومبي والمستذئب</h1>
       <p class="center">اختر طور اللعب، عدد اللاعبين (من 4 إلى 12)، الأدوار، ومدة النقاش.</p>
 
       <div class="input-group">
         <label>طور اللعب</label>
-        <div class="grid-2" id="gameModeButtons" style="margin-bottom: 8px;">
+        <div class="grid-counts" id="gameModeButtons" style="margin-bottom: 8px;">
           <button type="button" class="count-btn selected" data-mode="standard">الطور العادي</button>
-          <button type="button" class="count-btn" data-mode="zombie">طور الزومبي الخاص</button>
+          <button type="button" class="count-btn" data-mode="zombie">طور الزومبي</button>
+          <button type="button" class="count-btn" data-mode="werewolf">طور المستذئب</button>
         </div>
         <div id="modeHintBox" class="alert-box"></div>
       </div>
@@ -358,7 +379,7 @@
             <button type="button" id="toggleZombie" class="toggle-btn secondary">مطفأ</button>
           </div>
           <div class="toggle-row">
-            <span>الجاسوس (فريق المافيا - يبحث عن المافيا ويمكن أن يتحول لزومبي)</span>
+            <span>الجاسوس (يبحث عن المافيا ولا يعرفهم من البداية ويمكن أن يتحول لزومبي)</span>
             <button type="button" id="toggleSpy" class="toggle-btn secondary">مطفأ</button>
           </div>
           <div class="toggle-row">
@@ -399,6 +420,20 @@
         <h3>طور الزومبي الخاص</h3>
         <p>• جميع اللاعبين مواطنون ما عدا <strong>زومبي واحد</strong> يحوّل اللاعبين بالليل، و<strong>محلل دم واحد</strong> يحلل الدم كل ليلة لمعرفة من هو الزومبي ومن لا.</p>
         <p>• محلل الدم يساعد المواطنين في كشف الزومبي، ويمكن للاعبين الانتحال والنقاش والتصويت لطرد الزومبي.</p>
+      </div>
+
+      <div id="werewolfModeBlock" class="box hidden">
+        <h3>طور المستذئب</h3>
+        <div class="input-group">
+          <label>عدد المستذئبين (من 1 إلى 3)</label>
+          <div class="grid-counts" id="werewolfCountButtons" style="margin-bottom: 6px;">
+            <button type="button" class="count-btn selected" data-ww="1">1 مستذئب</button>
+            <button type="button" class="count-btn" data-ww="2">2 مستذئب</button>
+            <button type="button" class="count-btn" data-ww="3">3 مستذئب</button>
+          </div>
+        </div>
+        <p>• يحتوي الطور على وظيفتين فقط: <strong>المستذئب</strong> و<strong>القرويون</strong> (الباقي جميعاً).</p>
+        <p>• المستذئب شخص غير معروف من هو؛ كل ليلة يأكل لاعباً واحداً، وفي اليوم الثاني يظهر: <strong>تم أكل اللاعب فلان</strong> والباقون يبحثون عن المستذئب.</p>
       </div>
 
       <div class="input-group">
@@ -453,11 +488,11 @@
       <div id="nightActionBox" class="box hidden"></div>
 
       <div id="citizenWaitBox" class="box hidden">
-        <p class="center">أنت <strong>مواطن</strong> ولا تملك قدرة ليلية.</p>
+        <p class="center" id="citizenWaitLabel">أنت <strong>مواطن</strong> ولا تملك قدرة ليلية.</p>
         <div class="timer" id="citizenCountdown">3</div>
       </div>
 
-      <button type="button" id="nextNightPlayerBtn" class="secondary hidden">تم</button>
+      <button type="button" id="nextNightPlayerBtn" class="secondary hidden">التالي</button>
     </div>
 
     <!-- 5. شاشة الصباح وتقارير الليل -->
@@ -532,18 +567,45 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
-    // --- نظام الموسيقى الخاصة لكل مرحلة + إلغاء صوت الأزرار في الليل ---
+    // --- نظام الموسيقى الخاصة لكل مرحلة + اختيار بين أغنيتين لكل مرحلة ---
     let musicMuted = false;
     let musicVolume = 0.8;
     let clickSoundEnabled = true;
-    let currentMusicMode = "day";
+    let currentMusicMode = "start";
     let audioCtx = null;
     let synthLoopTimer = null;
 
+    const selectedTracks = {
+      start: "start.mp3",
+      night: "night.mp3",
+      day: "day.mp3",
+      vote: "vote.mp3"
+    };
+
+    const trackChoicesByPhase = {
+      start: [
+        { label: "start.mp3", file: "start.mp3" },
+        { label: "start2.mp3", file: "start2.mp3" }
+      ],
+      night: [
+        { label: "night.mp3", file: "night.mp3" },
+        { label: "night2.mp3", file: "night2.mp3" }
+      ],
+      day: [
+        { label: "day.mp3", file: "day.mp3" },
+        { label: "day2.mp3", file: "day2.mp3" }
+      ],
+      vote: [
+        { label: "vote.mp3", file: "vote.mp3" },
+        { label: "vote2.mp3", file: "vote2.mp3" }
+      ]
+    };
+
     const phaseTracks = {
-      night: new Audio("night.mp3"),
-      day: new Audio("day.mp3"),
-      vote: new Audio("vote.mp3")
+      start: new Audio(selectedTracks.start),
+      night: new Audio(selectedTracks.night),
+      day: new Audio(selectedTracks.day),
+      vote: new Audio(selectedTracks.vote)
     };
 
     Object.values(phaseTracks).forEach(track => {
@@ -606,6 +668,7 @@
       if (musicMuted || musicVolume <= 0) return;
 
       const patterns = {
+        start: { notes: [293.66, 369.99, 440.0, 369.99], interval: 620, type: "sine", baseGain: 0.038 },
         day: { notes: [261.63, 329.63, 392.0, 329.63], interval: 650, type: "triangle", baseGain: 0.04 },
         vote: { notes: [220.0, 233.08, 220.0, 196.0], interval: 520, type: "sawtooth", baseGain: 0.035 }
       };
@@ -642,14 +705,20 @@
     }
 
     const modeArabicNames = {
-      night: "الليل (أغنية الليل فقط)",
-      day: "الصباح والنهار",
-      vote: "التصويت"
+      start: `المقدمة والوظائف والأسماء (${selectedTracks.start})`,
+      night: `المساء والليل (${selectedTracks.night})`,
+      day: `الصباح والنهار (${selectedTracks.day})`,
+      vote: `التصويت (${selectedTracks.vote})`
     };
 
     function updateStatusLabel() {
+      modeArabicNames.start = `المقدمة والوظائف والأسماء (${selectedTracks.start})`;
+      modeArabicNames.night = `المساء والليل (${selectedTracks.night})`;
+      modeArabicNames.day = `الصباح والنهار (${selectedTracks.day})`;
+      modeArabicNames.vote = `التصويت (${selectedTracks.vote})`;
+
       const el = document.getElementById("musicModeStatus");
-      const label = modeArabicNames[currentMusicMode] || "الصباح والنهار";
+      const label = modeArabicNames[currentMusicMode] || modeArabicNames.day;
       if (musicMuted || musicVolume <= 0) {
         el.textContent = `موسيقى المرحلة: ${label} (مطفأة)`;
       } else {
@@ -671,6 +740,51 @@
       }
       updateStatusLabel();
     }
+
+    function swapPhaseTrack(mode, fileName) {
+      selectedTracks[mode] = fileName;
+      const oldTrack = phaseTracks[mode];
+      if (oldTrack) {
+        oldTrack.pause();
+        oldTrack.currentTime = 0;
+      }
+      const nextAudio = new Audio(fileName);
+      nextAudio.loop = true;
+      nextAudio.preload = "auto";
+      nextAudio.volume = musicVolume;
+      nextAudio.muted = musicMuted || musicVolume <= 0;
+      nextAudio.addEventListener("error", () => {});
+      phaseTracks[mode] = nextAudio;
+
+      if (currentMusicMode === mode) {
+        playPhaseMusic(mode);
+      } else {
+        updateStatusLabel();
+      }
+    }
+
+    function buildTrackChoiceButtons(containerId, phase) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = "";
+      trackChoicesByPhase[phase].forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isSelected = selectedTracks[phase] === opt.file;
+        btn.className = "opt-btn " + (isSelected ? "selected" : "secondary");
+        btn.textContent = opt.label;
+        btn.onclick = () => {
+          playClickSound();
+          swapPhaseTrack(phase, opt.file);
+          buildTrackChoiceButtons(containerId, phase);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    buildTrackChoiceButtons("startTrackChoices", "start");
+    buildTrackChoiceButtons("nightTrackChoices", "night");
+    buildTrackChoiceButtons("dayTrackChoices", "day");
+    buildTrackChoiceButtons("voteTrackChoices", "vote");
 
     function playPhaseMusic(mode) {
       currentMusicMode = mode;
@@ -831,9 +945,10 @@
     buildColorChoiceButtons("voteColorChoices", "vote");
 
     // --- إعدادات الطور والأدوار واللاعبين ---
-    let selectedGameMode = "standard"; // "standard" | "zombie"
+    let selectedGameMode = "standard"; // "standard" | "zombie" | "werewolf"
     let selectedCount = 6;
     let selectedMafiaCount = 2;
+    let selectedWerewolfCount = 1;
     let spyManualOverride = false;
 
     let roleToggles = {
@@ -861,6 +976,8 @@
       mafiaChosenById: null,
       zombieTargetId: null,
       zombieChosenById: null,
+      werewolfTargetId: null,
+      werewolfChosenById: null,
       doctorTargetId: null,
       spyTargetId: null,
       priestReviveId: null,
@@ -963,15 +1080,21 @@
     function updateModeUI() {
       const stdBlock = document.getElementById("standardSettingsBlock");
       const zomBlock = document.getElementById("zombieModeBlock");
+      const wwBlock = document.getElementById("werewolfModeBlock");
       const hintEl = document.getElementById("modeHintBox");
 
+      stdBlock.classList.add("hidden");
+      zomBlock.classList.add("hidden");
+      wwBlock.classList.add("hidden");
+
       if (selectedGameMode === "zombie") {
-        stdBlock.classList.add("hidden");
         zomBlock.classList.remove("hidden");
-        hintEl.innerHTML = "<strong>طور الزومبي الخاص:</strong> مواطنون + زومبي واحد يحوّلهم + محلل دم واحد يكشف الزومبي.";
+        hintEl.innerHTML = "<strong>طور الزومبي:</strong> مواطنون + زومبي واحد يحوّلهم + محلل دم واحد يكشف الزومبي.";
+      } else if (selectedGameMode === "werewolf") {
+        wwBlock.classList.remove("hidden");
+        hintEl.innerHTML = "<strong>طور المستذئب:</strong> مستذئبون (1 إلى 3) وقرويون؛ المستذئب يأكل لاعباً كل ليلة ويظهر (تم أكل اللاعب فلان).";
       } else {
         stdBlock.classList.remove("hidden");
-        zomBlock.classList.add("hidden");
         hintEl.innerHTML = "<strong>الطور العادي:</strong> فعّل أو اطفِ الوظائف كما تحب حتى من 4 لاعبين، والمافيا والمواطن ثابتان.";
       }
       syncSpyDefaultForCount();
@@ -1015,6 +1138,16 @@
       };
     });
 
+    document.querySelectorAll("#werewolfCountButtons button").forEach(btn => {
+      btn.onclick = () => {
+        playClickSound();
+        selectedWerewolfCount = parseInt(btn.getAttribute("data-ww"), 10);
+        document.querySelectorAll("#werewolfCountButtons button").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        validateSetup();
+      };
+    });
+
     function setupRoleToggle(id, roleKey, isSpy = false) {
       const btn = document.getElementById(id);
       btn.onclick = () => {
@@ -1048,6 +1181,11 @@
         warnEl.classList.remove("hidden");
         return false;
       }
+      if (selectedGameMode === "werewolf" && selectedWerewolfCount >= selectedCount) {
+        warnEl.innerHTML = "عدد المستذئبين لازم يكون أقل من عدد اللاعبين حتى يبقى قرويون.";
+        warnEl.classList.remove("hidden");
+        return false;
+      }
       warnEl.classList.add("hidden");
       return true;
     }
@@ -1058,11 +1196,13 @@
       const val = parseInt(document.getElementById("timerSelect").value, 10);
       discussionMinutes = (val >= 3 && val <= 7) ? val : 5;
       buildNameInputs(selectedCount);
+      playPhaseMusic("start");
       showScreen("names");
     };
 
     document.getElementById("backToCountBtn").onclick = () => {
       playClickSound();
+      playPhaseMusic("start");
       showScreen("count");
     };
 
@@ -1091,6 +1231,15 @@
 
     function assignRoles(count) {
       const pool = [];
+
+      if (selectedGameMode === "werewolf") {
+        const wwCount = Math.min(selectedWerewolfCount, Math.max(1, count - 1));
+        for (let i = 0; i < wwCount; i++) pool.push("werewolf");
+        while (pool.length < count) {
+          pool.push("villager");
+        }
+        return shuffle(pool);
+      }
 
       if (selectedGameMode === "zombie") {
         pool.push("zombie_leader");
@@ -1133,6 +1282,8 @@
 
     function getRoleArabicName(role) {
       const map = {
+        werewolf: "المستذئب",
+        villager: "القروي",
         mafia: "المافيا",
         spy: "الجاسوس",
         detective: "الشرطي",
@@ -1150,6 +1301,8 @@
     }
 
     function getTeamArabicName(p) {
+      if (p.role === "werewolf") return "فريق المستذئبين";
+      if (p.role === "villager") return "فريق القرويين";
       if (isZombieTeamMember(p)) return "فريق الزومبي";
       if (isMafiaTeamMember(p)) return "فريق المافيا";
       return "فريق المواطنين";
@@ -1157,8 +1310,10 @@
 
     function getRoleDescription(role) {
       const map = {
+        werewolf: "مستذئب؛ في كل ليلة تختار لاعباً لأكله، وفي الصباح يظهر أنه تم أكل اللاعب فلان.",
+        villager: "قروي؛ مهمتك مراقبة النقاش والبحث عن المستذئب والتصويت ضده مع القرويين.",
         mafia: "من فريق المافيا؛ تقتلون لاعباً كل ليلة بالتنسيق مع أعضاء المافيا، وأول مافيا حي ينفّذ القتل.",
-        spy: "من فريق المافيا؛ تبحث عن المافيا وتعرفهم، ويمكنك الانقلاب عليهم أو مساندتهم. إذا حوّلك الزومبي تصبح من فريق الزومبي وتستمر بالبحث عن المافيا أو الغدر بهم.",
+        spy: "من فريق المافيا؛ لا تعرف المافيا من البداية ولا يعرفونك، وتبحث عنهم بنفسك. إذا حوّلك الزومبي تصبح من فريق الزومبي.",
         detective: "من فريق المواطنين؛ تحقق مع لاعب كل ليلة لمعرفة هل هو من المافيا أم لا.",
         doctor: "من فريق المواطنين؛ تعالج لاعباً كل ليلة لحمايته من قتل المافيا.",
         soldier: "من فريق المواطنين؛ إذا أطلقت عليك المافيا فلن تموت فوراً بل تقاوم وتموت بنهاية اليوم التالي، وتُبلّغ إذا حققك الجاسوس.",
@@ -1166,7 +1321,7 @@
         jinx: "من فريق المواطنين؛ تختار لاعباً كل يوم ليُمنع من التصويت في اليوم التالي ويظهر له (سكيب) فقط.",
         martyr: "من فريق المواطنين؛ تختار شخصاً بالليل، وإذا متّ صباحاً وكان هو مافيا يموت معك، وإذا متّ بالتصويت وصوّت عليك يموت معك أياً كان.",
         blood_analyst: "من فريق المواطنين؛ تحلل دم لاعب كل ليلة لمعرفة هل هو زومبي أم لا، ولا تتحول إلى زومبي أبداً.",
-        zombie_leader: "من فريق الزومبي؛ تحوّل لاعباً كل ليلة إلى زومبي ولا تقتل (لا تحوّل المافيا ولا محلل الدم). إذا متّ يصبح أول شخص حوّلته هو القائد الجديد.",
+        zombie_leader: "من فريق الزومبي؛ تحوّل لاعباً كل ليلة إلى زومبي ولا تقتل (لا تحوّل المافيا ولا محلل الدم). إذا متّ والعدد 8 فأكثر يصبح أول شخص حوّلته قائد الزومبي.",
         zombie_infected: "من فريق الزومبي؛ تحوّلت إلى زومبي وتساعد فريقك على الفوز.",
         citizen: "من فريق المواطنين؛ مهمتك انتظار انتهاء الوقت والضغط على (تم)."
       };
@@ -1187,6 +1342,7 @@
           alive: true,
           turnedZombie: false,
           zombieOrder: null,
+          promotedZombieLeader: false,
           priestUsed: false,
           soldierShotNight: null,
           soldierDiedEndOfDay: false,
@@ -1196,7 +1352,7 @@
 
       dayNumber = 1;
       roleRevealIndex = 0;
-      playPhaseMusic("day");
+      playPhaseMusic("start");
       prepareRoleRevealTurn();
       showScreen("revealRoles");
     };
@@ -1219,12 +1375,12 @@
       document.getElementById("roleDescDisplay").textContent = getRoleDescription(p.role);
 
       let extraHtml = "";
-      if (p.role === "mafia" || p.role === "spy") {
-        const mafiaMembers = players.filter(m => m.role === "mafia" && m.id !== p.id);
-        if (mafiaMembers.length > 0) {
-          extraHtml = `<div class="alert-box"><strong>أعضاء المافيا:</strong> ${mafiaMembers.map(t => t.name).join("، ")}</div>`;
+      if (p.role === "mafia") {
+        const mafiaTeammates = players.filter(m => m.role === "mafia" && m.id !== p.id);
+        if (mafiaTeammates.length > 0) {
+          extraHtml = `<div class="alert-box"><strong>أعضاء المافيا معك:</strong> ${mafiaTeammates.map(t => t.name).join("، ")}</div>`;
         } else {
-          extraHtml = `<div class="alert-box"><strong>لا يوجد أعضاء مافيا آخرون ظاهرون لك.</strong></div>`;
+          extraHtml = `<div class="alert-box"><strong>أنت عضو المافيا الوحيد.</strong></div>`;
         }
       }
 
@@ -1257,7 +1413,12 @@
       return spyAlive || null;
     }
 
+    function getActiveWerewolf() {
+      return players.find(p => p.alive && p.role === "werewolf") || null;
+    }
+
     function promoteZombieLeaderIfNeeded() {
+      if (players.length < 8) return;
       const anyLeaderAlive = players.some(p => p.alive && p.role === "zombie_leader");
       if (anyLeaderAlive) return;
       const infectedAlive = players
@@ -1265,20 +1426,13 @@
         .sort((a, b) => (a.zombieOrder || 999) - (b.zombieOrder || 999));
       if (infectedAlive.length > 0) {
         infectedAlive[0].role = "zombie_leader";
+        infectedAlive[0].promotedZombieLeader = true;
       }
     }
 
     function getActiveZombieLeader() {
       promoteZombieLeaderIfNeeded();
       return players.find(p => p.alive && p.role === "zombie_leader") || null;
-    }
-
-    function canZombieInfectAnyMore() {
-      const aliveLeaders = players.filter(p => p.alive && p.role === "zombie_leader");
-      if (aliveLeaders.length > 0) return true;
-      const aliveInfected = players.filter(p => p.alive && (p.role === "zombie_infected" || (p.role === "spy" && p.turnedZombie)));
-      const anyFirstConvertedAlive = aliveInfected.some(p => p.zombieOrder === 1);
-      return anyFirstConvertedAlive;
     }
 
     function startNight() {
@@ -1290,6 +1444,8 @@
         mafiaChosenById: null,
         zombieTargetId: null,
         zombieChosenById: null,
+        werewolfTargetId: null,
+        werewolfChosenById: null,
         doctorTargetId: null,
         spyTargetId: null,
         priestReviveId: null,
@@ -1314,15 +1470,56 @@
       document.getElementById("useAbilityBtn").classList.remove("hidden");
 
       if (!p.alive) {
-        document.getElementById("nightPassText").textContent = `${p.name} خارج اللعبة (متوفى). اضغط تم لتمرير الهاتف.`;
+        document.getElementById("nightPassText").textContent = `${p.name} خارج اللعبة (متوفى). اضغط التالي لتمرير الهاتف.`;
         document.getElementById("useAbilityBtn").classList.add("hidden");
         document.getElementById("nextNightPlayerBtn").classList.remove("hidden");
         document.getElementById("nextNightPlayerBtn").disabled = false;
-        document.getElementById("nextNightPlayerBtn").textContent = "تم";
+        document.getElementById("nextNightPlayerBtn").textContent = "التالي";
         return;
       }
 
       document.getElementById("nightPassText").textContent = `مرّر الهاتف إلى (${p.name}) فقط، ثم اضغط استعمال القدرة.`;
+    }
+
+    function infectTargetImmediately(target) {
+      if (!target || !target.alive) return;
+      if (target.role === "blood_analyst" || target.role === "mafia" || isZombieTeamMember(target)) return;
+      const zCount = players.filter(pl => isZombieTeamMember(pl) || pl.role === "zombie_infected").length;
+      target.zombieOrder = zCount + 1;
+      if (target.role === "spy") {
+        target.turnedZombie = true;
+      } else {
+        target.role = "zombie_infected";
+      }
+      nightData.zombieTargetId = target.id;
+    }
+
+    function appendZombieInfectStep(actionBox, p, onDone) {
+      const title = document.createElement("p");
+      title.innerHTML = "<strong>قدرة التحويل: اختر لاعباً لتحويله إلى زومبي هذه الليلة:</strong>";
+      actionBox.appendChild(title);
+
+      players.filter(target => target.alive && !isZombieTeamMember(target)).forEach(target => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "danger" + (nightData.zombieTargetId === target.id ? " selected" : "");
+        btn.textContent = `تحويل ${target.name} إلى زومبي`;
+        btn.onclick = () => {
+          playClickSound();
+          infectTargetImmediately(target);
+          nightData.zombieChosenById = p.id;
+          [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+          btn.classList.remove("disabled");
+          btn.disabled = false;
+          btn.classList.add("selected");
+          const msg = document.createElement("div");
+          msg.className = "alert-box";
+          msg.innerHTML = `تم اختيار <strong>${target.name}</strong> للتحويل إلى زومبي هذه الليلة.`;
+          actionBox.appendChild(msg);
+          onDone();
+        };
+        actionBox.appendChild(btn);
+      });
     }
 
     document.getElementById("useAbilityBtn").onclick = () => {
@@ -1332,16 +1529,20 @@
       const actionBox = document.getElementById("nightActionBox");
       actionBox.innerHTML = "";
 
-      if (p.role === "citizen") {
+      if (p.role === "citizen" || p.role === "villager") {
         const waitBox = document.getElementById("citizenWaitBox");
         const countEl = document.getElementById("citizenCountdown");
+        const waitLabel = document.getElementById("citizenWaitLabel");
         const nextBtn = document.getElementById("nextNightPlayerBtn");
+        waitLabel.innerHTML = p.role === "villager"
+          ? "أنت <strong>قروي</strong> ولا تملك قدرة ليلية."
+          : "أنت <strong>مواطن</strong> ولا تملك قدرة ليلية.";
         let sec = 3;
         countEl.textContent = sec;
         waitBox.classList.remove("hidden");
         nextBtn.classList.remove("hidden");
         nextBtn.disabled = true;
-        nextBtn.textContent = "تم (انتظر 3 ثوانٍ)";
+        nextBtn.textContent = "التالي (انتظر 3 ثوانٍ)";
 
         citizenInterval = setInterval(() => {
           sec--;
@@ -1349,9 +1550,40 @@
           if (sec <= 0) {
             clearInterval(citizenInterval);
             nextBtn.disabled = false;
-            nextBtn.textContent = "تم";
+            nextBtn.textContent = "التالي";
           }
         }, 1000);
+        return;
+      }
+
+      // المستذئب
+      if (p.role === "werewolf") {
+        const activeWW = getActiveWerewolf();
+        actionBox.innerHTML = `<p><strong>أنت المستذئب:</strong> اختر لاعباً لأكله هذه الليلة.</p>`;
+        actionBox.classList.remove("hidden");
+
+        if (activeWW && activeWW.id === p.id) {
+          players.filter(target => target.alive && target.role !== "werewolf").forEach(target => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "danger" + (nightData.werewolfTargetId === target.id ? " selected" : "");
+            btn.textContent = `أكل ${target.name}`;
+            btn.onclick = () => {
+              playClickSound();
+              nightData.werewolfTargetId = target.id;
+              nightData.werewolfChosenById = p.id;
+              [...actionBox.querySelectorAll("button")].forEach(b => b.classList.remove("selected"));
+              btn.classList.add("selected");
+              enableNightNext();
+            };
+            actionBox.appendChild(btn);
+          });
+        } else {
+          const note = document.createElement("p");
+          note.textContent = "تم تسجيل اختيار المستذئب هذه الليلة. اضغط التالي للمتابعة.";
+          actionBox.appendChild(note);
+          enableNightNext();
+        }
         return;
       }
 
@@ -1364,34 +1596,59 @@
           infoHtml += `<div class="alert-box"><strong>أعضاء فريق الزومبي:</strong> ${zombieTeam.map(t => t.name).join("، ")}</div>`;
         }
         if (p.role === "spy" && p.turnedZombie) {
-          infoHtml += `<div class="alert-box"><strong>تنبيه الجاسوس:</strong> أصبحت من فريق الزومبي ويمكنك الاستمرار بالبحث عن المافيا أو الغدر بهم.</div>`;
+          infoHtml += `<div class="alert-box"><strong>تنبيه الجاسوس:</strong> أصبحت من فريق الزومبي ويمكنك الاستمرار بالبحث عن المافيا.</div>`;
         }
         actionBox.innerHTML = infoHtml;
         actionBox.classList.remove("hidden");
 
-        if (activeZombie && activeZombie.id === p.id && canZombieInfectAnyMore()) {
-          const title = document.createElement("p");
-          title.innerHTML = "<strong>اختر لاعباً لتحويله إلى زومبي هذه الليلة:</strong>";
-          actionBox.appendChild(title);
+        if (activeZombie && activeZombie.id === p.id && p.promotedZombieLeader && p.role === "zombie_leader") {
+          const step1Div = document.createElement("div");
+          const step2Div = document.createElement("div");
+          actionBox.appendChild(step1Div);
+          actionBox.appendChild(step2Div);
 
-          players.filter(target => target.alive && !isZombieTeamMember(target)).forEach(target => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "danger" + (nightData.zombieTargetId === target.id ? " selected" : "");
-            btn.textContent = `تحويل ${target.name} إلى زومبي`;
-            btn.onclick = () => {
-              playClickSound();
-              nightData.zombieTargetId = target.id;
-              nightData.zombieChosenById = p.id;
-              [...actionBox.querySelectorAll("button")].forEach(b => b.classList.remove("selected"));
-              btn.classList.add("selected");
+          const afterFirstAbility = () => {
+            appendZombieInfectStep(step2Div, p, () => {
               enableNightNext();
-            };
-            actionBox.appendChild(btn);
+            });
+          };
+
+          if (p.turnedZombie) {
+            step1Div.innerHTML = `<p><strong>القدرة الأولى (فحص لاعب):</strong></p>`;
+            players.filter(target => target.alive && target.id !== p.id).forEach(target => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "secondary";
+              btn.textContent = `فحص ${target.name}`;
+              btn.onclick = () => {
+                playClickSound();
+                const res = document.createElement("div");
+                res.className = "alert-box";
+                res.innerHTML = target.role === "mafia"
+                  ? `(${target.name}) هو من <strong>المافيا</strong>.`
+                  : `(${target.name}) ليس من المافيا.`;
+                step1Div.appendChild(res);
+                [...step1Div.querySelectorAll("button")].forEach(b => b.disabled = true);
+                afterFirstAbility();
+              };
+              step1Div.appendChild(btn);
+            });
+          } else {
+            step1Div.innerHTML = `<p><strong>القدرة الأولى (تحويل زومبي):</strong></p>`;
+            appendZombieInfectStep(step1Div, p, () => {
+              afterFirstAbility();
+            });
+          }
+          return;
+        }
+
+        if (activeZombie && activeZombie.id === p.id) {
+          appendZombieInfectStep(actionBox, p, () => {
+            enableNightNext();
           });
         } else {
           const note = document.createElement("p");
-          note.textContent = "لا يوجد تحويل متاح لك هذه الليلة. اضغط تم للمتابعة.";
+          note.textContent = "لا يوجد تحويل متاح لك هذه الليلة. اضغط التالي للمتابعة.";
           actionBox.appendChild(note);
           enableNightNext();
         }
@@ -1528,9 +1785,9 @@
         return;
       }
 
-      // الجاسوس (ضمن فريق المافيا)
+      // الجاسوس
       if (p.role === "spy" && !p.turnedZombie) {
-        actionBox.innerHTML = `<p><strong>الجاسوس (فريق المافيا):</strong> اختر لاعباً لتعرف هل هو مافيا أم لا.</p>`;
+        actionBox.innerHTML = `<p><strong>الجاسوس:</strong> اختر لاعباً للبحث عنه ومعرفة هل هو من المافيا أم لا.</p>`;
         actionBox.classList.remove("hidden");
 
         const spyResultDiv = document.createElement("div");
@@ -1545,12 +1802,12 @@
             playClickSound();
             nightData.spyTargetId = target.id;
             if (target.role === "mafia") {
-              spyResultDiv.innerHTML = `<div class="alert-box"><strong>نتيجة الفحص:</strong> (${target.name}) هو من <strong>المافيا</strong>.</div>`;
+              spyResultDiv.innerHTML = `<div class="alert-box"><strong>نتيجة البحث:</strong> (${target.name}) هو من <strong>المافيا</strong>.</div>`;
             } else if (target.role === "soldier") {
               target.pendingSpyAlertToSoldier = `تم التحقيق معك من قبل الجاسوس (${p.name}) في الليلة ${dayNumber}.`;
               spyResultDiv.innerHTML = `<div class="warn-box"><strong>تنبيه:</strong> (${target.name}) هو الجندي وليس مافيا، وسيعرف الجندي أنك حققته.</div>`;
             } else {
-              spyResultDiv.innerHTML = `<div class="alert-box"><strong>نتيجة الفحص:</strong> (${target.name}) ليس من المافيا.</div>`;
+              spyResultDiv.innerHTML = `<div class="alert-box"><strong>نتيجة البحث:</strong> (${target.name}) ليس من المافيا.</div>`;
             }
             [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
             enableNightNext();
@@ -1562,13 +1819,13 @@
 
       // المافيا
       if (p.role === "mafia") {
-        const mafiaTeam = getAliveMafia();
+        const mafiaOnlyTeam = players.filter(m => m.alive && m.role === "mafia");
         const activeKiller = getActiveKillerMafia();
-        const teammates = mafiaTeam.filter(m => m.id !== p.id);
+        const teammates = mafiaOnlyTeam.filter(m => m.id !== p.id);
 
         let infoHtml = `<p><strong>أنت من فريق المافيا.</strong></p>`;
         if (teammates.length > 0) {
-          infoHtml += `<div class="alert-box"><strong>أعضاء فريق المافيا معك:</strong> ${teammates.map(t => t.name).join("، ")}</div>`;
+          infoHtml += `<div class="alert-box"><strong>أعضاء المافيا معك:</strong> ${teammates.map(t => t.name).join("، ")}</div>`;
         }
         if (nightData.mafiaTargetId !== null) {
           const chosenTarget = players.find(pl => pl.id === nightData.mafiaTargetId);
@@ -1602,7 +1859,7 @@
         } else {
           const note = document.createElement("p");
           note.textContent = activeKiller
-            ? `حق القتل هذه الليلة بيد (${activeKiller.name}). اضغط تم للمتابعة.`
+            ? `حق القتل هذه الليلة بيد (${activeKiller.name}). اضغط التالي للمتابعة.`
             : "لا يوجد قاتل نشط حالياً.";
           actionBox.appendChild(note);
           enableNightNext();
@@ -1681,7 +1938,7 @@
       const nextBtn = document.getElementById("nextNightPlayerBtn");
       nextBtn.classList.remove("hidden");
       nextBtn.disabled = false;
-      nextBtn.textContent = "تم";
+      nextBtn.textContent = "التالي";
     }
 
     document.getElementById("nextNightPlayerBtn").onclick = () => {
@@ -1704,6 +1961,18 @@
 
       const messages = [];
       const diedThisMorning = [];
+
+      if (nightData.werewolfTargetId !== null) {
+        const eaten = players.find(p => p.id === nightData.werewolfTargetId);
+        if (eaten && eaten.alive) {
+          eaten.alive = false;
+          diedThisMorning.push(eaten);
+          messages.push({
+            type: "warn",
+            text: `تم أكل اللاعب (${eaten.name}).`
+          });
+        }
+      }
 
       if (nightData.mafiaTargetId !== null) {
         const target = players.find(p => p.id === nightData.mafiaTargetId);
@@ -1730,7 +1999,6 @@
         }
       }
 
-      // إذا مات الشهيد صباحاً وكان الشخص الذي اختاره مافيا يموت معه
       diedThisMorning.filter(d => d.role === "martyr").forEach(martyrP => {
         const pickedId = nightData.martyrPickById[martyrP.id];
         if (pickedId !== undefined && pickedId !== null) {
@@ -1745,25 +2013,6 @@
         }
       });
 
-      // تحويل الزومبي
-      if (nightData.zombieTargetId !== null && canZombieInfectAnyMore()) {
-        const zTarget = players.find(p => p.id === nightData.zombieTargetId);
-        if (zTarget && zTarget.alive && zTarget.role !== "blood_analyst" && zTarget.role !== "mafia" && !isZombieTeamMember(zTarget)) {
-          const zCount = players.filter(pl => isZombieTeamMember(pl) || pl.role === "zombie_infected").length;
-          zTarget.zombieOrder = zCount + 1;
-          if (zTarget.role === "spy") {
-            zTarget.turnedZombie = true;
-          } else {
-            zTarget.role = "zombie_infected";
-          }
-          messages.push({
-            type: "warn",
-            text: `تم تحويل اللاعب (${zTarget.name}) إلى زومبي هذه الليلة.`
-          });
-        }
-      }
-
-      // إرجاع الكاهن للاعب ميت
       if (nightData.priestReviveId !== null) {
         const revived = players.find(p => p.id === nightData.priestReviveId);
         if (revived && !revived.alive) {
@@ -1780,7 +2029,7 @@
       if (messages.length === 0) {
         messages.push({
           type: "alert",
-          text: "لم يمت أو يتحول أي لاعب هذه الليلة."
+          text: "لم يمت أي لاعب هذه الليلة."
         });
       }
 
@@ -1947,7 +2196,6 @@
           voteMessage = `تم طرد اللاعب (${eliminated.name}) بسبب التصويت.`;
           voteBoxClass = "warn-box";
 
-          // إذا مات الشهيد بالتصويت وصوّت عليه الشخص الذي اختاره بالليل يموت معه أياً كان
           if (eliminated.role === "martyr") {
             const pickedId = nightData.martyrPickById[eliminated.id];
             if (pickedId !== undefined && pickedId !== null && votes[pickedId] === eliminated.id) {
@@ -1987,27 +2235,37 @@
       const nextNightBtn = document.getElementById("nextNightBtn");
       const restartBtn = document.getElementById("fullRestartBtn");
 
+      const aliveWWCount = players.filter(p => p.alive && p.role === "werewolf").length;
+      const aliveVillagersCount = players.filter(p => p.alive && p.role === "villager").length;
       const aliveZombieCount = players.filter(p => p.alive && isZombieTeamMember(p)).length;
       const aliveMafiaCount = getAliveMafia().length;
       const aliveCitizensCount = players.filter(
-        p => p.alive && !isZombieTeamMember(p) && !isMafiaTeamMember(p)
+        p => p.alive && !isZombieTeamMember(p) && !isMafiaTeamMember(p) && p.role !== "werewolf" && p.role !== "villager"
       ).length;
 
       let gameEnded = false;
 
-      if (selectedGameMode === "zombie") {
+      if (selectedGameMode === "werewolf") {
+        if (aliveWWCount === 0) {
+          gameEnded = true;
+          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز القرويون بعد القضاء على جميع المستذئبين.</p></div>`;
+        } else if (aliveWWCount >= aliveVillagersCount) {
+          gameEnded = true;
+          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">وصل عدد المستذئبين إلى عدد القرويين أو تجاوزه ففاز المستذئبون.</p></div>`;
+        }
+      } else if (selectedGameMode === "zombie") {
         if (aliveZombieCount === 0) {
           gameEnded = true;
           gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز المواطنون ومحلل الدم بعد القضاء على الزومبي.</p></div>`;
-        } else if (aliveZombieCount > aliveCitizensCount) {
+        } else if (aliveZombieCount >= aliveCitizensCount) {
           gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">تجاوز عدد الزومبي عدد المواطنين وفاز فريق الزومبي.</p></div>`;
+          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">وصل عدد الزومبي إلى عدد المواطنين أو تجاوزه ففاز فريق الزومبي.</p></div>`;
         }
       } else {
-        const zombieWonByMafiaClear = (aliveMafiaCount === 0 && aliveZombieCount > aliveCitizensCount);
+        const zombieWonByMafiaClear = (aliveMafiaCount === 0 && aliveZombieCount >= aliveCitizensCount && aliveZombieCount > 0);
         if (zombieWonByMafiaClear) {
           gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">مات كل المافيا وكان عدد الزومبي أكثر من المواطنين ففاز فريق الزومبي.</p></div>`;
+          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">مات كل المافيا وكان عدد الزومبي مساوياً لعدد المواطنين أو أكثر ففاز فريق الزومبي.</p></div>`;
         } else if (aliveMafiaCount === 0 && aliveZombieCount === 0) {
           gameEnded = true;
           gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز فريق المواطنين بعد القضاء على المافيا والزومبي.</p></div>`;
@@ -2039,14 +2297,14 @@
       clearInterval(citizenInterval);
       clearInterval(discussionInterval);
       applyPhaseBackground("day");
-      playPhaseMusic("day");
+      playPhaseMusic("start");
       showScreen("count");
     };
 
     updateModeUI();
     updateMusicUI();
     applyPhaseBackground("day");
+    playPhaseMusic("start");
   </script>
 </body>
 </html>
- 
