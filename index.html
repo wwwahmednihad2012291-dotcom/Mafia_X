@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#0a192f" />
-  <title>لعبة المافيا والأطوار - النسخة النهائية</title>
+  <title>لعبة المافيا والأطوار - النسخة المحدثة</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
   <link rel="apple-touch-icon" href="icon.jpg" />
@@ -312,7 +312,7 @@
       </div>
 
       <div class="box">
-        <h3>2. طور المملكة (سابقاً طور العمدة)</h3>
+        <h3>2. طور المملكة</h3>
         <p>• يضم: <strong>الملك</strong>، <strong>مستشارو الملك</strong> (1 إلى 3)، <strong>المافيا</strong> (1 إلى 3)، و<strong>الشعب</strong>.</p>
         <p>• مستشارو الملك مواطنون 100% ولا يعرفون بعضهم، وتصل قراراتهم للملك وقت اختيار من يعدمه.</p>
         <p>• الملك لا يموت من المافيا، ويعدم لاعباً واحداً نهاية اليوم بدون تصويت عام، ويُجرى استفتاء للجميع (عدا الملك) على بقائه أو الإطاحة به.</p>
@@ -321,13 +321,12 @@
       <div class="box">
         <h3>3. طور الهكر (3 إلى 12 لاعباً)</h3>
         <p>• يضم 3 مهن فقط بدون مهام إضافية: <strong>الهكر</strong> (1 إلى 4)، <strong>محققة الأمن السيبراني</strong> (1 إلى 2)، و<strong>مهندس الأمن السيبراني</strong> (إجباري على الأقل 1 أو كل المتبقين).</p>
-        <p>• في الليل تحقق محققة الأمن السيبراني لاعباً واحداً؛ وفي الصباح يتناقشون ويصوّتون لاختيار <strong>القائد</strong>، ثم يختار القائد نصف المتبقين غيره للتوجه إلى المنظومة.</p>
-        <p>• في المنظومة يصوّت كل عضو مختار سراً (ولا يمكن التصويت للنفس): الهكر يضع فيروسات، والمهندسون والمحققة يضعون تصليحاً، ثم يُجرى تصويت لاستبعاد مشتبه به؛ وتُحسب عمليات الإفساد/التصليح المطلوبة حسب العدد الكلي للبداية (10–12: 4، 7–9: 3، 4–6: 2، 3: 1).</p>
+        <p>• في المنظومة: <strong>إذا جاء ولو صوت واحد فيروس فسدت المنظومة</strong>، وتظهر نتيجة الإصلاح أو الإفساد بنسبة 50% قبل التصويت وبنسبة 50% بعد التصويت (مع إشعار جاري تحميل بيانات التصويت).</p>
       </div>
 
       <div class="box">
         <h3>4. طور الفوضى</h3>
-        <p>• تحدث كل ليلة أحداث عشوائية متعددة تشمل: كشف هوية متأخر، تحالف ثنائي لاغتيال هدف وإلا يموت الاثنان، مضاعفة الأصوات، تخطي أو تكرار الليل/النهار/التصويت، تعطيل قدرات فردية أو جماعية، خلط أدوار لاعبين، انقلاب صاحب أعلى أصوات لإعدام غيره، منع ذكر أسماء أو أرقام اللاعبين في النقاش، وتوزيع معلومات جزئية.</p>
+        <p>• اللاعبون في طور الفوضى يحملون اسم مهنة <strong>فوضوي</strong> فقط، وتحدث كل ليلة أحداث عشوائية متعددة تغيّر القوانين والأصوات والمراحل.</p>
       </div>
 
       <button type="button" id="closeHelpBtn" class="success">رجوع وإكمال اللعب</button>
@@ -541,7 +540,7 @@
           <button type="button" id="togglePlaneHostess" class="toggle-btn success">مفعّل</button>
         </div>
         <div class="toggle-row">
-          <span>الطباخ</span>
+          <span>الطباخة</span>
           <button type="button" id="togglePlaneCook" class="toggle-btn success">مفعّل</button>
         </div>
         <div class="toggle-row">
@@ -625,12 +624,12 @@
         </div>
         <div id="hackerThresholdInfo" class="alert-box"></div>
         <p>• في الليل تحقق محققة الأمن السيبراني لاعباً واحداً فقط؛ وفي الصباح يتناقشون ويصوّتون لاختيار <strong>القائد</strong>، ثم يختار القائد نصف المتبقين غيره للذهاب إلى المنظومة.</p>
-        <p>• في المنظومة يصوّت كل عضو مختار سراً (ولا يحق له التصويت لنفسه): الهكر يضع فيروسات، والمهندسون والمحققة يضعون تصليحاً، وبعد كل عملية يُصوّت الجميع لاستبعاد مشتبه به.</p>
+        <p>• في المنظومة: <strong>ولو صوت واحد بس جاء فيروس تفسد المنظومة</strong>؛ وتظهر نتيجة الإصلاح أو الفشل بنسبة 50% قبل التصويت وبنسبة 50% بعد التصويت (مع رسالة جاري تحميل بيانات التصويت).</p>
       </div>
 
       <div id="chaosModeBlock" class="box hidden">
         <h3>طور الفوضى</h3>
-        <p>• كل ليلة تحدث أحداث عشوائية متعددة: كشف هوية متأخر، تحالف ثنائي لاغتيال هدف وإلا يموت الاثنان، مضاعفة الأصوات، تخطي أو تكرار الليل/النهار/التصويت، تعطيل قدرات فردية أو جماعية، خلط أدوار لاعبين، انقلاب صاحب أعلى أصوات لإعدام غيره، منع ذكر أسماء أو أرقام اللاعبين في النقاش، وتوزيع معلومات جزئية.</p>
+        <p>• اللاعبون في طور الفوضى يحملون اسم <strong>فوضوي</strong> فقط، وتحدث كل ليلة أحداث عشوائية متعددة تغيّر القوانين والأصوات والمراحل.</p>
       </div>
 
       <div id="standardAddonsBlock" class="box">
@@ -660,7 +659,7 @@
           <button type="button" id="addonReveal" class="toggle-btn secondary">مطفأ</button>
         </div>
         <div class="toggle-row">
-          <span>5. مهمة الليلة الأولى العشوائية (مهام الطور + النجاة حتى الصباح + إبعاد الشبهات + توجيه الأصوات)</span>
+          <span>5. مهمة الليلة الأولى العشوائية (مكافأتها ×100 أو إعدام مباشر — والنجاة تحمي ليومين كاملين)</span>
           <button type="button" id="addonFirstNightQuest" class="toggle-btn secondary">مطفأ</button>
         </div>
       </div>
@@ -763,7 +762,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "mafia_modes_saved_state_v4";
+    const STORAGE_KEY = "mafia_modes_saved_state_v5";
 
     function createGeneratedArtworkDataUrl(kind, hexColor) {
       const safeHex = hexColor || "#194878";
@@ -1257,6 +1256,7 @@
     let hackerMissionVotes = {};
     let hackerMissionVoterCursor = 0;
     let hackerRoundOutcomeHtml = "";
+    let hackerRevealAfterElimVote = false;
 
     let chaosState = {
       events: [],
@@ -1501,7 +1501,7 @@
       }
       const req = getHackerRequiredThreshold(selectedCount);
       document.getElementById("hackerThresholdInfo").innerHTML =
-        `<strong>العمليات المطلوبة للفوز:</strong> يلزم <strong>${req}</strong> عمليات إفساد ناجحة للهكر أو <strong>${req}</strong> عمليات تصليح ناجحة للمهندسين والمحققة (لعدد ${selectedCount} لاعبين).`;
+        `<strong>نظام المنظومة:</strong> إذا جاء ولو صوت واحد بس فيروس فسدت المنظومة؛ ويلزم <strong>${req}</strong> عمليات إفساد للهكر أو <strong>${req}</strong> تصليح للمهندسين والمحققة (لعدد ${selectedCount} لاعبين).`;
     }
 
     function rebuildPlayerCountButtons() {
@@ -1656,24 +1656,24 @@
         hintEl.innerHTML = "<strong>طور المبنى:</strong> مافيا، خائن المافيا وخائن السكان، وجاسوس ومحقق ومحقق مافيا وممرضة، وسكان المبنى.";
       } else if (selectedGameMode === "plane") {
         plnBlock.classList.remove("hidden");
-        hintEl.innerHTML = "<strong>طور الطيارة:</strong> الطيار (50% عشوائي / 50% اختيار فريقه)، المافيا، ومهن قابلة للتشغيل والإطفاء بحرية، وإذا مات الطيار ينتهي الكيم فوراً.";
+        hintEl.innerHTML = "<strong>طور الطيارة:</strong> الطيار، المافيا، مساعدة الطيار، المضيفة، الطباخة، المحقق، الصيدلاني، الحارس الشخصي، البنت الغنية.";
       } else if (selectedGameMode === "zombie") {
         zomBlock.classList.remove("hidden");
         hintEl.innerHTML = "<strong>طور الزومبي:</strong> مدنيون + زومبي يحوّلهم + محللة دم تكشف الزومبي.";
       } else if (selectedGameMode === "werewolf") {
         wwBlock.classList.remove("hidden");
-        hintEl.innerHTML = "<strong>طور المستذئب:</strong> مستذئبون (1 إلى 3) وقرويون؛ المستذئب يأكل لاعباً كل ليلة ويظهر (تم أكل اللاعب فلان).";
+        hintEl.innerHTML = "<strong>طور المستذئب:</strong> مستذئبون (1 إلى 3) وقرويون؛ المستذئب يأكل لاعباً كل ليلة.";
       } else if (selectedGameMode === "kingdom") {
         kngBlock.classList.remove("hidden");
-        hintEl.innerHTML = "<strong>طور المملكة:</strong> مافيا + مستشارو الملك (1 إلى 3) + الملك + الشعب؛ قرار مستشاري الملك يظهر وقت اختيار الملك.";
+        hintEl.innerHTML = "<strong>طور المملكة:</strong> مافيا + مستشارو الملك (1 إلى 3) + الملك + الشعب.";
       } else if (selectedGameMode === "hacker") {
         hckBlock.classList.remove("hidden");
         stdAddonsBlock.classList.add("hidden");
         refreshHackerEngineerOptions();
-        hintEl.innerHTML = "<strong>طور الهكر:</strong> منظومة الإنترنت/الكهرباء (3 إلى 12 لاعباً) — هكر، محققة أمن سيبراني، ومهندسو أمن سيبراني، بدون مهام إضافية.";
+        hintEl.innerHTML = "<strong>طور الهكر:</strong> إذا جاء ولو صوت واحد بس فيروس تفسد المنظومة، ونتيجة الإصلاح أو الإفساد 50% قبل التصويت و50% بعد التصويت.";
       } else if (selectedGameMode === "chaos") {
         chsBlock.classList.remove("hidden");
-        hintEl.innerHTML = "<strong>طور الفوضى:</strong> أحداث ليلية عشوائية تغيّر القوانين، الأصوات، الأدوار، أو تسلسل الليل والنهار والتصويت.";
+        hintEl.innerHTML = "<strong>طور الفوضى:</strong> جميع اللاعبين يحملون اسم <strong>فوضوي</strong> فقط مع أحداث عشوائية ليلية.";
       } else {
         stdBlock.classList.remove("hidden");
         hintEl.innerHTML = "<strong>الطور العادي:</strong> مواطنون + مافيا + أدوار قابلة للتشغيل والإطفاء.";
@@ -2036,6 +2036,15 @@
         return shuffle(pool);
       }
 
+      if (selectedGameMode === "chaos") {
+        const mCount = Math.min(selectedMafiaCount, Math.max(1, count - 1));
+        for (let i = 0; i < mCount; i++) pool.push("mafia");
+        while (pool.length < count) {
+          pool.push("chaotic");
+        }
+        return shuffle(pool);
+      }
+
       const mafiaToAdd = Math.min(selectedMafiaCount, Math.max(1, count - 1));
       for (let i = 0; i < mafiaToAdd; i++) pool.push("mafia");
 
@@ -2082,12 +2091,14 @@
         p.role === "commoner" ||
         p.role === "building_resident" ||
         p.role === "passenger" ||
-        p.role === "rich_girl"
+        p.role === "rich_girl" ||
+        p.role === "chaotic"
       );
     }
 
     function getRoleArabicName(role) {
       const map = {
+        chaotic: "فوضوي",
         hacker: "الهكر",
         cyber_inspector: "محققة الأمن السيبراني",
         cyber_engineer: "مهندس الأمن السيبراني",
@@ -2106,7 +2117,7 @@
         pilot: "الطيار",
         pilot_assistant: "مساعدة الطيار",
         hostess: "المضيفة",
-        cook: "الطباخ",
+        cook: "الطباخة",
         pharmacist: "الصيدلاني",
         bodyguard: "الحارس الشخصي",
         rich_girl: "البنت الغنية",
@@ -2129,6 +2140,9 @@
     }
 
     function getTeamArabicName(p) {
+      if (selectedGameMode === "chaos") {
+        return p.role === "mafia" ? "فريق المافيا" : "فوضوي";
+      }
       if (selectedGameMode === "hacker") {
         return p.role === "hacker" ? "فريق الهكر" : "فريق المنظومة والأمن السيبراني";
       }
@@ -2158,11 +2172,12 @@
 
     function getRoleDescription(role) {
       const map = {
-        hacker: "من فريق الهكر؛ هدفك وضع فيروسات عند الذهاب لإصلاح المنظومة لإفسادها دون كشف نفسك، والفوز عند إتمام عمليات الإفساد المطلوبة أو معادلة/تجاوز عدد المهندسين والمحققة.",
+        chaotic: "فوضوي؛ تشارك في النقاش والتصويت وتواجه أحداث الفوضى الليلية.",
+        hacker: "من فريق الهكر؛ هدفك وضع فيروس عند الذهاب للمنظومة (ولو صوت واحد بس فيروس تفسد المنظومة) والفوز عند إتمام عمليات الإفساد المطلوبة أو معادلة/تجاوز عدد المهندسين والمحققة.",
         cyber_inspector: "محققة الأمن السيبراني؛ في الليل تحقق لاعباً واحداً لمعرفة هل هو من الهكر أم لا، وعند الذهاب للمنظومة تضع تصليحاً.",
         cyber_engineer: "مهندس الأمن السيبراني؛ مهمتك كشف الهكر عبر النقاش والتصويت ووضع تصليح عند الذهاب للمنظومة.",
         king: "الملك؛ لا تموت من المافيا، وتصل إليك قرارات مستشاري الملك وقت اختيار من تعدمه، وفي نهاية اليوم تختار لاعباً واحداً لإعدامه مباشرة بدون تصويت عام.",
-        royal_advisor: "مستشار الملك (من المواطنين 100%)؛ لا تعرف هوية المستشارين الآخرين، وتختار لاعباً يظهر قرارك للملك عندما يختار من يعدم.",
+        royal_advisor: "مستشار الملك (مواطن 100%)؛ لا تعرف هوية المستشارين الآخرين، وتختار لاعباً يظهر قرارك للملك عندما يختار من يعدم.",
         commoner: "من الشعب؛ تنتظر 3 ثوانٍ وتضغط التالي، وتناقش وتشارك في الاستفتاء على الملك.",
         werewolf: "مستذئب؛ في كل ليلة تختار لاعباً لأكله، وفي الصباح يظهر أنه تم أكل اللاعب فلان.",
         villager: "قروي؛ مهمتك مراقبة النقاش والبحث عن المستذئب والتصويت ضده مع القرويين.",
@@ -2174,11 +2189,11 @@
         nurse: "الممرضة؛ تعالج لاعباً كل ليلة لحمايته من القتل الليلي.",
         pilot: "الطيار؛ نسبة 50% يتحدد فريقك عشوائياً ونسبة 50% تختار بنفسك بين المواطنين والمافيا. تضع مظلة تحت مقعد لاعب كل ليلة (لا تختاره خلال الليلتين التاليتين)، وإذا متّ ينتهي الكيم فوراً وتُحسم النتيجة حسب صاحب مقعد المظلات.",
         pilot_assistant: "مساعدة الطيار (من المواطنين)؛ في أول ليلة تختار خياراً واحداً فقط ولا يتكرر ولا يتبدل: معرفة مقعد المظلات في كل تصويت، أو معرفة هل الطيار مافيا، أو معرفة هوية الطيار.",
-        hostess: "المضيفة (من المواطنين)؛ صاحب الرقم الأصغر بين المضيفة والطباخ يختار لاعباً لوضع السم في قهوته.",
-        cook: "الطباخ (من المواطنين)؛ صاحب الرقم الأكبر بين المضيفة والطباخ يرى اختيار المضيفة ويقرر إتمام التسميم أو إبطال السم.",
+        hostess: "المضيفة (من المواطنين)؛ صاحب الرقم الأصغر بين المضيفة والطباخة يختار لاعباً لوضع السم في قهوته.",
+        cook: "الطباخة (من المواطنين)؛ صاحب الرقم الأكبر بين المضيفة والطباخة ترى اختيار المضيفة وتقرر إتمام التسميم أو إبطال السم.",
         pharmacist: "الصيدلاني؛ تختار لاعباً كل ليلة لعلاجه وحمايته من المافيا والتسميم.",
         bodyguard: "الحارس الشخصي؛ تختار لاعباً كل ليلة، وإذا تعرّض لهجوم قتل أو تسميم (أو كان مافيا دون علمك) تموت بدلاً عنه ويظهر اسمك وتضحيتك.",
-        rich_girl: "البنت الغنية؛ تحب الماتشا ولا تشرب القهوة، وإذا اختارتها المضيفة والطباخ تفشل محاولة التسميم وتمر الليلة دون قتل.",
+        rich_girl: "البنت الغنية؛ تحب الماتشا ولا تشرب القهوة، وإذا اختارتها المضيفة والطباخة تفشل محاولة التسميم وتمر الليلة دون قتل.",
         passenger: "راكب الطيارة؛ تشارك في النقاش والتصويت لكشف المافيا.",
         journalist: "الصحفي؛ تختار لاعباً واحداً فقط طوال اللعبة كاملة لتعرف وظيفته وتختار هل تنشرها صباحاً أو تبقى سرية.",
         deceiver: "المخادع؛ تظهر للشرطي أنك مافيا وللمافيا كأنك منهم دون أن تعرف هوية المافيا الحقيقيين.",
@@ -2222,71 +2237,79 @@
 
     function createQuestForPlayer(owner) {
       const target = pickRandomOtherPlayer(owner.id);
-      const commonNewTypes = ["survive_two_nights", "zero_votes_first", "direct_top_votes"];
+      const rewardChoice = Math.random() < 0.5 ? "x100_votes" : "direct_execute";
 
-      if (!isEvilSide(owner) && Math.random() < 0.45) {
+      if (!isEvilSide(owner) && Math.random() < 0.35) {
         return {
           mode: selectedGameMode,
-          type: "survive_two_nights",
+          type: "survive_two_days",
+          reward: "two_day_immunity",
           targetId: null,
-          completed: false,
-          protectedUntilNight: null
+          completed: false
         };
       }
 
       if (selectedGameMode === "zombie") {
-        const types = ["zombie_two_votes", "zombie_analyst_checks", "zombie_infect_target", ...commonNewTypes];
+        const types = ["zombie_two_votes", "zombie_analyst_checks", "zombie_infect_target", "zero_votes_first", "direct_top_votes"];
         const qType = types[Math.floor(Math.random() * types.length)];
-        return { mode: "zombie", type: qType, targetId: target ? target.id : null, completed: false };
+        return { mode: "zombie", type: qType, reward: rewardChoice, targetId: target ? target.id : null, completed: false };
       }
 
       if (selectedGameMode === "werewolf") {
-        const types = ["ww_two_votes", "ww_eats_target", "ww_votes_target", ...commonNewTypes];
+        const types = ["ww_two_votes", "ww_eats_target", "ww_votes_target", "zero_votes_first", "direct_top_votes"];
         const qType = types[Math.floor(Math.random() * types.length)];
-        return { mode: "werewolf", type: qType, targetId: target ? target.id : null, completed: false };
+        return { mode: "werewolf", type: qType, reward: rewardChoice, targetId: target ? target.id : null, completed: false };
       }
 
       if (selectedGameMode === "kingdom") {
-        const types = ["kingdom_votes_target", "kingdom_advisor_doubts", "kingdom_advisor_coup", ...commonNewTypes];
+        const types = ["kingdom_votes_target", "kingdom_advisor_doubts", "kingdom_advisor_coup", "zero_votes_first", "direct_top_votes"];
         const qType = types[Math.floor(Math.random() * types.length)];
-        return { mode: "kingdom", type: qType, targetId: target ? target.id : null, completed: false };
+        return { mode: "kingdom", type: qType, reward: rewardChoice, targetId: target ? target.id : null, completed: false };
       }
 
-      const types = ["std_detective_checks", "std_doctor_protects", "std_target_two_votes", ...commonNewTypes];
+      const types = ["std_detective_checks", "std_doctor_protects", "std_target_two_votes", "zero_votes_first", "direct_top_votes"];
       const qType = types[Math.floor(Math.random() * types.length)];
-      return { mode: "standard", type: qType, targetId: target ? target.id : null, completed: false };
+      return { mode: "standard", type: qType, reward: rewardChoice, targetId: target ? target.id : null, completed: false };
+    }
+
+    function getRewardLabelText(q) {
+      if (!q) return "";
+      if (q.type === "survive_two_days" || q.reward === "two_day_immunity") {
+        return "النجاة الكاملة لمدة يومين: لا تموت بالليل ولا تتحول للزومبي ولا تنأكل ولا تنرمي من الطيارة أو المبنى ولا تموت من التسمم (فقط بالتصويت لمدة يومين).";
+      }
+      if (q.reward === "direct_execute") {
+        return "مكافأة النجاح: إعدام مباشر للاعب تختاره (بدلاً من الملك).";
+      }
+      return "مكافأة النجاح: مضاعفة تصويتك ×100 في التصويت.";
     }
 
     function describeQuestText(q) {
       if (!q) return "";
       const tObj = players.find(p => p.id === q.targetId);
       const tName = tObj ? tObj.name : "لاعب عشوائي";
+      const rewardDesc = getRewardLabelText(q);
 
-      if (q.type === "survive_two_nights") {
-        return "مهمة النجاة حتى الصباح: ابقَ حياً بعد ثاني ليلة لتحصل على حماية ليلية في الليلتين الثالثة والرابعة ويظهر للبقية أنك نجوت بالعلاج.";
+      if (q.type === "survive_two_days") {
+        return `مهمة النجاة ليومين: ابقَ حياً لمدة يومين — ${rewardDesc}`;
       }
       if (q.type === "zero_votes_first") {
-        return "مهمة إبعاد الشبهات: لا تحصل على أي صوت (0 صوت) في التصويت الأول.";
+        return `مهمة إبعاد الشبهات: لا تحصل على أي صوت (0 صوت) في التصويت الأول. (${rewardDesc})`;
       }
       if (q.type === "direct_top_votes") {
-        return "مهمة توجيه الأصوات: صوّت على لاعب (سواء مافيا أو لا) واجعله يحصل على أعلى عدد أصوات في التصويت.";
+        return `مهمة توجيه الأصوات: صوّت على لاعب واجعله يحصل على أعلى عدد أصوات في التصويت. (${rewardDesc})`;
       }
-
-      if (q.type === "std_detective_checks") return "مهمتك في الليلة الأولى: اجعل الشرطي يحقق معك.";
-      if (q.type === "std_doctor_protects") return "مهمتك في الليلة الأولى: اجعل الدكتور يحميك.";
-      if (q.type === "std_target_two_votes") return `مهمتك في الليلة الأولى: اجعل اللاعب (${tName}) يحصل على صوتين أو أكثر في التصويت.`;
-
-      if (q.type === "zombie_two_votes") return `مهمتك في الليلة الأولى (طور الزومبي): اجعل اللاعب (${tName}) يحصل على صوتين أو أكثر في التصويت.`;
-      if (q.type === "zombie_analyst_checks") return "مهمتك في الليلة الأولى (طور الزومبي): اجعل محللة الدم تحلل دمك.";
-      if (q.type === "zombie_infect_target") return `مهمتك في الليلة الأولى (طور الزومبي): اجعل الزومبي يحوّل اللاعب (${tName}) (وإذا كنت الزومبي أو محوّلاً أو تحوّلت تضبط).`;
-
-      if (q.type === "ww_two_votes") return `مهمتك في الليلة الأولى (طور المستذئب): اجعل اللاعب (${tName}) يحصل على صوتين أو أكثر في التصويت.`;
-      if (q.type === "ww_eats_target") return `مهمتك في الليلة الأولى (طور المستذئب): اجعل المستذئب يأكل اللاعب (${tName}).`;
-      if (q.type === "ww_votes_target") return `مهمتك في الليلة الأولى (طور المستذئب): اجعل المستذئب يصوّت على اللاعب (${tName}).`;
-
-      if (q.type === "kingdom_votes_target") return `مهمتك في الليلة الأولى (طور المملكة): اجعل الملك يعدم اللاعب (${tName}).`;
-      if (q.type === "kingdom_advisor_doubts") return "مهمتك في الليلة الأولى (طور المملكة): اجعل أحد مستشاري الملك يشك فيك.";
-      if (q.type === "kingdom_advisor_coup") return "مهمتك في الليلة الأولى (طور المملكة): اجعل أحد مستشاري الملك يصوّت على انقلاب ضد الملك (حتى لو لم ينجح).";
+      if (q.type === "std_detective_checks") return `مهمتك في الليلة الأولى: اجعل الشرطي يحقق معك. (${rewardDesc})`;
+      if (q.type === "std_doctor_protects") return `مهمتك في الليلة الأولى: اجعل الدكتور يحميك. (${rewardDesc})`;
+      if (q.type === "std_target_two_votes") return `مهمتك في الليلة الأولى: اجعل اللاعب (${tName}) يحصل على صوتين أو أكثر في التصويت. (${rewardDesc})`;
+      if (q.type === "zombie_two_votes") return `مهمتك في الليلة الأولى (طور الزومبي): اجعل اللاعب (${tName}) يحصل على صوتين أو أكثر في التصويت. (${rewardDesc})`;
+      if (q.type === "zombie_analyst_checks") return `مهمتك في الليلة الأولى (طور الزومبي): اجعل محللة الدم تحلل دمك. (${rewardDesc})`;
+      if (q.type === "zombie_infect_target") return `مهمتك في الليلة الأولى (طور الزومبي): اجعل الزومبي يحوّل اللاعب (${tName}). (${rewardDesc})`;
+      if (q.type === "ww_two_votes") return `مهمتك في الليلة الأولى (طور المستذئب): اجعل اللاعب (${tName}) يحصل على صوتين أو أكثر في التصويت. (${rewardDesc})`;
+      if (q.type === "ww_eats_target") return `مهمتك في الليلة الأولى (طور المستذئب): اجعل المستذئب يأكل اللاعب (${tName}). (${rewardDesc})`;
+      if (q.type === "ww_votes_target") return `مهمتك في الليلة الأولى (طور المستذئب): اجعل المستذئب يصوّت على اللاعب (${tName}). (${rewardDesc})`;
+      if (q.type === "kingdom_votes_target") return `مهمتك في الليلة الأولى (طور المملكة): اجعل الملك يعدم اللاعب (${tName}). (${rewardDesc})`;
+      if (q.type === "kingdom_advisor_doubts") return `مهمتك في الليلة الأولى (طور المملكة): اجعل أحد مستشاري الملك يشك فيك. (${rewardDesc})`;
+      if (q.type === "kingdom_advisor_coup") return `مهمتك في الليلة الأولى (طور المملكة): اجعل أحد مستشاري الملك يصوّت على انقلاب ضد الملك. (${rewardDesc})`;
       return "";
     }
 
@@ -2418,6 +2441,7 @@
       hackerMissionVotes = {};
       hackerMissionVoterCursor = 0;
       hackerRoundOutcomeHtml = "";
+      hackerRevealAfterElimVote = false;
 
       chaosState = {
         events: [],
@@ -2502,7 +2526,7 @@
         }
 
         if (p.role === "hostess" || p.role === "cook") {
-          extraHtml += `<div class="alert-box"><strong>ملاحظة المضيفة والطباخ:</strong> دورك (${getRoleArabicName(p.role)}) حسب الترتيب الرقمي (الأصغر مضيفة والأكبر طباخ).</div>`;
+          extraHtml += `<div class="alert-box"><strong>ملاحظة المضيفة والطباخة:</strong> دورك (${getRoleArabicName(p.role)}) حسب الترتيب الرقمي (الأصغر مضيفة والأكبر طباخة).</div>`;
         }
 
         if (p.hasDoubleFirstVote) {
@@ -2630,6 +2654,14 @@
       if (!anyOtherMafiaAlive) {
         traitor.armedCitizenTraitor = true;
       }
+    }
+
+    function isProtectedByTwoDayQuest(playerObj) {
+      if (!playerObj || !playerObj.firstNightQuest) return false;
+      if (playerObj.firstNightQuest.type !== "survive_two_days" && playerObj.firstNightQuest.reward !== "two_day_immunity") {
+        return false;
+      }
+      return dayNumber === 1 || dayNumber === 2;
     }
 
     function rollChaosNightEvents() {
@@ -2894,7 +2926,9 @@
             feedbackDiv.innerHTML = `<div class="warn-box">لا تستطيع تحويل اللاعب (${target.name}).</div>`;
             return;
           }
-          if (!isZombieTeamMember(target)) {
+          if (isProtectedByTwoDayQuest(target)) {
+            feedbackDiv.innerHTML = `<div class="alert-box">اللاعب (${target.name}) محمي لمدة يومين ولا يتحول إلى زومبي.</div>`;
+          } else if (!isZombieTeamMember(target)) {
             const zCount = players.filter(pl => isZombieTeamMember(pl) || pl.role === "zombie_infected").length;
             target.zombieOrder = zCount + 1;
             if (target.role === "spy") {
@@ -2908,7 +2942,7 @@
           [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
           btn.disabled = false;
           btn.classList.add("selected");
-          feedbackDiv.innerHTML = `<div class="alert-box">تم تحويل <strong>${target.name}</strong> إلى زومبي هذه الليلة.</div>`;
+          feedbackDiv.innerHTML = `<div class="alert-box">تم تسجيل اختيار التحويل للاعب <strong>${target.name}</strong> هذه الليلة.</div>`;
           onDone();
         };
         actionBox.appendChild(btn);
@@ -3172,6 +3206,7 @@
 
       if (
         p.role === "citizen" ||
+        p.role === "chaotic" ||
         p.role === "villager" ||
         p.role === "commoner" ||
         p.role === "civilian" ||
@@ -3388,7 +3423,7 @@
           btn.onclick = () => {
             playClickSound();
             nightData.hostessPickId = target.id;
-            resDiv.innerHTML = `<div class="alert-box">تم وضع السم في قهوة <strong>${target.name}</strong> وسيقرر الطباخ التنفيذ أو الإبطال.</div>`;
+            resDiv.innerHTML = `<div class="alert-box">تم وضع السم في قهوة <strong>${target.name}</strong> وستقرر الطباخة التنفيذ أو الإبطال.</div>`;
             [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
             afterMainAbility();
           };
@@ -3400,11 +3435,11 @@
       if (p.role === "cook") {
         const pickedObj = nightData.hostessPickId !== null ? players.find(pl => pl.id === nightData.hostessPickId) : null;
         if (!pickedObj) {
-          actionBox.innerHTML = `<div class="alert-box"><strong>أنت الطباخ (الرقم الأكبر — من المواطنين):</strong> لم تختر المضيفة أحداً للسم هذه الليلة.</div>`;
+          actionBox.innerHTML = `<div class="alert-box"><strong>أنت الطباخة (الرقم الأكبر — من المواطنين):</strong> لم تختر المضيفة أحداً للسم هذه الليلة.</div>`;
           afterMainAbility();
           return;
         }
-        actionBox.innerHTML = `<p><strong>أنت الطباخ:</strong> اختارت المضيفة وضع السم في قهوة <strong>${pickedObj.name}</strong> — اختر قرارك:</p>`;
+        actionBox.innerHTML = `<p><strong>أنت الطباخة:</strong> اختارت المضيفة وضع السم في قهوة <strong>${pickedObj.name}</strong> — اختر قرارك:</p>`;
         const resDiv = document.createElement("div");
         actionBox.appendChild(resDiv);
 
@@ -3979,12 +4014,6 @@
       ) || null;
     }
 
-    function isProtectedBySurvivalQuest(playerObj) {
-      if (!playerObj || !playerObj.firstNightQuest) return false;
-      if (playerObj.firstNightQuest.type !== "survive_two_nights") return false;
-      return dayNumber === 3 || dayNumber === 4;
-    }
-
     function checkInstantPlanePilotDeathGameOver() {
       if (selectedGameMode !== "plane") return null;
       const pilotObj = players.find(p => p.role === "pilot");
@@ -4060,16 +4089,20 @@
             chaosState.assassinationChoices[pact.p2Id] === "agree";
 
           if (bothAgree && vic && vic.alive) {
-            vic.alive = false;
-            diedThisMorning.push(vic);
-            messages.push({ type: "warn", text: `تم اغتيال اللاعب (${vic.name}) عبر التحالف الليلي.` });
+            if (isProtectedByTwoDayQuest(vic)) {
+              messages.push({ type: "alert", text: `نجا اللاعب (${vic.name}) من الاغتيال الليلي بفضل حماية المهمة.` });
+            } else {
+              vic.alive = false;
+              diedThisMorning.push(vic);
+              messages.push({ type: "warn", text: `تم اغتيال اللاعب (${vic.name}) عبر التحالف الليلي.` });
+            }
           } else {
-            if (p1 && p1.alive) {
+            if (p1 && p1.alive && !isProtectedByTwoDayQuest(p1)) {
               p1.alive = false;
               diedThisMorning.push(p1);
               messages.push({ type: "warn", text: `مات اللاعب (${p1.name}) لعدم إتمام تحالف الاغتيال.` });
             }
-            if (p2 && p2.alive && p2.id !== (p1 ? p1.id : -1)) {
+            if (p2 && p2.alive && p2.id !== (p1 ? p1.id : -1) && !isProtectedByTwoDayQuest(p2)) {
               p2.alive = false;
               diedThisMorning.push(p2);
               messages.push({ type: "warn", text: `مات اللاعب (${p2.name}) لعدم إتمام تحالف الاغتيال.` });
@@ -4081,10 +4114,10 @@
       if (nightData.werewolfTargetId !== null) {
         const eaten = players.find(p => p.id === nightData.werewolfTargetId);
         if (eaten && eaten.alive) {
-          if (isProtectedBySurvivalQuest(eaten)) {
+          if (isProtectedByTwoDayQuest(eaten)) {
             messages.push({
               type: "alert",
-              text: `نجا اللاعب (${eaten.name}) بفضل العلاج.`
+              text: `نجا اللاعب (${eaten.name}) من الأكل الليلي بفضل حماية المهمة.`
             });
           } else {
             const bg = findBodyguardProtectingTarget(eaten.id);
@@ -4115,10 +4148,10 @@
               type: "alert",
               text: "فشلت محاولة التسميم ومرت الليلة بسلام."
             });
-          } else if (isProtectedBySurvivalQuest(poisonTarget)) {
+          } else if (isProtectedByTwoDayQuest(poisonTarget)) {
             messages.push({
               type: "alert",
-              text: `نجا اللاعب (${poisonTarget.name}) بفضل العلاج.`
+              text: `نجا اللاعب (${poisonTarget.name}) من التسميم بفضل حماية المهمة.`
             });
           } else if (nightData.pharmacyTargetId === poisonTarget.id) {
             messages.push({
@@ -4154,10 +4187,10 @@
               type: "alert",
               text: "حاولت المافيا استهداف الملك لكن الملك لا يموت من المافيا."
             });
-          } else if (isProtectedBySurvivalQuest(target)) {
+          } else if (isProtectedByTwoDayQuest(target)) {
             messages.push({
               type: "alert",
-              text: `نجا اللاعب (${target.name}) بفضل العلاج.`
+              text: `نجا اللاعب (${target.name}) من القتل الليلي بفضل حماية المهمة.`
             });
           } else {
             const bg = findBodyguardProtectingTarget(target.id);
@@ -4240,7 +4273,7 @@
 
       if (dayNumber === 2) {
         players.forEach(pl => {
-          if (pl.firstNightQuest && pl.firstNightQuest.type === "survive_two_nights" && pl.alive) {
+          if (pl.firstNightQuest && pl.firstNightQuest.type === "survive_two_days" && pl.alive) {
             pl.firstNightQuest.completed = true;
           }
         });
@@ -4484,17 +4517,36 @@
       const virusCount = choices.filter(c => c === "virus").length;
       const repairCount = choices.filter(c => c === "repair").length;
 
-      if (virusCount > repairCount) {
+      if (virusCount >= 1) {
         hackerSabotageCount++;
-        hackerRoundOutcomeHtml = `<div class="warn-box"><strong>نتيجة المنظومة:</strong> تم وضع <strong>فيروس</strong> وإفساد المنظومة (الإفساد الكلي: ${hackerSabotageCount} من ${hackerRequiredOps}).</div>`;
+        hackerRoundOutcomeHtml = `<div class="warn-box"><strong>نتيجة المنظومة:</strong> فسدت المنظومة لأنها استقبلت فيروساً (الإفساد الكلي: ${hackerSabotageCount} من ${hackerRequiredOps}).</div>`;
       } else {
         hackerRepairCount++;
-        hackerRoundOutcomeHtml = `<div class="alert-box"><strong>نتيجة المنظومة:</strong> تم تنفيذ <strong>تصليح</strong> ناجح للمنظومة (التصليح الكلي: ${hackerRepairCount} من ${hackerRequiredOps}).</div>`;
+        hackerRoundOutcomeHtml = `<div class="alert-box"><strong>نتيجة المنظومة:</strong> تم إصلاح المنظومة بنجاح (التصليح الكلي: ${hackerRepairCount} من ${hackerRequiredOps}).</div>`;
       }
 
+      hackerRevealAfterElimVote = Math.random() < 0.5;
       votingStage = "hacker_elim_vote";
       votes = {};
       voterIndex = 0;
+
+      if (!hackerRevealAfterElimVote) {
+        const choicesEl = document.getElementById("voteChoices");
+        document.getElementById("votingSectionTitle").textContent = "تصويت استبعاد المشتبه به (بالترتيب)";
+        document.getElementById("voterPrompt").textContent = "نتيجة المنظومة مؤجلة إلى ما بعد التصويت — مرّر الهاتف للتصويت بالترتيب.";
+        choicesEl.classList.remove("hidden");
+        choicesEl.innerHTML = `
+          ${hackerRoundOutcomeHtml}
+          <button type="button" id="startHackerElimVoteBtn" class="success">متابعة إلى تصويت الاستبعاد</button>
+        `;
+        document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
+        document.getElementById("startHackerElimVoteBtn").onclick = () => {
+          playClickSound();
+          prepareVoterTurn();
+        };
+        return;
+      }
+
       document.getElementById("votingSectionTitle").textContent = "تصويت استبعاد المشتبه به (بالترتيب)";
       prepareVoterTurn();
     }
@@ -4686,17 +4738,17 @@
         const voter = players[voterIndex];
         document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
 
-        const isQuestRewardActive = Boolean(
-          voter.firstNightQuest && voter.firstNightQuest.completed && dayNumber === 1
+        const canUseDirectExecuteReward = Boolean(
+          voter.firstNightQuest && voter.firstNightQuest.completed && voter.firstNightQuest.reward === "direct_execute" && dayNumber === 1
         );
 
-        if (isQuestRewardActive) {
-          choicesEl.innerHTML = `<p class="center">مهمتك نجحت: اختر أي لاعب ليتم إعدامه وكأن الملك هو من أعدمه:</p>`;
+        if (canUseDirectExecuteReward) {
+          choicesEl.innerHTML = `<p class="center">مكافأة مهمتك (إعدام مباشر بدلاً من الملك): اختر أي لاعب لإعدامه:</p>`;
           players.filter(p => p.alive).forEach(target => {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "danger";
-            btn.textContent = `إعدام سري: ${target.name}`;
+            btn.textContent = `إعدام مباشر: ${target.name}`;
             btn.onclick = () => {
               playClickSound();
               votes[voter.id] = { mode: "quest_exec", targetId: target.id };
@@ -4918,6 +4970,14 @@
       if (selectedGameMode === "chaos" && voterObj && chaosState.extraVotesByPlayerId[voterObj.id]) {
         w = Math.max(w, chaosState.extraVotesByPlayerId[voterObj.id]);
       }
+      if (
+        voterObj &&
+        voterObj.firstNightQuest &&
+        voterObj.firstNightQuest.completed &&
+        voterObj.firstNightQuest.reward === "x100_votes"
+      ) {
+        w = Math.max(w, 100);
+      }
       return w;
     }
 
@@ -4951,19 +5011,7 @@
           const qTarget = players.find(p => p.id === questExecEntry[1].targetId);
           if (qTarget && qTarget.alive) {
             qTarget.alive = false;
-            summaryLines.push(`<div class="warn-box"><strong>إعدام الملك:</strong> تم إعدام اللاعب (${qTarget.name}).</div>`);
-          }
-          const oldKing = players.find(p => p.alive && p.role === "king");
-          if (oldKing) {
-            oldKing.alive = false;
-            summaryLines.push(`<div class="warn-box"><strong>الاستفتاء:</strong> نجحت الإطاحة بالملك (${oldKing.name}) فمات.</div>`);
-          }
-          const eligibleCommoners = players.filter(p => p.alive && p.role === "commoner");
-          if (eligibleCommoners.length > 0) {
-            const chosenNextKing = eligibleCommoners[Math.floor(Math.random() * eligibleCommoners.length)];
-            chosenNextKing.role = "king";
-            newKingNoticePlayerId = chosenNextKing.id;
-            summaryLines.push(`<div class="alert-box"><strong>ملك جديد:</strong> تم اختيار لاعب جديد عشوائياً من الشعب ليكون الملك وسيصله إشعار في دوره.</div>`);
+            summaryLines.push(`<div class="warn-box"><strong>إعدام مباشر (مكافأة المهمة):</strong> تم إعدام اللاعب (${qTarget.name}).</div>`);
           }
         } else {
           let keepVotes = 0;
@@ -5022,40 +5070,18 @@
 
       evaluateQuestsAfterVoting(rawTally, rawMax, rawTop);
 
-      const hundredVoteOwner = players.find(
-        p => p.alive && p.firstNightQuest && p.firstNightQuest.completed && dayNumber === 1 && votes[p.id] !== undefined
-      );
-
       let skipCount = 0;
       const tally = {};
 
-      if (hundredVoteOwner) {
-        const specialChoice = votes[hundredVoteOwner.id];
-        if (specialChoice === "skip") {
-          skipCount += 100;
+      Object.entries(votes).forEach(([vidStr, choice]) => {
+        const voterObj = players.find(p => p.id === parseInt(vidStr, 10));
+        const weight = getVoteWeightForVoter(voterObj);
+        if (choice === "skip") {
+          skipCount += weight;
         } else {
-          tally[specialChoice] = (tally[specialChoice] || 0) + 100;
+          tally[choice] = (tally[choice] || 0) + weight;
         }
-        Object.entries(votes).forEach(([vidStr, choice]) => {
-          const vid = parseInt(vidStr, 10);
-          if (vid === hundredVoteOwner.id) return;
-          if (choice === "skip") {
-            skipCount += 1;
-          } else {
-            tally[choice] = (tally[choice] || 0) + 1;
-          }
-        });
-      } else {
-        Object.entries(votes).forEach(([vidStr, choice]) => {
-          const voterObj = players.find(p => p.id === parseInt(vidStr, 10));
-          const weight = getVoteWeightForVoter(voterObj);
-          if (choice === "skip") {
-            skipCount += weight;
-          } else {
-            tally[choice] = (tally[choice] || 0) + weight;
-          }
-        });
-      }
+      });
 
       let maxPlayerVotes = 0;
       let topCandidates = [];
@@ -5143,9 +5169,20 @@
         }
       }
 
+      isFirstVoteEver = false;
+
+      if (selectedGameMode === "hacker" && !hackerRevealAfterElimVote && hackerRoundOutcomeHtml) {
+        resultBox.innerHTML = `<div class="alert-box"><strong>جاري تحميل بيانات التصويت...</strong></div>`;
+        showScreen("voteResult");
+        setTimeout(() => {
+          resultBox.innerHTML = `<div class="${voteBoxClass}"><strong>نتيجة التصويت:</strong> ${voteMessage}</div>${hackerRoundOutcomeHtml}${extraMartyrHtml}`;
+          finalizeEndOfDayAndWinCheck();
+        }, 1200);
+        return;
+      }
+
       const prefixHtml = selectedGameMode === "hacker" && hackerRoundOutcomeHtml ? hackerRoundOutcomeHtml : "";
       resultBox.innerHTML = `${prefixHtml}<div class="${voteBoxClass}"><strong>نتيجة التصويت:</strong> ${voteMessage}</div>${extraMartyrHtml}`;
-      isFirstVoteEver = false;
 
       if (addons.reveal && dayNumber === 1 && selectedGameMode !== "hacker") {
         showScreen("discussion");
@@ -5267,10 +5304,13 @@
           gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">مات كل المافيا وكان عدد الزومبي مساوياً لعدد المواطنين أو أكثر ففاز فريق الزومبي.</p></div>`;
         } else if (aliveMafiaCount === 0 && aliveZombieCount === 0) {
           gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز فريق المواطنين بعد القضاء على المافيا والزومبي.</p></div>`;
-        } else if (aliveZombieCount === 0 && aliveMafiaCount >= aliveCitizensCount) {
+          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز المواطنون.</p></div>`;
+        } else if (aliveZombieCount >= aliveCitizensCount && aliveZombieCount > 0) {
           gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">سيطر فريق المافيا وفاز بالجولة.</p></div>`;
+          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">وصل عدد الزومبي إلى عدد المواطنين أو تجاوزه ففاز فريق الزومبي.</p></div>`;
+        } else if (aliveMafiaCount >= aliveCitizensCount && aliveMafiaCount > 0) {
+          gameEnded = true;
+          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">سيطرت المافيا وفازت بالجولة.</p></div>`;
         }
       }
 
@@ -5278,6 +5318,15 @@
         nextNightBtn.classList.add("hidden");
         restartBtn.classList.remove("hidden");
       } else {
+        if (selectedGameMode === "chaos" && chaosState.repeatVoteNext) {
+          chaosState.repeatVoteNext = false;
+          nextNightBtn.textContent = "إجراء التصويت الثاني (حدث فوضى)";
+        } else if (selectedGameMode === "chaos" && chaosState.repeatDayNext) {
+          chaosState.repeatDayNext = false;
+          nextNightBtn.textContent = "بدء نهار إضافي (حدث فوضى)";
+        } else {
+          nextNightBtn.textContent = "بدء الليلة التالية";
+        }
         nextNightBtn.classList.remove("hidden");
         restartBtn.classList.add("hidden");
       }
@@ -5287,22 +5336,15 @@
 
     document.getElementById("nextNightBtn").onclick = () => {
       playClickSound();
-      if (selectedGameMode === "chaos") {
-        if (chaosState.repeatVoteNext) {
-          chaosState.repeatVoteNext = false;
-          startDiscussionPhase(true);
-          return;
-        }
-        if (chaosState.repeatDayNext) {
-          chaosState.repeatDayNext = false;
-          startDiscussionPhase(false);
-          return;
-        }
-        if (chaosState.repeatNightNext) {
-          chaosState.repeatNightNext = false;
-          startNight();
-          return;
-        }
+      if (selectedGameMode === "chaos" && chaosState.repeatVoteNext) {
+        chaosState.repeatVoteNext = false;
+        beginVotingProcess();
+        return;
+      }
+      if (selectedGameMode === "chaos" && chaosState.repeatDayNext) {
+        chaosState.repeatDayNext = false;
+        startDiscussionPhase(false);
+        return;
       }
       dayNumber++;
       startNight();
@@ -5326,14 +5368,14 @@
     buildColorChoiceButtons("dayColorChoices", "day");
     buildColorChoiceButtons("voteColorChoices", "vote");
     syncAllSetupButtonsFromState();
-    updateMusicUI();
     updateModeUI();
+    updateMusicUI();
     applyPhaseBackground("start");
     playPhaseMusic("start");
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("sw.js").catch(() => {});
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
   </script>
