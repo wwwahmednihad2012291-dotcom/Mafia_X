@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#0a192f" />
-  <title>لعبة المافيا والأطوار</title>
+  <title>لعبة المافيا والأطوار - النسخة النهائية</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
   <link rel="apple-touch-icon" href="icon.jpg" />
@@ -106,7 +106,7 @@
       word-wrap: break-word;
     }
     p {
-      line-height: 1.65;
+      line-height: 1.7;
       color: #cbd5e1;
       margin: 8px 0;
       word-wrap: break-word;
@@ -294,44 +294,55 @@
     <div class="top-bar">
       <button type="button" id="quickMusicBtn" class="mini-btn">🎵 الموسيقى: <span id="quickMusicLabel">80%</span></button>
       <div class="top-right-group">
-        <button type="button" id="openHelpBtn" class="help-circle-btn" title="شرح اللعبة">؟</button>
+        <button type="button" id="openHelpBtn" class="help-circle-btn" title="شرح اللعبة المفصل">؟</button>
         <button type="button" id="openSettingsBtn" class="mini-btn">⚙️ الإعدادات</button>
       </div>
     </div>
     <div class="music-status" id="musicModeStatus">موسيقى المرحلة: المقدمة والوظائف والأسماء</div>
 
-    <!-- شاشة الشرح الكامل -->
+    <!-- شاشة الشرح المفصل -->
     <div id="helpScreen" class="hidden">
-      <div class="center"><span class="sub-pill">دليل اللعبة الكامل</span></div>
-      <h2>شرح اللعبة خطوة بخطوة</h2>
+      <div class="center"><span class="sub-pill">دليل اللعبة المفصل الكامل</span></div>
+      <h2>شرح اللعبة والأطوار والوظائف والمهام</h2>
 
       <div class="box">
-        <h3>1. الفكرة العامة</h3>
-        <p>لعبة اجتماعية بتمرير الهاتف سراً بين اللاعبين: في الليل تُنفَّذ القدرات والمهام، وفي الصباح تظهر التقارير، ثم يبدأ النقاش والتصويت أو حكم العمدة.</p>
+        <h3>1. الفكرة العامة ونظام اللعب</h3>
+        <p>• تُلعب اللعبة بتمرير الهاتف سراً بين اللاعبين خطوة بخطوة: أولاً معرفة الأدوار بالترتيب، ثم الليل وتنفيذ القدرات أو المهام السرية، ثم تقرير الصباح، ثم النقاش والتصويت أو حكم العمدة، وأخيراً ملخص اليوم وفحص شروط الفوز.</p>
+        <p>• أي لاعب يخرج أثناء اللعبة يتم استبعاده من الأدوار والقدرات والتصويت، مع عرض عبارة الخروج المناسبة للطور.</p>
       </div>
 
       <div class="box">
-        <h3>2. الأطوار الأربعة</h3>
-        <p>• <strong>الطور العادي:</strong> مافيا ومواطنون وأدوار قابلة للتشغيل والإطفاء.</p>
-        <p>• <strong>طور الزومبي:</strong> زومبي يحوّل اللاعبين، ومحلل دم يكشف الزومبي، و<strong>مدنيون</strong>.</p>
-        <p>• <strong>طور المستذئب:</strong> مستذئبون يأكلون ليلاً و<strong>قرويون</strong>.</p>
-        <p>• <strong>طور العمدة:</strong> مافيا، وزراء (1 إلى 3) قرارهم يظهر للعمدة وقت اختيار من يعدم، وعمدة، و<strong>شعب</strong>.</p>
+        <h3>2. الطور العادي والوظائف المضافة</h3>
+        <p>• <strong>المافيا، الجاسوسة، الشرطي، الدكتور، الجندي، القديسة، المعضل، الشهيدة، محللة الدم، الزومبي، والمواطن:</strong> كل دور يؤدي مهامه وفق إعداداتك.</p>
+        <p>• <strong>الحارس الشخصي (الطور العادي / الطيارة):</strong> يختار لاعباً كل ليلة؛ إذا تعرّض هذا اللاعب لقتل ليلي أو تسميم يموت الحارس بدلاً عنه، وإذا اختار عضو مافيا دون أن يعلم تنطبق نفس التضحية. يُعرض في الصباح: <em>تم تضحية اللاعب (فلان) الحارس الشخصي من أجل إنقاذ اللاعب (فلان)</em>.</p>
+        <p>• <strong>الصحفي (الطور العادي):</strong> يختار لاعباً في ليلة ما ليعرف وظيفته، ويستطيع اختيار نشر هذه الوظيفة علناً في تقرير الصباح أو إبقاءها سرية لنفسه.</p>
+        <p>• <strong>المخادع (الطور العادي):</strong> مواطن في الحقيقة لكنه يظهر للشرطي عند التحقيق أنه مافيا، ويظهر للمافيا كأنه واحد منهم دون أن يعرف المخادع هوية المافيا الحقيقيين.</p>
       </div>
 
       <div class="box">
-        <h3>3. الشخصيات والمهام والإضافات</h3>
-        <p>• <strong>الرسائل:</strong> نصف اللاعبين بالليلة الأولى يكتبون رسالة، وتُظهر رسالة واحدة عشوائياً صباح اليوم الثاني.</p>
-        <p>• <strong>الشك:</strong> قدرة شك في الليلة الأولى لمواطن 100%، وتظهر رسالة (أحدهم يشك بـ فلان) باليوم الأول والثاني.</p>
-        <p>• <strong>تدبيل الأصوات:</strong> لاعب عشوائي بالليلة الأولى صوته يُحسب بصوتين في أول تصويت.</p>
-        <p>• <strong>الكشف:</strong> بعد انتهاء التصويت الأول يصوّت اللاعبون لمرشح الكشف (بدون سكيب، وعند التعادل يُختار عشوائياً)، وفي الليلة التالية يكشف مهنة لاعب.</p>
-        <p>• <strong>المهام (الليلة الأولى):</strong> مهمة عشوائية حسب الطور؛ إذا نجحت يُحسب صوت صاحبها كـ 100 صوت سراً (أو يختار هو الإعدام كأن العمدة أعدمه في طور العمدة).</p>
+        <h3>3. طور المبنى (العمارة)</h3>
+        <p>• يضم: <strong>المافيا</strong> (1 إلى 2)، <strong>محقق المافيا</strong> (1 ثابت)، <strong>خائن المافيا</strong> (0 إلى 1)، <strong>خائن السكان</strong> (0 إلى 1)، <strong>الممرضة</strong> (1)، <strong>الشرطي</strong> (1)، والبقية <strong>سكان المبنى</strong>. يُشترط تفعيل خائن المافيا أو خائن السكان أو كليهما معاً.</p>
+        <p>• أعضاء المافيا لا يعرفون بعضهم في البداية؛ محقق المافيا يختار من يقتل كل ليلة ويحقق اللاعبين، وإذا اكتشف اثنين من السكان أنهما مافيا ينشأ رابط علم متبادل بينهم (يعرفون أنه عرف ويعرف هو أنهم عرفوا، دون كشف المافيا الثاني بينهم).</p>
+        <p>• <strong>خائن المافيا:</strong> يظهر لمحقق المافيا أنه مافيا وينكشف أمامه محقق المافيا، وبما أن الخائن من فريق المواطنين يمكنه فضح محقق المافيا في النقاش، بينما تُسند قدرة القتل العشوائية لأحد المافيا دون أن يعرف زملاءه؛ وإذا حققه الشرطي يظهر أنه مافيا.</p>
+        <p>• <strong>خائن السكان:</strong> من فريق المافيا متنكر كأنه من سكان المبنى؛ يظهر للشرطي أنه مواطن ولكن يظهر لمحقق المافيا أنه من سكان المبنى. وإذا مات جميع المافيا وبقي حياً يحمل السلاح ويبدأ بالقتل.</p>
+        <p>• عند موت أو إعدام أي لاعب في طور المبنى يظهر: <em>تم رمي اللاعب (فلان) من أعلى سطح المبنى</em>.</p>
       </div>
 
       <div class="box">
-        <h3>4. الصور والصوت والكتم والحفظ</h3>
-        <p>• يمكنك تفعيل أو إطفاء صور المراحل (<code>start.jpg</code>، <code>day.jpg</code>، <code>night.jpg</code>، <code>vote.jpg</code>) أو الرجوع إلى الألوان من الإعدادات.</p>
-        <p>• يمكنك التحكم بمستوى الصوت، التبديل بين أغنيتين لكل مرحلة، كتم الموسيقى أو إطفاء أصوات الضغط (تتوقف تلقائياً في الليل).</p>
-        <p>• الإعدادات والأسماء تُحفظ تلقائياً في المتصفح بدون الحاجة للخروج من اللعبة، وعند الرجوع تجدها محفوظة.</p>
+        <h3>4. طور الطيارة</h3>
+        <p>• <strong>الطيار:</strong> يُختار عشوائياً (من المواطنين أو المافيا) ولا يعرف فريقه ولا يعرفونه. يضع مظلة تحت مقعد لاعب واحد كل ليلة، ولا يمكنه اختيار نفس اللاعب في الليلتين التاليتين (يعود متاحاً بعد ليلتين، مثلاً الليلة 1 ثم الليلة 4). إذا مات الطيار يوزّع من اختاره المظلات لفريقه، وإذا فاز فريق من اختاره يشارك الطيار في الفوز.</p>
+        <p>• <strong>مساعدة الطيار (من المواطنين):</strong> في ليلتها الأولى تختار خياراً واحداً فقط ولا يتكرر ولا يمكن تبديله: (1) معرفة مكان وضع المظلات عند كل تصويت، (2) معرفة هل الطيار مافيا أم لا دون معرفة هويته، أو (3) معرفة هوية الطيار مباشرة.</p>
+        <p>• <strong>المضيفة والطباخ (كلاهما من المواطنين):</strong> لا يعرف أحدهما الآخر، وصاحب الرقم الأصغر يكون المضيفة وصاحب الرقم الأكبر يكون الطباخ. المضيفة تختار لاعباً لوضع السم في قهوته، والطباخ يرى اختيارها ويقرر إتمام التسميم أو إبطال السم.</p>
+        <p>• <strong>المافيا</strong> (1 إلى 3)، <strong>المحقق</strong>، <strong>الصيدلاني</strong> (يعالج لاعباً ويحميه من المافيا والتسميم)، <strong>الحارس الشخصي</strong> (يضحي بنفسه إذا قُتل من يحميه ويظهر اسمه وتضحيته)، <strong>البنت الغنية</strong> (تشرب الماتشا لا القهوة فتُفشل محاولة التسميم وتمر الليلة دون ضحية)، والبقية <strong>ركاب الطيارة</strong>.</p>
+        <p>• عند الخروج في طور الطيارة: <em>تم رمي اللاعب (فلان) من الطيارة</em> عند القتل أو الإعدام، و<em>تم تسميم اللاعب (فلان)</em> عند التسميم.</p>
+      </div>
+
+      <div class="box">
+        <h3>5. المهام والمنتقم والتحالف الصامت والإضافات</h3>
+        <p>• <strong>المنتقم:</strong> يمكن تفعيله ضمن خيارات الليلة الأولى؛ إذا خرج بالتصويت يعطّل قدرات المهن في الليلة التالية مع بقاء المهارات والمهام فعالة.</p>
+        <p>• <strong>المهام العشوائية (الليلة الأولى):</strong> تحتفظ بجميع مهام الأطوار السابقة وتضيف: (1) <strong>مهمة النجاة حتى الصباح</strong> لغير الأشرار، فإذا نجا بعد الليلة الثانية يصبح محمياً ليلياً في الليلتين الثالثة والرابعة ويُعرض للبقية أنه نجا بسبب العلاج؛ (2) <strong>مهمة إبعاد الشبهات</strong> بحصول صاحبها على 0 صوت في التصويت الأول؛ (3) <strong>مهمة توجيه الأصوات</strong> بجعل اللاعب الذي صوّت عليه يحصل على أعلى عدد أصوات.</p>
+        <p>• <strong>التحالف الصامت:</strong> قدرة للاعبين عشوائيين يمتلكان فرصتين في الليلة الأولى والثانية للتعرّف على بعضهما؛ إذا نجحا وبقيا أحياء يُحسب صوتهما حاسماً أو يُقصى من يختارانه سراً دون كشف هويتهما للبقية.</p>
+        <p>• <strong>الأسماء والملفات والإعدادات:</strong> تم اعتماد مسميات الجاسوسة، الشهيدة، محللة الدم، القديسة، الممرضة، ساكن المبنى، خائن السكان، وركاب الطيارة، مع حفظ الإعدادات والأسماء تلقائياً ودعم الصور والأصوات.</p>
       </div>
 
       <button type="button" id="closeHelpBtn" class="success">رجوع وإكمال اللعب</button>
@@ -412,6 +423,8 @@
         <label>طور اللعب</label>
         <div class="grid-2" id="gameModeButtons" style="margin-bottom: 8px;">
           <button type="button" class="count-btn selected" data-mode="standard">الطور العادي</button>
+          <button type="button" class="count-btn" data-mode="building">طور المبنى</button>
+          <button type="button" class="count-btn" data-mode="plane">طور الطيارة</button>
           <button type="button" class="count-btn" data-mode="zombie">طور الزومبي</button>
           <button type="button" class="count-btn" data-mode="werewolf">طور المستذئب</button>
           <button type="button" class="count-btn" data-mode="mayor">طور العمدة</button>
@@ -435,13 +448,13 @@
         </div>
 
         <div class="box">
-          <h3>الوظائف والمهام (يمكن تفعيلها أو إطفائها حتى من 4 لاعبين)</h3>
+          <h3>الوظائف (يمكن تفعيلها أو إطفائها حتى من 4 لاعبين)</h3>
           <div class="toggle-row">
             <span>الزومبي (فريق مستقل يحوّل اللاعبين ولا يقتلهم)</span>
             <button type="button" id="toggleZombie" class="toggle-btn secondary">مطفأ</button>
           </div>
           <div class="toggle-row">
-            <span>الجاسوس (يبحث عن المافيا ولا يعرفهم من البداية ويمكن أن يتحول لزومبي)</span>
+            <span>الجاسوسة (تبحث عن المافيا ولا تعرفهم من البداية ويمكن أن تتحول لزومبي)</span>
             <button type="button" id="toggleSpy" class="toggle-btn secondary">مطفأ</button>
           </div>
           <div class="toggle-row">
@@ -453,11 +466,23 @@
             <button type="button" id="toggleDoctor" class="toggle-btn success">مفعّل</button>
           </div>
           <div class="toggle-row">
-            <span>الجندي (مقاومة الرصاص وتلقي تنبيه تحقيق الجاسوس)</span>
+            <span>الحارس الشخصي (يختار لاعباً ويموت بداله إذا تعرّض لقتل ليلي أو تسميم)</span>
+            <button type="button" id="toggleBodyguard" class="toggle-btn secondary">مطفأ</button>
+          </div>
+          <div class="toggle-row">
+            <span>الصحفي (يعرف وظيفة لاعب ليلاً ويختار نشرها صباحاً أو إبقاءها سرية)</span>
+            <button type="button" id="toggleJournalist" class="toggle-btn secondary">مطفأ</button>
+          </div>
+          <div class="toggle-row">
+            <span>المخادع (يظهر للشرطي كأنه مافيا وللمافيا كأنه منهم وهو في الحقيقة مواطن)</span>
+            <button type="button" id="toggleDeceiver" class="toggle-btn secondary">مطفأ</button>
+          </div>
+          <div class="toggle-row">
+            <span>الجندي (مقاومة الرصاص وتلقي تنبيه تحقيق الجاسوسة)</span>
             <button type="button" id="toggleSoldier" class="toggle-btn success">مفعّل</button>
           </div>
           <div class="toggle-row">
-            <span>الكاهن (يرجع لاعباً ميتاً واحداً في ليلة واحدة فقط)</span>
+            <span>القديسة (ترجع لاعباً ميتاً واحداً في ليلة واحدة فقط)</span>
             <button type="button" id="togglePriest" class="toggle-btn success">مفعّل</button>
           </div>
           <div class="toggle-row">
@@ -465,20 +490,55 @@
             <button type="button" id="toggleJinx" class="toggle-btn success">مفعّل</button>
           </div>
           <div class="toggle-row">
-            <span>الشهيد (يختار شخصاً بالليل؛ يموت معه إذا مات صباحاً وكان مافيا أو صوّت عليه وطُرد الشهيد)</span>
+            <span>الشهيدة (تختار شخصاً بالليل؛ يموت معها إذا ماتت صباحاً وكان مافيا أو صوّت عليه وطُردت)</span>
             <button type="button" id="toggleMartyr" class="toggle-btn success">مفعّل</button>
           </div>
           <div class="toggle-row">
-            <span>محلل الدم (يكشف هل الشخص زومبي أم لا ولا يتحول لزومبي)</span>
+            <span>محللة الدم (تكشف هل الشخص زومبي أم لا ولا تتحول لزومبي)</span>
             <button type="button" id="toggleBloodAnalyst" class="toggle-btn success">مفعّل</button>
           </div>
         </div>
       </div>
 
+      <div id="buildingModeBlock" class="box hidden">
+        <h3>طور المبنى (العمارة)</h3>
+        <div class="input-group">
+          <label>عدد المافيا (من 1 إلى 2)</label>
+          <div class="grid-2" id="buildingMafiaCountButtons" style="margin-bottom: 6px;">
+            <button type="button" class="count-btn selected" data-bmafia="1">1 مافيا</button>
+            <button type="button" class="count-btn" data-bmafia="2">2 مافيا</button>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <span>خائن المافيا (يظهر لمحقق المافيا كأنه مافيا ويعرف هويته، ومن المواطنين)</span>
+          <button type="button" id="toggleMafiaTraitor" class="toggle-btn success">مفعّل</button>
+        </div>
+        <div class="toggle-row">
+          <span>خائن السكان (من المافيا متنكر كساكن؛ يظهر للشرطي مواطن ولمحقق المافيا ساكن)</span>
+          <button type="button" id="toggleCitizenTraitor" class="toggle-btn success">مفعّل</button>
+        </div>
+        <p>• يضم الطور: المافيا، محقق المافيا (1 ثابت)، الممرضة (1)، الشرطي (1)، وخائن المافيا / خائن السكان (تفعيل واحد على الأقل أو كليهما)، والبقية <strong>سكان المبنى</strong>.</p>
+        <p>• عند موت أو إعدام أي لاعب يظهر: <strong>تم رمي اللاعب فلان من أعلى سطح المبنى</strong>.</p>
+      </div>
+
+      <div id="planeModeBlock" class="box hidden">
+        <h3>طور الطيارة</h3>
+        <div class="input-group">
+          <label>عدد المافيا (من 1 إلى 3)</label>
+          <div class="grid-counts" id="planeMafiaCountButtons" style="margin-bottom: 6px;">
+            <button type="button" class="count-btn" data-pmafia="1">1 مافيا</button>
+            <button type="button" class="count-btn selected" data-pmafia="2">2 مافيا</button>
+            <button type="button" class="count-btn" data-pmafia="3">3 مافيا</button>
+          </div>
+        </div>
+        <p>• يضم الطور: <strong>الطيار</strong> (فترة راحة ليلتين بعد اختيار أي لاعب)، <strong>مساعدة الطيار</strong> (3 خيارات لمرة واحدة في أول ليلة)، <strong>المضيفة</strong> (الرقم الأصغر) و<strong>الطباخ</strong> (الرقم الأكبر)، <strong>المافيا</strong>، <strong>المحقق</strong>، <strong>الصيدلاني</strong>، <strong>الحارس الشخصي</strong>، <strong>البنت الغنية</strong> (الماتشا تبطل السم)، والبقية <strong>ركاب الطيارة</strong>.</p>
+        <p>• الخروج يكون بـ: <strong>تم رمي اللاعب فلان من الطيارة</strong> أو <strong>تم تسميم اللاعب فلان</strong>.</p>
+      </div>
+
       <div id="zombieModeBlock" class="box hidden">
         <h3>طور الزومبي الخاص</h3>
-        <p>• جميع اللاعبين <strong>مدنيون</strong> ما عدا <strong>زومبي</strong> يحوّل اللاعبين بالليل، و<strong>محلل دم</strong> يحلل الدم كل ليلة لمعرفة من هو الزومبي ومن لا.</p>
-        <p>• إذا اختار الزومبي مافيا أو محلل دم يظهر له: <strong>لا تستطيع تحويل اللاعب فلان</strong> في نفس الليلة.</p>
+        <p>• جميع اللاعبين <strong>مدنيون</strong> ما عدا <strong>زومبي</strong> يحوّل اللاعبين بالليل، و<strong>محللة دم</strong> تحلل الدم كل ليلة لمعرفة من هو الزومبي ومن لا.</p>
+        <p>• إذا اختار الزومبي مافيا أو محللة دم يظهر له: <strong>لا تستطيع تحويل اللاعب فلان</strong> في نفس الليلة.</p>
       </div>
 
       <div id="werewolfModeBlock" class="box hidden">
@@ -518,7 +578,15 @@
       </div>
 
       <div class="box">
-        <h3>إضافات إضافية لكل الأطوار (مطفأة بالافتراضي)</h3>
+        <h3>إضافات ومهام وقدرات الليلة الأولى</h3>
+        <div class="toggle-row">
+          <span>المنتقم (إذا خرج بالتصويت يعطّل قدرات المهن لليلة كاملة مع بقاء المهارات والمهام)</span>
+          <button type="button" id="addonAvenger" class="toggle-btn secondary">مطفأ</button>
+        </div>
+        <div class="toggle-row">
+          <span>التحالف الصامت (لاعبان عشوائيان بفرصتين في الليلتين 1 و2 للتعرّف على بعضهما)</span>
+          <button type="button" id="addonSilentAlliance" class="toggle-btn secondary">مطفأ</button>
+        </div>
         <div class="toggle-row">
           <span>1. رسائل (نصف اللاعبين بالليلة الأولى يرسلون رسالة وتُنشر رسالة واحدة فقط صباح اليوم الثاني)</span>
           <button type="button" id="addonMessages" class="toggle-btn secondary">مطفأ</button>
@@ -536,7 +604,7 @@
           <button type="button" id="addonReveal" class="toggle-btn secondary">مطفأ</button>
         </div>
         <div class="toggle-row">
-          <span>5. مهمة الليلة الأولى العشوائية (مهمة حسب الطور وتمنح قوة تصويت 100 أو إعدام سري بالعمدة)</span>
+          <span>5. مهمة الليلة الأولى العشوائية (مهام الطور + النجاة حتى الصباح + إبعاد الشبهات + توجيه الأصوات)</span>
           <button type="button" id="addonFirstNightQuest" class="toggle-btn secondary">مطفأ</button>
         </div>
       </div>
@@ -636,7 +704,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "mafia_modes_saved_state_v1";
+    const STORAGE_KEY = "mafia_modes_saved_state_v2";
 
     function createGeneratedArtworkDataUrl(kind, hexColor) {
       const safeHex = hexColor || "#194878";
@@ -1051,6 +1119,8 @@
     let selectedGameMode = "standard";
     let selectedCount = 6;
     let selectedMafiaCount = 2;
+    let selectedBuildingMafiaCount = 1;
+    let selectedPlaneMafiaCount = 2;
     let selectedWerewolfCount = 1;
     let selectedMayorMafiaCount = 2;
     let selectedMayorMinistersCount = 2;
@@ -1062,14 +1132,21 @@
       spy: false,
       detective: true,
       doctor: true,
+      bodyguard: false,
+      journalist: false,
+      deceiver: false,
       soldier: true,
       priest: true,
       jinx: true,
       martyr: true,
-      bloodAnalyst: true
+      bloodAnalyst: true,
+      mafiaTraitor: true,
+      citizenTraitor: true
     };
 
     let addons = {
+      avenger: false,
+      silentAlliance: false,
       messages: false,
       doubt: false,
       doubleVote: false,
@@ -1090,6 +1167,12 @@
     let isFirstVoteEver = true;
     let pendingMorningMessagesFromNight1 = [];
     let pendingDoubtAnnouncements = [];
+    let disableProfessionAbilitiesTonight = false;
+    let pendingAvengerDisableNextNight = false;
+    let planePilotHelmetHolderId = null;
+    let planeAssistantIntelMode = null; // "seats" | "is_mafia" | "identity" | null
+    let planeAssistantIsPilotMafiaResult = null;
+    let planeAssistantPilotNameResult = null;
 
     let nightData = {
       mafiaTargetId: null,
@@ -1099,12 +1182,19 @@
       werewolfTargetId: null,
       werewolfChosenById: null,
       doctorTargetId: null,
+      pharmacyTargetId: null,
+      bodyguardPickById: {},
+      pilotPickById: null,
+      hostessPickId: null,
+      cookDecision: null, // "allow_poison" | "cancel_poison"
+      journalistReports: [],
       spyTargetId: null,
       priestReviveId: null,
       priestUsedById: null,
       jinxTargetId: null,
       martyrPickById: {},
       bloodAnalystTargetId: null,
+      buildingInvestigatorChoice: null,
       ministerSuspects: [],
       submittedMessages: [],
       doubtTargets: [],
@@ -1142,6 +1232,8 @@
           selectedGameMode,
           selectedCount,
           selectedMafiaCount,
+          selectedBuildingMafiaCount,
+          selectedPlaneMafiaCount,
           selectedWerewolfCount,
           selectedMayorMafiaCount,
           selectedMayorMinistersCount,
@@ -1172,6 +1264,8 @@
         if (data.selectedGameMode) selectedGameMode = data.selectedGameMode;
         if (typeof data.selectedCount === "number") selectedCount = data.selectedCount;
         if (typeof data.selectedMafiaCount === "number") selectedMafiaCount = data.selectedMafiaCount;
+        if (typeof data.selectedBuildingMafiaCount === "number") selectedBuildingMafiaCount = data.selectedBuildingMafiaCount;
+        if (typeof data.selectedPlaneMafiaCount === "number") selectedPlaneMafiaCount = data.selectedPlaneMafiaCount;
         if (typeof data.selectedWerewolfCount === "number") selectedWerewolfCount = data.selectedWerewolfCount;
         if (typeof data.selectedMayorMafiaCount === "number") selectedMayorMafiaCount = data.selectedMayorMafiaCount;
         if (typeof data.selectedMayorMinistersCount === "number") selectedMayorMinistersCount = data.selectedMayorMinistersCount;
@@ -1300,6 +1394,12 @@
       document.querySelectorAll("#mafiaCountButtons button").forEach(b => {
         b.classList.toggle("selected", parseInt(b.getAttribute("data-mafia"), 10) === selectedMafiaCount);
       });
+      document.querySelectorAll("#buildingMafiaCountButtons button").forEach(b => {
+        b.classList.toggle("selected", parseInt(b.getAttribute("data-bmafia"), 10) === selectedBuildingMafiaCount);
+      });
+      document.querySelectorAll("#planeMafiaCountButtons button").forEach(b => {
+        b.classList.toggle("selected", parseInt(b.getAttribute("data-pmafia"), 10) === selectedPlaneMafiaCount);
+      });
       document.querySelectorAll("#werewolfCountButtons button").forEach(b => {
         b.classList.toggle("selected", parseInt(b.getAttribute("data-ww"), 10) === selectedWerewolfCount);
       });
@@ -1315,11 +1415,16 @@
         spy: "toggleSpy",
         detective: "toggleDetective",
         doctor: "toggleDoctor",
+        bodyguard: "toggleBodyguard",
+        journalist: "toggleJournalist",
+        deceiver: "toggleDeceiver",
         soldier: "toggleSoldier",
         priest: "togglePriest",
         jinx: "toggleJinx",
         martyr: "toggleMartyr",
-        bloodAnalyst: "toggleBloodAnalyst"
+        bloodAnalyst: "toggleBloodAnalyst",
+        mafiaTraitor: "toggleMafiaTraitor",
+        citizenTraitor: "toggleCitizenTraitor"
       };
       Object.entries(roleMap).forEach(([k, id]) => {
         const btn = document.getElementById(id);
@@ -1329,6 +1434,8 @@
       });
 
       const addonMap = {
+        avenger: "addonAvenger",
+        silentAlliance: "addonSilentAlliance",
         messages: "addonMessages",
         doubt: "addonDoubt",
         doubleVote: "addonDoubleVote",
@@ -1351,19 +1458,29 @@
 
     function updateModeUI() {
       const stdBlock = document.getElementById("standardSettingsBlock");
+      const bldBlock = document.getElementById("buildingModeBlock");
+      const plnBlock = document.getElementById("planeModeBlock");
       const zomBlock = document.getElementById("zombieModeBlock");
       const wwBlock = document.getElementById("werewolfModeBlock");
       const mayorBlock = document.getElementById("mayorModeBlock");
       const hintEl = document.getElementById("modeHintBox");
 
       stdBlock.classList.add("hidden");
+      bldBlock.classList.add("hidden");
+      plnBlock.classList.add("hidden");
       zomBlock.classList.add("hidden");
       wwBlock.classList.add("hidden");
       mayorBlock.classList.add("hidden");
 
-      if (selectedGameMode === "zombie") {
+      if (selectedGameMode === "building") {
+        bldBlock.classList.remove("hidden");
+        hintEl.innerHTML = "<strong>طور المبنى:</strong> مافيا، محقق مافيا، خائن المافيا وخائن السكان، ممرضة، شرطة، وسكان المبنى؛ الخروج برمي اللاعب من أعلى سطح المبنى.";
+      } else if (selectedGameMode === "plane") {
+        plnBlock.classList.remove("hidden");
+        hintEl.innerHTML = "<strong>طور الطيارة:</strong> الطيار، مساعدة الطيار، المضيفة والطباخ، المافيا، المحقق، الصيدلاني، الحارس الشخصي، البنت الغنية، وركاب الطيارة.";
+      } else if (selectedGameMode === "zombie") {
         zomBlock.classList.remove("hidden");
-        hintEl.innerHTML = "<strong>طور الزومبي:</strong> مدنيون + زومبي يحوّلهم + محلل دم يكشف الزومبي.";
+        hintEl.innerHTML = "<strong>طور الزومبي:</strong> مدنيون + زومبي يحوّلهم + محللة دم تكشف الزومبي.";
       } else if (selectedGameMode === "werewolf") {
         wwBlock.classList.remove("hidden");
         hintEl.innerHTML = "<strong>طور المستذئب:</strong> مستذئبون (1 إلى 3) وقرويون؛ المستذئب يأكل لاعباً كل ليلة ويظهر (تم أكل اللاعب فلان).";
@@ -1412,6 +1529,28 @@
         playClickSound();
         selectedMafiaCount = parseInt(btn.getAttribute("data-mafia"), 10);
         document.querySelectorAll("#mafiaCountButtons button").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        validateSetup();
+        persistAllState();
+      };
+    });
+
+    document.querySelectorAll("#buildingMafiaCountButtons button").forEach(btn => {
+      btn.onclick = () => {
+        playClickSound();
+        selectedBuildingMafiaCount = parseInt(btn.getAttribute("data-bmafia"), 10);
+        document.querySelectorAll("#buildingMafiaCountButtons button").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        validateSetup();
+        persistAllState();
+      };
+    });
+
+    document.querySelectorAll("#planeMafiaCountButtons button").forEach(btn => {
+      btn.onclick = () => {
+        playClickSound();
+        selectedPlaneMafiaCount = parseInt(btn.getAttribute("data-pmafia"), 10);
+        document.querySelectorAll("#planeMafiaCountButtons button").forEach(b => b.classList.remove("selected"));
         btn.classList.add("selected");
         validateSetup();
         persistAllState();
@@ -1468,11 +1607,16 @@
     setupRoleToggle("toggleSpy", "spy", true);
     setupRoleToggle("toggleDetective", "detective");
     setupRoleToggle("toggleDoctor", "doctor");
+    setupRoleToggle("toggleBodyguard", "bodyguard");
+    setupRoleToggle("toggleJournalist", "journalist");
+    setupRoleToggle("toggleDeceiver", "deceiver");
     setupRoleToggle("toggleSoldier", "soldier");
     setupRoleToggle("togglePriest", "priest");
     setupRoleToggle("toggleJinx", "jinx");
     setupRoleToggle("toggleMartyr", "martyr");
     setupRoleToggle("toggleBloodAnalyst", "bloodAnalyst");
+    setupRoleToggle("toggleMafiaTraitor", "mafiaTraitor");
+    setupRoleToggle("toggleCitizenTraitor", "citizenTraitor");
 
     function setupAddonToggle(id, key) {
       const btn = document.getElementById(id);
@@ -1485,6 +1629,8 @@
       };
     }
 
+    setupAddonToggle("addonAvenger", "avenger");
+    setupAddonToggle("addonSilentAlliance", "silentAlliance");
     setupAddonToggle("addonMessages", "messages");
     setupAddonToggle("addonDoubt", "doubt");
     setupAddonToggle("addonDoubleVote", "doubleVote");
@@ -1501,6 +1647,23 @@
       const warnEl = document.getElementById("setupWarningBox");
       if (selectedGameMode === "standard" && selectedMafiaCount >= selectedCount) {
         warnEl.innerHTML = "عدد المافيا لازم يكون أقل من عدد اللاعبين حتى تبقى الجولة قابلة للعب.";
+        warnEl.classList.remove("hidden");
+        return false;
+      }
+      if (selectedGameMode === "building") {
+        if (!roleToggles.mafiaTraitor && !roleToggles.citizenTraitor) {
+          warnEl.innerHTML = "في طور المبنى لازم تفعّل خائن المافيا أو خائن السكان على الأقل (أو كليهما).";
+          warnEl.classList.remove("hidden");
+          return false;
+        }
+        if (selectedBuildingMafiaCount >= selectedCount) {
+          warnEl.innerHTML = "عدد المافيا لازم يكون أقل من عدد اللاعبين.";
+          warnEl.classList.remove("hidden");
+          return false;
+        }
+      }
+      if (selectedGameMode === "plane" && selectedPlaneMafiaCount >= selectedCount) {
+        warnEl.innerHTML = "عدد المافيا في طور الطيارة لازم يكون أقل من عدد اللاعبين.";
         warnEl.classList.remove("hidden");
         return false;
       }
@@ -1572,6 +1735,37 @@
     function assignRoles(count) {
       const pool = [];
 
+      if (selectedGameMode === "building") {
+        const mCount = Math.min(selectedBuildingMafiaCount, Math.max(1, count - 2));
+        for (let i = 0; i < mCount; i++) pool.push("mafia");
+        if (pool.length < count) pool.push("mafia_investigator");
+        if (pool.length < count) pool.push("nurse");
+        if (pool.length < count) pool.push("detective");
+        if (roleToggles.mafiaTraitor && pool.length < count) pool.push("mafia_traitor");
+        if (roleToggles.citizenTraitor && pool.length < count) pool.push("citizen_traitor");
+        while (pool.length < count) {
+          pool.push("building_resident");
+        }
+        return shuffle(pool);
+      }
+
+      if (selectedGameMode === "plane") {
+        const mCount = Math.min(selectedPlaneMafiaCount, Math.max(1, count - 2));
+        for (let i = 0; i < mCount; i++) pool.push("mafia");
+        if (pool.length < count) pool.push("pilot");
+        if (pool.length < count) pool.push("pilot_assistant");
+        if (pool.length < count) pool.push("hostess");
+        if (pool.length < count) pool.push("cook");
+        if (pool.length < count) pool.push("detective");
+        if (pool.length < count) pool.push("pharmacist");
+        if (pool.length < count) pool.push("bodyguard");
+        if (pool.length < count) pool.push("rich_girl");
+        while (pool.length < count) {
+          pool.push("passenger");
+        }
+        return shuffle(pool);
+      }
+
       if (selectedGameMode === "mayor") {
         const mCount = Math.min(selectedMayorMafiaCount, Math.max(1, count - 2));
         for (let i = 0; i < mCount; i++) pool.push("mafia");
@@ -1609,6 +1803,9 @@
       if (roleToggles.spy && pool.length < count) pool.push("spy");
       if (roleToggles.detective && pool.length < count) pool.push("detective");
       if (roleToggles.doctor && pool.length < count) pool.push("doctor");
+      if (roleToggles.bodyguard && pool.length < count) pool.push("bodyguard");
+      if (roleToggles.journalist && pool.length < count) pool.push("journalist");
+      if (roleToggles.deceiver && pool.length < count) pool.push("deceiver");
       if (roleToggles.soldier && pool.length < count) pool.push("soldier");
       if (roleToggles.priest && pool.length < count) pool.push("priest");
       if (roleToggles.jinx && pool.length < count) pool.push("jinx");
@@ -1629,6 +1826,7 @@
     function isMafiaTeamMember(p) {
       if (p.role === "zombie_leader" || p.role === "zombie_infected") return false;
       if (p.role === "spy") return !p.turnedZombie;
+      if (p.role === "citizen_traitor") return !p.armedCitizenTraitor;
       return p.role === "mafia";
     }
 
@@ -1637,7 +1835,15 @@
     }
 
     function isPureCitizenForDoubt(p) {
-      return p.role === "citizen" || p.role === "civilian" || p.role === "villager" || p.role === "commoner";
+      return (
+        p.role === "citizen" ||
+        p.role === "civilian" ||
+        p.role === "villager" ||
+        p.role === "commoner" ||
+        p.role === "building_resident" ||
+        p.role === "passenger" ||
+        p.role === "rich_girl"
+      );
     }
 
     function getRoleArabicName(role) {
@@ -1649,14 +1855,29 @@
         villager: "القروي",
         civilian: "مدني",
         mafia: "المافيا",
-        spy: "الجاسوس",
+        mafia_investigator: "محقق المافيا",
+        mafia_traitor: "خائن المافيا",
+        citizen_traitor: "خائن السكان",
+        building_resident: "ساكن المبنى",
+        nurse: "الممرضة",
+        pilot: "الطيار",
+        pilot_assistant: "مساعدة الطيار",
+        hostess: "المضيفة",
+        cook: "الطباخ",
+        pharmacist: "الصيدلاني",
+        bodyguard: "الحارس الشخصي",
+        rich_girl: "البنت الغنية",
+        passenger: "راكب الطيارة",
+        journalist: "الصحفي",
+        deceiver: "المخادع",
+        spy: "الجاسوسة",
         detective: "الشرطي",
         doctor: "الدكتور",
         soldier: "الجندي",
-        priest: "الكاهن",
+        priest: "القديسة",
         jinx: "المعضل",
-        martyr: "الشهيد",
-        blood_analyst: "محلل الدم",
+        martyr: "الشهيدة",
+        blood_analyst: "محللة الدم",
         zombie_leader: "الزومبي",
         zombie_infected: "زومبي متحوّل",
         citizen: "مواطن"
@@ -1665,6 +1886,15 @@
     }
 
     function getTeamArabicName(p) {
+      if (selectedGameMode === "plane") {
+        if (p.role === "pilot") return "فريق الطيار (يحدد فريقه حسب من يأخذ المظلات)";
+        return p.role === "mafia" ? "فريق المافيا" : "فريق الركاب والمواطنين";
+      }
+      if (selectedGameMode === "building") {
+        if (p.role === "citizen_traitor") return p.armedCitizenTraitor ? "فريق المافيا (مسلح)" : "فريق المافيا (متنكر كساكن)";
+        if (p.role === "mafia_traitor") return "فريق السكان والمواطنين";
+        return p.role === "mafia" ? "فريق المافيا" : "فريق السكان والمواطنين";
+      }
       if (selectedGameMode === "mayor") {
         return p.role === "mafia" ? "فريق المافيا" : "فريق المواطنين";
       }
@@ -1683,79 +1913,92 @@
         commoner: "من الشعب؛ تنتظر 3 ثوانٍ وتضغط التالي، وتناقش وتشارك في الاستفتاء على العمدة.",
         werewolf: "مستذئب؛ في كل ليلة تختار لاعباً لأكله، وفي الصباح يظهر أنه تم أكل اللاعب فلان.",
         villager: "قروي؛ مهمتك مراقبة النقاش والبحث عن المستذئب والتصويت ضده مع القرويين.",
-        civilian: "مدني؛ مهمتك النقاش والتصويت لكشف الزومبي مع محلل الدم.",
-        mafia: "من فريق المافيا؛ تقتلون لاعباً كل ليلة بالتنسيق مع أعضاء المافيا، وأول مافيا حي ينفّذ القتل.",
-        spy: "من فريق المافيا؛ لا تعرف المافيا من البداية ولا يعرفونك، وتبحث عنهم بنفسك. إذا حوّلك الزومبي تصبح من فريق الزومبي.",
-        detective: "من فريق المواطنين؛ تحقق مع لاعب كل ليلة لمعرفة هل هو من المافيا أم لا.",
-        doctor: "من فريق المواطنين؛ تعالج لاعباً كل ليلة لحمايته من قتل المافيا.",
-        soldier: "من فريق المواطنين؛ إذا أطلقت عليك المافيا فلن تموت فوراً بل تقاوم وتموت بنهاية اليوم التالي، وتُبلّغ إذا حققك الجاسوس.",
-        priest: "من فريق المواطنين؛ ترجع لاعباً ميتاً واحداً (من المافيا أو المواطنين) في أي ليلة لمرة واحدة فقط طوال اللعبة.",
-        jinx: "من فريق المواطنين؛ تختار لاعباً كل يوم ليُمنع من التصويت في اليوم التالي ويظهر له (سكيب) فقط.",
-        martyr: "من فريق المواطنين؛ تختار شخصاً بالليل، وإذا متّ صباحاً وكان هو مافيا يموت معك، وإذا متّ بالتصويت وصوّت عليك يموت معك أياً كان.",
-        blood_analyst: "من فريق المواطنين؛ تحلل دم لاعب كل ليلة لمعرفة هل هو زومبي أم لا، ولا تتحول إلى زومبي أبداً.",
-        zombie_leader: "من فريق الزومبي؛ تحوّل لاعباً كل ليلة إلى زومبي ولا تقتل (لا تحوّل المافيا ولا محلل الدم). إذا متّ والعدد 8 فأكثر يصبح أول شخص حوّلته قائد الزومبي.",
-        zombie_infected: "من فريق الزومبي؛ تحوّلت إلى زومبي وتساعد فريقك على الفوز.",
-        citizen: "مواطن؛ مهمتك انتظار انتهاء الوقت والضغط على (تم)."
+        civilian: "مدني؛ مهمتك النقاش والتصويت لكشف الزومبي مع محللة الدم.",
+        mafia_investigator: "محقق المافيا؛ تختار من يقتل كل ليلة وتحقق اللاعبين لجمع المافيا؛ إذا اكتشفت اثنين من السكان أنهما مافيا يعرفون أنك عرفت وتعرف أنهم عرفوا دون أن يعرفوا المافيا الآخر. إذا حققت خائن المافيا يظهر مافيا وينكشف أمامه أنك محقق المافيا.",
+        mafia_traitor: "خائن المافيا (من السكان)؛ تظهر لمحقق المافيا أنك مافيا وتعرف هويته ويمكنك فضحه، وإذا حققك الشرطي تظهر مافيا.",
+        citizen_traitor: "خائن السكان (من المافيا متنكر كساكن)؛ تظهر للشرطي مواطن ولكن تظهر لمحقق المافيا كأنك من سكان المبنى، وإذا مات كل المافيا وأنت حي تحمل السلاح وتبدأ بالقتل.",
+        building_resident: "ساكن المبنى؛ تشارك في النقاش والتصويت لكشف المافيا وخائن السكان.",
+        nurse: "الممرضة؛ تعالج لاعباً كل ليلة لحمايته من القتل الليلي.",
+        pilot: "الطيار؛ تختار لاعباً كل ليلة لوضع المظلات تحت مقعده، ولا يمكنك اختياره في الليلتين التاليتين (يعود بعد ليلتين). إذا متّ يوزّع من اختاره المظلات لفريقه وتفوز مع فريقه.",
+        pilot_assistant: "مساعدة الطيار (من المواطنين)؛ في أول ليلة تختار خياراً واحداً فقط ولا يتكرر ولا يتبدل: معرفة مقعد المظلات في كل تصويت، أو معرفة هل الطيار مافيا، أو معرفة هوية الطيار.",
+        hostess: "المضيفة (من المواطنين)؛ صاحب الرقم الأصغر بين المضيفة والطباخ يختار لاعباً لوضع السم في قهوته.",
+        cook: "الطباخ (من المواطنين)؛ صاحب الرقم الأكبر بين المضيفة والطباخ يرى اختيار المضيفة ويقرر إتمام التسميم أو إبطال السم.",
+        pharmacist: "الصيدلاني؛ تختار لاعباً كل ليلة لعلاجه وحمايته من المافيا والتسميم.",
+        bodyguard: "الحارس الشخصي؛ تختار لاعباً كل ليلة، وإذا تعرّض لهجوم قتل أو تسميم (أو كان مافيا دون علمك) تموت بدلاً عنه ويظهر اسمك وتضحيتك.",
+        rich_girl: "البنت الغنية؛ تحب الماتشا ولا تشرب القهوة، وإذا اختارتها المضيفة والطباخ تفشل محاولة التسميم وتمر الليلة دون قتل.",
+        passenger: "راكب الطيارة؛ تشارك في النقاش والتصويت لكشف المافيا.",
+        journalist: "الصحفي؛ في ليلة من الليالي تختار لاعباً لتعرف وظيفته وتختار هل تنشرها صباحاً أو تبقى سرية.",
+        deceiver: "المخادع؛ تظهر للشرطي أنك مافيا وللمافيا كأنك منهم دون أن تعرف هوية المافيا الحقيقيين.",
+        mafia: "من فريق المافيا؛ تقتلون لاعباً كل ليلة، وإذا لم يلتقِ أعضاء المافيا بعد في طور المبنى أو الطيارة تتوزع قدرة القتل العشوائي ولا يعرفون بعضهم في البداية.",
+        spy: "الجاسوسة؛ من فريق المافيا ولا تعرف المافيا من البداية ولا يعرفونك، وتبحثين عنهم بنفسك. إذا حوّلك الزومبي تصبحين من فريق الزومبي.",
+        detective: "الشرطي؛ تحقق مع لاعب كل ليلة لمعرفة هل هو من المافيا أم لا.",
+        doctor: "الدكتور؛ تعالج لاعباً كل ليلة لحمايته من قتل المافيا.",
+        soldier: "الجندي؛ إذا أطلقت عليك المافيا فلن تموت فوراً بل تقاوم وتموت بنهاية اليوم التالي، وتُبلّغ إذا حققتك الجاسوسة.",
+        priest: "القديسة؛ ترجعين لاعباً ميتاً واحداً في أي ليلة لمرة واحدة فقط طوال اللعبة.",
+        jinx: "المعضل؛ تختار لاعباً كل يوم ليُمنع من التصويت في اليوم التالي ويظهر له (سكيب) فقط.",
+        martyr: "الشهيدة؛ تختارين شخصاً بالليل، وإذا متّ صباحاً وكان هو مافيا يموت معك، وإذا متّ بالتصويت وصوّت عليك يموت معك أياً كان.",
+        blood_analyst: "محللة الدم؛ تحللين دم لاعب كل ليلة لمعرفة هل هو زومبي أم لا، ولا تتحولين إلى زومبي أبداً.",
+        zombie_leader: "الزومبي؛ تحوّل لاعباً كل ليلة إلى زومبي ولا تقتل (لا تحوّل المافيا ولا محللة الدم). إذا متّ والعدد 8 فأكثر يصبح أول شخص حوّلته قائد الزومبي.",
+        zombie_infected: "زومبي متحوّل؛ تحوّلت إلى زومبي وتساعد فريقك على الفوز.",
+        citizen: "مواطن؛ مهمتك انتظار انتهاء الوقت والضغط على (التالي)."
       };
       return map[role] || "";
     }
 
-    function pickRandomOtherPlayer(excludeId) {
-      const pool = players.filter(p => p.id !== excludeId);
+    function getEliminationTextForPlayer(p, cause = "kill_or_vote") {
+      if (selectedGameMode === "building") {
+        return `تم رمي اللاعب (${p.name}) من أعلى سطح المبنى.`;
+      }
+      if (selectedGameMode === "plane") {
+        if (cause === "poison") {
+          return `تم تسميم اللاعب (${p.name}).`;
+        }
+        return `تم رمي اللاعب (${p.name}) من الطيارة.`;
+      }
+      return `مات اللاعب (${p.name}).`;
+    }
+
+    function pickRandomOtherPlayer(excludeId, filterFn = null) {
+      const pool = players.filter(p => p.id !== excludeId && (!filterFn || filterFn(p)));
       if (pool.length === 0) return null;
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
     function createQuestForPlayer(owner) {
-      if (selectedGameMode === "zombie") {
-        const types = ["zombie_two_votes", "zombie_analyst_checks", "zombie_infect_target"];
-        const qType = types[Math.floor(Math.random() * types.length)];
-        const target = pickRandomOtherPlayer(owner.id);
+      const target = pickRandomOtherPlayer(owner.id);
+      const commonNewTypes = ["survive_two_nights", "zero_votes_first", "direct_top_votes"];
+
+      if (!isEvilSide(owner) && Math.random() < 0.45) {
         return {
-          mode: "zombie",
-          type: qType,
-          targetId: target ? target.id : null,
+          mode: selectedGameMode,
+          type: "survive_two_nights",
+          targetId: null,
           completed: false,
-          rewardReady: false
+          protectedUntilNight: null
         };
+      }
+
+      if (selectedGameMode === "zombie") {
+        const types = ["zombie_two_votes", "zombie_analyst_checks", "zombie_infect_target", ...commonNewTypes];
+        const qType = types[Math.floor(Math.random() * types.length)];
+        return { mode: "zombie", type: qType, targetId: target ? target.id : null, completed: false };
       }
 
       if (selectedGameMode === "werewolf") {
-        const types = ["ww_two_votes", "ww_eats_target", "ww_votes_target"];
+        const types = ["ww_two_votes", "ww_eats_target", "ww_votes_target", ...commonNewTypes];
         const qType = types[Math.floor(Math.random() * types.length)];
-        const target = pickRandomOtherPlayer(owner.id);
-        return {
-          mode: "werewolf",
-          type: qType,
-          targetId: target ? target.id : null,
-          completed: false,
-          rewardReady: false
-        };
+        return { mode: "werewolf", type: qType, targetId: target ? target.id : null, completed: false };
       }
 
       if (selectedGameMode === "mayor") {
-        const types = ["mayor_votes_target", "mayor_minister_doubts", "mayor_minister_coup"];
+        const types = ["mayor_votes_target", "mayor_minister_doubts", "mayor_minister_coup", ...commonNewTypes];
         const qType = types[Math.floor(Math.random() * types.length)];
-        const target = pickRandomOtherPlayer(owner.id);
-        return {
-          mode: "mayor",
-          type: qType,
-          targetId: target ? target.id : null,
-          completed: false,
-          rewardReady: false
-        };
+        return { mode: "mayor", type: qType, targetId: target ? target.id : null, completed: false };
       }
 
-      const types = ["std_detective_checks", "std_doctor_protects", "std_target_two_votes"];
+      const types = ["std_detective_checks", "std_doctor_protects", "std_target_two_votes", ...commonNewTypes];
       const qType = types[Math.floor(Math.random() * types.length)];
-      const target = pickRandomOtherPlayer(owner.id);
-      return {
-        mode: "standard",
-        type: qType,
-        targetId: target ? target.id : null,
-        completed: false,
-        rewardReady: false
-      };
+      return { mode: "standard", type: qType, targetId: target ? target.id : null, completed: false };
     }
 
     function describeQuestText(q) {
@@ -1763,12 +2006,22 @@
       const tObj = players.find(p => p.id === q.targetId);
       const tName = tObj ? tObj.name : "لاعب عشوائي";
 
+      if (q.type === "survive_two_nights") {
+        return "مهمة النجاة حتى الصباح: ابقَ حياً بعد ثاني ليلة لتحصل على حماية ليلية في الليلتين الثالثة والرابعة ويظهر للبقية أنك نجوت بالعلاج.";
+      }
+      if (q.type === "zero_votes_first") {
+        return "مهمة إبعاد الشبهات: لا تحصل على أي صوت (0 صوت) في التصويت الأول.";
+      }
+      if (q.type === "direct_top_votes") {
+        return `مهمة توجيه الأصوات: صوّت على لاعب (سواء مافيا أو لا) واجعله يحصل على أعلى عدد أصوات في التصويت.`;
+      }
+
       if (q.type === "std_detective_checks") return "مهمتك في الليلة الأولى: اجعل الشرطي يحقق معك.";
       if (q.type === "std_doctor_protects") return "مهمتك في الليلة الأولى: اجعل الدكتور يحميك.";
       if (q.type === "std_target_two_votes") return `مهمتك في الليلة الأولى: اجعل اللاعب (${tName}) يحصل على صوتين أو أكثر في التصويت.`;
 
       if (q.type === "zombie_two_votes") return `مهمتك في الليلة الأولى (طور الزومبي): اجعل اللاعب (${tName}) يحصل على صوتين أو أكثر في التصويت.`;
-      if (q.type === "zombie_analyst_checks") return "مهمتك في الليلة الأولى (طور الزومبي): اجعل محلل الدم يحلل دمك.";
+      if (q.type === "zombie_analyst_checks") return "مهمتك في الليلة الأولى (طور الزومبي): اجعل محللة الدم تحلل دمك.";
       if (q.type === "zombie_infect_target") return `مهمتك في الليلة الأولى (طور الزومبي): اجعل الزومبي يحوّل اللاعب (${tName}) (وإذا كنت الزومبي أو محوّلاً أو تحوّلت تضبط).`;
 
       if (q.type === "ww_two_votes") return `مهمتك في الليلة الأولى (طور المستذئب): اجعل اللاعب (${tName}) يحصل على صوتين أو أكثر في التصويت.`;
@@ -1807,6 +2060,29 @@
           chosen.firstNightQuest = createQuestForPlayer(chosen);
         }
       }
+
+      if (addons.silentAlliance && players.length >= 2) {
+        const pair = shuffle(players).slice(0, 2);
+        pair.forEach((member, idx) => {
+          const partner = pair[1 - idx];
+          member.silentAlliancePartnerId = partner.id;
+          member.silentAllianceAttemptsLeft = 2;
+          member.silentAllianceUnlocked = false;
+          member.silentAllianceConfirmedSecret = false;
+          member.silentAllianceSecretChoiceId = null;
+        });
+      }
+    }
+
+    function assignHostessAndCookRoles() {
+      if (selectedGameMode !== "plane") return;
+      const hostessP = players.find(p => p.role === "hostess");
+      const cookP = players.find(p => p.role === "cook");
+      if (!hostessP || !cookP) return;
+      if (hostessP.id > cookP.id) {
+        hostessP.role = "cook";
+        cookP.role = "hostess";
+      }
     }
 
     document.getElementById("startGameBtn").onclick = () => {
@@ -1827,6 +2103,12 @@
           turnedZombie: false,
           zombieOrder: null,
           canInfect: rolesPool[i] === "zombie_leader",
+          armedCitizenTraitor: false,
+          knownMafiaPairs: [],
+          revealedMafiaInvestigatorTo: [],
+          pilotHistory: [], // { night, targetId }
+          pilotLockedTeam: null,
+          journalistUsed: false,
           priestUsed: false,
           soldierShotNight: null,
           soldierDiedEndOfDay: false,
@@ -1835,12 +2117,25 @@
           hasNight1DoubtPower: false,
           hasDoubleFirstVote: false,
           firstNightQuest: null,
-          canRevealRoleTonight: false
+          canRevealRoleTonight: false,
+          silentAlliancePartnerId: null,
+          silentAllianceAttemptsLeft: 0,
+          silentAllianceUnlocked: false,
+          silentAllianceConfirmedSecret: false,
+          silentAllianceSecretChoiceId: null
         });
       }
 
+      assignHostessAndCookRoles();
       pendingMorningMessagesFromNight1 = [];
       pendingDoubtAnnouncements = [];
+      disableProfessionAbilitiesTonight = false;
+      pendingAvengerDisableNextNight = false;
+      planePilotHelmetHolderId = null;
+      planeAssistantIntelMode = null;
+      planeAssistantIsPilotMafiaResult = null;
+      planeAssistantPilotNameResult = null;
+
       setupNightAddonsForPlayers();
       dayNumber = 1;
       roleRevealIndex = 0;
@@ -1870,7 +2165,7 @@
       document.getElementById("roleDescDisplay").textContent = getRoleDescription(p.role);
 
       let extraHtml = "";
-      if (p.role === "mafia") {
+      if (p.role === "mafia" && selectedGameMode !== "building" && selectedGameMode !== "plane") {
         const mafiaTeammates = players.filter(m => m.role === "mafia" && m.id !== p.id);
         if (mafiaTeammates.length > 0) {
           extraHtml += `<div class="alert-box"><strong>أعضاء المافيا معك:</strong> ${mafiaTeammates.map(t => t.name).join("، ")}</div>`;
@@ -1879,12 +2174,27 @@
         }
       }
 
+      if (p.role === "mafia" && addons.deceiver) {
+        const dec = players.find(pl => pl.role === "deceiver");
+        if (dec) {
+          extraHtml += `<div class="alert-box"><strong>إضافة المخادع:</strong> يظهر معكم اللاعب (${dec.name}) كأنه من فريقكم (وهو لا يعرف هويتكم).</div>`;
+        }
+      }
+
+      if (p.role === "hostess" || p.role === "cook") {
+        extraHtml += `<div class="alert-box"><strong>ملاحظة المضيفة والطباخ:</strong> دورك (${getRoleArabicName(p.role)}) حسب الترتيب الرقمي (الأصغر مضيفة والأكبر طباخ).</div>`;
+      }
+
       if (p.hasDoubleFirstVote) {
         extraHtml += `<div class="alert-box"><strong>إضافة تدبيل الأصوات:</strong> صوتك يُحسب بصوتين في أول تصويت.</div>`;
       }
 
       if (p.firstNightQuest) {
         extraHtml += `<div class="alert-box"><strong>مهمتك العشوائية (الليلة الأولى):</strong> ${describeQuestText(p.firstNightQuest)}</div>`;
+      }
+
+      if (p.silentAlliancePartnerId !== null && p.silentAlliancePartnerId !== undefined) {
+        extraHtml += `<div class="alert-box"><strong>إضافة التحالف الصامت:</strong> لديك فرصتان في الليلة الأولى والثانية لحزر شريكك السري دون أن يعرف بقية اللاعبين من أنتما.</div>`;
       }
 
       document.getElementById("roleExtraInfo").innerHTML = extraHtml;
@@ -1910,6 +2220,17 @@
     }
 
     function getActiveKillerMafia() {
+      if (selectedGameMode === "building") {
+        const inv = players.find(p => p.alive && p.role === "mafia_investigator");
+        if (inv) return inv;
+      }
+      if (selectedGameMode === "plane") {
+        const originalAlive = players.filter(p => p.alive && p.role === "mafia");
+        if (originalAlive.length > 0) {
+          return originalAlive[Math.floor(Math.random() * originalAlive.length)];
+        }
+        return null;
+      }
       const originalAlive = players.filter(p => p.alive && p.role === "mafia");
       if (originalAlive.length > 0) return originalAlive[0];
       const spyAlive = players.find(p => p.alive && p.role === "spy" && !p.turnedZombie);
@@ -1940,10 +2261,25 @@
       return players.find(p => p.alive && p.role === "zombie_leader" && p.canInfect) || null;
     }
 
+    function checkCitizenTraitorActivation() {
+      if (selectedGameMode !== "building") return;
+      const traitor = players.find(p => p.alive && p.role === "citizen_traitor" && !p.armedCitizenTraitor);
+      if (!traitor) return;
+      const anyOtherMafiaAlive = players.some(p => p.alive && p.role === "mafia");
+      if (!anyOtherMafiaAlive) {
+        traitor.armedCitizenTraitor = true;
+      }
+    }
+
     function startNight() {
       applyPhaseBackground("night");
       playPhaseMusic("night");
       handOffZombieInfectionIfLeaderDied();
+      checkCitizenTraitorActivation();
+
+      disableProfessionAbilitiesTonight = pendingAvengerDisableNextNight;
+      pendingAvengerDisableNextNight = false;
+
       nightData = {
         mafiaTargetId: null,
         mafiaChosenById: null,
@@ -1952,12 +2288,19 @@
         werewolfTargetId: null,
         werewolfChosenById: null,
         doctorTargetId: null,
+        pharmacyTargetId: null,
+        bodyguardPickById: {},
+        pilotPickById: null,
+        hostessPickId: null,
+        cookDecision: null,
+        journalistReports: [],
         spyTargetId: null,
         priestReviveId: null,
         priestUsedById: null,
         jinxTargetId: null,
         martyrPickById: {},
         bloodAnalystTargetId: null,
+        buildingInvestigatorChoice: null,
         ministerSuspects: [],
         submittedMessages: [],
         doubtTargets: [],
@@ -2029,6 +2372,62 @@
         };
         actionBox.appendChild(btn);
       });
+    }
+
+    function appendSilentAllianceBlock(actionBox, p, onDone) {
+      if (!addons.silentAlliance || (dayNumber !== 1 && dayNumber !== 2) || p.silentAlliancePartnerId === null || p.silentAlliancePartnerId === undefined) {
+        onDone();
+        return;
+      }
+      if (p.silentAllianceAttemptsLeft <= 0 || p.silentAllianceUnlocked) {
+        onDone();
+        return;
+      }
+
+      const wrap = document.createElement("div");
+      wrap.style.marginTop = "12px";
+      wrap.style.borderTop = "1px solid #263349";
+      wrap.style.paddingTop = "10px";
+      wrap.innerHTML = `<p><strong>التحالف الصامت (الليلة ${dayNumber} — المحاولات المتبقية: ${p.silentAllianceAttemptsLeft}):</strong> اختر من تظن أنه شريكك السري:</p>`;
+      const resDiv = document.createElement("div");
+      wrap.appendChild(resDiv);
+
+      players.filter(t => t.alive && t.id !== p.id).forEach(t => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "secondary";
+        b.textContent = `حزر الشريك: ${t.name}`;
+        b.onclick = () => {
+          playClickSound();
+          p.silentAllianceAttemptsLeft--;
+          const isMatch = (t.id === p.silentAlliancePartnerId);
+          const partnerObj = players.find(pl => pl.id === p.silentAlliancePartnerId);
+          if (isMatch) {
+            p.silentAllianceUnlocked = true;
+            if (partnerObj) partnerObj.silentAllianceUnlocked = true;
+            resDiv.innerHTML = `<div class="alert-box">أصبت! (${t.name}) هو شريكك في التحالف الصامت دون علم بقية اللاعبين.</div>`;
+          } else {
+            resDiv.innerHTML = `<div class="warn-box">محاولة غير صحيحة؛ تبقى لك (${p.silentAllianceAttemptsLeft}) محاولة.</div>`;
+          }
+          [...wrap.querySelectorAll("button")].forEach(x => x.disabled = true);
+          onDone();
+        };
+        wrap.appendChild(b);
+      });
+
+      const skipB = document.createElement("button");
+      skipB.type = "button";
+      skipB.className = "secondary";
+      skipB.textContent = "تخطي المحاولة هذه الليلة";
+      skipB.onclick = () => {
+        playClickSound();
+        resDiv.innerHTML = `<div class="alert-box">تم تخطي محاولة التحالف الصامت.</div>`;
+        [...wrap.querySelectorAll("button")].forEach(x => x.disabled = true);
+        onDone();
+      };
+      wrap.appendChild(skipB);
+
+      actionBox.appendChild(wrap);
     }
 
     function appendNight1DoubtBlock(actionBox, p, onDone) {
@@ -2128,9 +2527,11 @@
       actionBox.innerHTML = "";
       actionBox.classList.remove("hidden");
 
-      const afterDoubtAndMessage = () => {
-        appendNight1DoubtBlock(actionBox, p, () => {
-          appendNight1MessageBlock(actionBox, p, enableNightNext);
+      const afterSkillAndMessage = () => {
+        appendSilentAllianceBlock(actionBox, p, () => {
+          appendNight1DoubtBlock(actionBox, p, () => {
+            appendNight1MessageBlock(actionBox, p, enableNightNext);
+          });
         });
       };
 
@@ -2151,18 +2552,39 @@
               resBox.innerHTML = `<div class="alert-box">مهنة اللاعب <strong>${t.name}</strong> هي: <strong>${getRoleArabicName(t.role)}</strong>.</div>`;
               [...revDiv.querySelectorAll("button")].forEach(x => x.disabled = true);
               p.canRevealRoleTonight = false;
-              afterDoubtAndMessage();
+              afterSkillAndMessage();
             };
             revDiv.appendChild(b);
           });
           actionBox.appendChild(revDiv);
           return;
         }
-        afterDoubtAndMessage();
+        afterSkillAndMessage();
       };
 
-      if (p.role === "citizen" || p.role === "villager" || p.role === "commoner" || p.role === "civilian") {
-        if ((dayNumber === 1 && (p.canSendNight1Message || p.hasNight1DoubtPower)) || (p.canRevealRoleTonight && addons.reveal)) {
+      if (disableProfessionAbilitiesTonight) {
+        actionBox.innerHTML = `<div class="warn-box"><strong>قدرات المهن معطّلة هذه الليلة</strong> بسبب خروج المنتقم في التصويت السابق (المهارات والمهام متاحة).</div>`;
+        afterMainAbility();
+        return;
+      }
+
+      if (
+        p.role === "citizen" ||
+        p.role === "villager" ||
+        p.role === "commoner" ||
+        p.role === "civilian" ||
+        p.role === "building_resident" ||
+        p.role === "passenger" ||
+        p.role === "rich_girl" ||
+        p.role === "deceiver" ||
+        (p.role === "citizen_traitor" && !p.armedCitizenTraitor)
+      ) {
+        const hasExtra =
+          (addons.silentAlliance && (dayNumber === 1 || dayNumber === 2) && p.silentAllianceAttemptsLeft > 0) ||
+          (dayNumber === 1 && (p.canSendNight1Message || p.hasNight1DoubtPower)) ||
+          (p.canRevealRoleTonight && addons.reveal);
+
+        if (hasExtra) {
           actionBox.innerHTML = `<p class="center">أنت <strong>${getRoleArabicName(p.role)}</strong>.</p>`;
           afterMainAbility();
           return;
@@ -2190,6 +2612,354 @@
             nextBtn.textContent = "التالي";
           }
         }, 1000);
+        return;
+      }
+
+      if (p.role === "bodyguard") {
+        actionBox.innerHTML = `<p><strong>أنت الحارس الشخصي:</strong> اختر لاعباً لحمايته هذه الليلة؛ إذا تعرّض لهجوم قتل أو تسميم (أو كان مافيا دون علمك) ستموت بدلاً عنه.</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        players.filter(target => target.alive && target.id !== p.id).forEach(target => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "secondary";
+          btn.textContent = `حماية ${target.name}`;
+          btn.onclick = () => {
+            playClickSound();
+            nightData.bodyguardPickById[p.id] = target.id;
+            resDiv.innerHTML = `<div class="alert-box">اخترت حماية <strong>${target.name}</strong> هذه الليلة.</div>`;
+            [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+            afterMainAbility();
+          };
+          actionBox.appendChild(btn);
+        });
+        return;
+      }
+
+      if (p.role === "journalist") {
+        actionBox.innerHTML = `<p><strong>أنت الصحفي:</strong> اختر لاعباً لمعرفة وظيفته، ثم قرر هل تنشرها صباحاً أو تبقى سرية.</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        players.filter(target => target.alive && target.id !== p.id).forEach(target => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "secondary";
+          btn.textContent = `فحص وظيفة ${target.name}`;
+          btn.onclick = () => {
+            playClickSound();
+            const roleAr = getRoleArabicName(target.role);
+            [...resDiv.parentElement.querySelectorAll("button")].forEach(b => b.disabled = true);
+            resDiv.innerHTML = `
+              <div class="alert-box">وظيفة <strong>${target.name}</strong> هي: <strong>${roleAr}</strong>.</div>
+              <button type="button" id="pubRoleBtn" class="danger">نشر وظيفة ${target.name} في تقرير الصباح</button>
+              <button type="button" id="keepSecretRoleBtn" class="secondary">إبقاء الوظيفة سرية لنفسي</button>
+            `;
+            document.getElementById("pubRoleBtn").onclick = () => {
+              playClickSound();
+              nightData.journalistReports.push(`تقرير الصحفي: وظيفة اللاعب (${target.name}) هي (${roleAr}).`);
+              document.getElementById("pubRoleBtn").disabled = true;
+              document.getElementById("keepSecretRoleBtn").disabled = true;
+              afterMainAbility();
+            };
+            document.getElementById("keepSecretRoleBtn").onclick = () => {
+              playClickSound();
+              document.getElementById("pubRoleBtn").disabled = true;
+              document.getElementById("keepSecretRoleBtn").disabled = true;
+              afterMainAbility();
+            };
+          };
+          actionBox.appendChild(btn);
+        });
+        return;
+      }
+
+      if (p.role === "pilot") {
+        const recentIds = p.pilotHistory
+          .filter(h => (dayNumber - h.night) <= 2)
+          .map(h => h.targetId);
+
+        actionBox.innerHTML = `<p><strong>أنت الطيار:</strong> اختر لاعباً لوضع المظلات تحت مقعده (لا يمكنك اختيار اللاعب نفسه خلال الليلتين التاليتين).</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        players.filter(target => target.alive && target.id !== p.id).forEach(target => {
+          const isLocked = recentIds.includes(target.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isLocked ? "secondary" : "success";
+          btn.disabled = isLocked;
+          btn.textContent = isLocked ? `${target.name} (متاح بعد ليلتين)` : `وضع المظلات تحت مقعد ${target.name}`;
+          btn.onclick = () => {
+            playClickSound();
+            nightData.pilotPickById = target.id;
+            p.pilotHistory.push({ night: dayNumber, targetId: target.id });
+            resDiv.innerHTML = `<div class="alert-box">تم وضع المظلات تحت مقعد <strong>${target.name}</strong> هذه الليلة.</div>`;
+            [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+            afterMainAbility();
+          };
+          actionBox.appendChild(btn);
+        });
+        return;
+      }
+
+      if (p.role === "pilot_assistant") {
+        let html = `<p><strong>أنت مساعدة الطيار (من المواطنين):</strong></p>`;
+        if (planeAssistantIntelMode === null) {
+          html += `<p>اختر خياراً واحداً فقط لأول مرة (لا يمكن تغييره أو تكراره لاحقاً):</p>`;
+          actionBox.innerHTML = html;
+
+          const pilotObj = players.find(pl => pl.role === "pilot");
+          const opt1 = document.createElement("button");
+          opt1.type = "button";
+          opt1.className = "secondary";
+          opt1.textContent = "1. معرفة في أي مقعد يضع الطيار المظلات في كل تصويت";
+          opt1.onclick = () => {
+            playClickSound();
+            planeAssistantIntelMode = "seats";
+            actionBox.innerHTML = `<div class="alert-box">تم تفعيل خيار معرفة مقعد المظلات في كل تصويت.</div>`;
+            afterMainAbility();
+          };
+
+          const opt2 = document.createElement("button");
+          opt2.type = "button";
+          opt2.className = "secondary";
+          opt2.textContent = "2. معرفة هل الطيار من المافيا أم لا (بدون كشف هويته)";
+          opt2.onclick = () => {
+            playClickSound();
+            planeAssistantIntelMode = "is_mafia";
+            planeAssistantIsPilotMafiaResult = pilotObj ? (pilotObj.role === "mafia") : false;
+            actionBox.innerHTML = `<div class="alert-box">نتيجة الفحص: الطيار <strong>${planeAssistantIsPilotMafiaResult ? "من فريق المافيا" : "ليس من فريق المافيا"}</strong>.</div>`;
+            afterMainAbility();
+          };
+
+          const opt3 = document.createElement("button");
+          opt3.type = "button";
+          opt3.className = "secondary";
+          opt3.textContent = "3. معرفة هوية الطيار (من هو الطيار)";
+          opt3.onclick = () => {
+            playClickSound();
+            planeAssistantIntelMode = "identity";
+            planeAssistantPilotNameResult = pilotObj ? pilotObj.name : "غير معروف";
+            actionBox.innerHTML = `<div class="alert-box">هوية الطيار: الطيار هو <strong>${planeAssistantPilotNameResult}</strong>.</div>`;
+            afterMainAbility();
+          };
+
+          actionBox.appendChild(opt1);
+          actionBox.appendChild(opt2);
+          actionBox.appendChild(opt3);
+        } else {
+          if (planeAssistantIntelMode === "is_mafia") {
+            html += `<div class="alert-box">خيارك المثبّت: الطيار <strong>${planeAssistantIsPilotMafiaResult ? "من فريق المافيا" : "ليس من فريق المافيا"}</strong>.</div>`;
+          } else if (planeAssistantIntelMode === "identity") {
+            html += `<div class="alert-box">خيارك المثبّت: هوية الطيار هي <strong>${planeAssistantPilotNameResult}</strong>.</div>`;
+          } else {
+            html += `<div class="alert-box">خيارك المثبّت: ستعرف مكان المظلات عند كل تصويت.</div>`;
+          }
+          actionBox.innerHTML = html;
+          afterMainAbility();
+        }
+        return;
+      }
+
+      if (p.role === "hostess") {
+        actionBox.innerHTML = `<p><strong>أنت المضيفة (الرقم الأصغر — من المواطنين):</strong> اختر لاعباً لوضع السم في قهوته.</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        players.filter(target => target.alive && target.id !== p.id).forEach(target => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "danger";
+          btn.textContent = `وضع السم في قهوة ${target.name}`;
+          btn.onclick = () => {
+            playClickSound();
+            nightData.hostessPickId = target.id;
+            resDiv.innerHTML = `<div class="alert-box">تم وضع السم في قهوة <strong>${target.name}</strong> وسيقرر الطباخ التنفيذ أو الإبطال.</div>`;
+            [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+            afterMainAbility();
+          };
+          actionBox.appendChild(btn);
+        });
+        return;
+      }
+
+      if (p.role === "cook") {
+        const pickedObj = nightData.hostessPickId !== null ? players.find(pl => pl.id === nightData.hostessPickId) : null;
+        if (!pickedObj) {
+          actionBox.innerHTML = `<div class="alert-box"><strong>أنت الطباخ (الرقم الأكبر — من المواطنين):</strong> لم تختر المضيفة أحداً للسم هذه الليلة.</div>`;
+          afterMainAbility();
+          return;
+        }
+        actionBox.innerHTML = `<p><strong>أنت الطباخ:</strong> اختارت المضيفة وضع السم في قهوة <strong>${pickedObj.name}</strong> — اختر قرارك:</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        const allowBtn = document.createElement("button");
+        allowBtn.type = "button";
+        allowBtn.className = "danger";
+        allowBtn.textContent = `إتمام التسميم على ${pickedObj.name}`;
+        allowBtn.onclick = () => {
+          playClickSound();
+          nightData.cookDecision = "allow_poison";
+          resDiv.innerHTML = `<div class="warn-box">تم إتمام التسميم.</div>`;
+          allowBtn.disabled = true;
+          cancelBtn.disabled = true;
+          afterMainAbility();
+        };
+
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.className = "success";
+        cancelBtn.textContent = `إزالة السم وإبطال التسميم عن ${pickedObj.name}`;
+        cancelBtn.onclick = () => {
+          playClickSound();
+          nightData.cookDecision = "cancel_poison";
+          resDiv.innerHTML = `<div class="alert-box">تم إبطال السم.</div>`;
+          allowBtn.disabled = true;
+          cancelBtn.disabled = true;
+          afterMainAbility();
+        };
+
+        actionBox.appendChild(allowBtn);
+        actionBox.appendChild(cancelBtn);
+        return;
+      }
+
+      if (p.role === "pharmacist") {
+        actionBox.innerHTML = `<p><strong>أنت الصيدلاني:</strong> اختر لاعباً لعلاجه وحمايته من المافيا والتسميم هذه الليلة.</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        players.filter(target => target.alive).forEach(target => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "success";
+          btn.textContent = `علاج ${target.name}`;
+          btn.onclick = () => {
+            playClickSound();
+            nightData.pharmacyTargetId = target.id;
+            resDiv.innerHTML = `<div class="alert-box">اخترت علاج <strong>${target.name}</strong> هذه الليلة.</div>`;
+            [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+            afterMainAbility();
+          };
+          actionBox.appendChild(btn);
+        });
+        return;
+      }
+
+      if (p.role === "mafia_investigator") {
+        actionBox.innerHTML = `<p><strong>أنت محقق المافيا:</strong> اختر ضحية للقتل هذه الليلة ثم اختر لاعباً للتحقيق معه.</p>`;
+        const killDiv = document.createElement("div");
+        const invDiv = document.createElement("div");
+        actionBox.appendChild(killDiv);
+        actionBox.appendChild(invDiv);
+
+        players.filter(target => target.alive && target.id !== p.id).forEach(target => {
+          const kBtn = document.createElement("button");
+          kBtn.type = "button";
+          kBtn.className = "danger";
+          kBtn.textContent = `قتل ${target.name}`;
+          kBtn.onclick = () => {
+            playClickSound();
+            nightData.mafiaTargetId = target.id;
+            nightData.mafiaChosenById = p.id;
+            [...killDiv.querySelectorAll("button")].forEach(b => b.disabled = true);
+            kBtn.disabled = false;
+            kBtn.classList.add("selected");
+
+            invDiv.innerHTML = `<p style="margin-top:10px;"><strong>اختر لاعباً للتحقيق معه:</strong></p>`;
+            players.filter(cand => cand.alive && cand.id !== p.id).forEach(cand => {
+              const iBtn = document.createElement("button");
+              iBtn.type = "button";
+              iBtn.className = "secondary";
+              iBtn.textContent = `تحقيق مع ${cand.name}`;
+              iBtn.onclick = () => {
+                playClickSound();
+                [...invDiv.querySelectorAll("button")].forEach(b => b.disabled = true);
+
+                let resText = "";
+                if (cand.role === "mafia_traitor") {
+                  if (!cand.revealedMafiaInvestigatorTo.includes(p.id)) {
+                    cand.revealedMafiaInvestigatorTo.push(p.id);
+                  }
+                  resText = `<div class="warn-box">اللاعب (${cand.name}) يظهر أنه <strong>مافيا</strong>، وقد انكشفت أمامه هويتك كمحقق المافيا!</div>`;
+                } else if (cand.role === "citizen_traitor") {
+                  resText = `<div class="alert-box">اللاعب (${cand.name}) يظهر كأنه من <strong>سكان المبنى</strong>.</div>`;
+                } else if (cand.role === "mafia") {
+                  const pairKey = `${Math.min(p.id, cand.id)}-${Math.max(p.id, cand.id)}`;
+                  if (!p.knownMafiaPairs.includes(pairKey)) p.knownMafiaPairs.push(pairKey);
+                  if (!cand.knownMafiaPairs.includes(pairKey)) cand.knownMafiaPairs.push(pairKey);
+                  resText = `<div class="alert-box">اللاعب (${cand.name}) هو <strong>مافيا</strong> — يعرف أنه تم اكتشافه وتعرف أنت أنه عرف دون كشف المافيا الآخر.</div>`;
+                } else {
+                  resText = `<div class="alert-box">اللاعب (${cand.name}) من <strong>سكان المبنى</strong>.</div>`;
+                }
+                invDiv.innerHTML += resText;
+                afterMainAbility();
+              };
+              invDiv.appendChild(iBtn);
+            });
+          };
+          killDiv.appendChild(kBtn);
+        });
+        return;
+      }
+
+      if (p.role === "mafia_traitor") {
+        let html = `<p><strong>أنت خائن المافيا (من السكان):</strong> تظهر لمحقق المافيا أنك مافيا.</p>`;
+        if (p.revealedMafiaInvestigatorTo.length > 0) {
+          const invNames = p.revealedMafiaInvestigatorTo
+            .map(id => players.find(pl => pl.id === id))
+            .filter(Boolean)
+            .map(pl => pl.name);
+          html += `<div class="warn-box"><strong>انكشف لك محقق المافيا:</strong> ${invNames.join("، ")}</div>`;
+        }
+        actionBox.innerHTML = html;
+        afterMainAbility();
+        return;
+      }
+
+      if (p.role === "citizen_traitor" && p.armedCitizenTraitor) {
+        actionBox.innerHTML = `<p><strong>حملت السلاح:</strong> مات جميع المافيا وبقيت حياً؛ اختر لاعباً لقتله هذه الليلة:</p>`;
+        players.filter(target => target.alive && target.id !== p.id).forEach(target => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "danger";
+          btn.textContent = `قتل ${target.name}`;
+          btn.onclick = () => {
+            playClickSound();
+            nightData.mafiaTargetId = target.id;
+            nightData.mafiaChosenById = p.id;
+            [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+            btn.disabled = false;
+            btn.classList.add("selected");
+            afterMainAbility();
+          };
+          actionBox.appendChild(btn);
+        });
+        return;
+      }
+
+      if (p.role === "nurse") {
+        actionBox.innerHTML = `<p><strong>أنت الممرضة:</strong> اختر لاعباً لعلاجه هذه الليلة.</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        players.filter(target => target.alive).forEach(target => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "secondary";
+          btn.textContent = `علاج ${target.name}`;
+          btn.onclick = () => {
+            playClickSound();
+            nightData.doctorTargetId = target.id;
+            resDiv.innerHTML = `<div class="alert-box">اخترت علاج <strong>${target.name}</strong> هذه الليلة.</div>`;
+            [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+            afterMainAbility();
+          };
+          actionBox.appendChild(btn);
+        });
         return;
       }
 
@@ -2318,10 +3088,10 @@
       }
 
       if (p.role === "priest") {
-        actionBox.innerHTML = `<p><strong>قدرة الكاهن:</strong> يمكنك إرجاع لاعب ميت واحد لمرة واحدة فقط في اللعبة.</p>`;
+        actionBox.innerHTML = `<p><strong>قدرة القديسة:</strong> يمكنك إرجاع لاعب ميت واحد لمرة واحدة فقط في اللعبة.</p>`;
         const deadCandidates = players.filter(pl => !pl.alive);
         if (p.priestUsed) {
-          actionBox.innerHTML += `<div class="alert-box">لقد استخدمت قدرة الكاهن مسبقاً.</div>`;
+          actionBox.innerHTML += `<div class="alert-box">لقد استخدمت قدرة القديسة مسبقاً.</div>`;
           afterMainAbility();
           return;
         }
@@ -2387,7 +3157,7 @@
       }
 
       if (p.role === "martyr") {
-        actionBox.innerHTML = `<p><strong>قدرة الشهيد:</strong> اختر شخصاً هذه الليلة.</p>`;
+        actionBox.innerHTML = `<p><strong>قدرة الشهيدة:</strong> اختاري شخصاً هذه الليلة.</p>`;
         const resDiv = document.createElement("div");
         actionBox.appendChild(resDiv);
 
@@ -2409,7 +3179,7 @@
       }
 
       if (p.role === "spy" && !p.turnedZombie) {
-        actionBox.innerHTML = `<p><strong>الجاسوس:</strong> اختر لاعباً للبحث عنه.</p>`;
+        actionBox.innerHTML = `<p><strong>الجاسوسة:</strong> اختاري لاعباً للبحث عنه.</p>`;
         const spyResultDiv = document.createElement("div");
         actionBox.appendChild(spyResultDiv);
 
@@ -2421,10 +3191,10 @@
           btn.onclick = () => {
             playClickSound();
             nightData.spyTargetId = target.id;
-            if (target.role === "mafia") {
+            if (target.role === "mafia" || target.role === "deceiver") {
               spyResultDiv.innerHTML = `<div class="alert-box"><strong>نتيجة البحث:</strong> (${target.name}) هو من <strong>المافيا</strong>.</div>`;
             } else if (target.role === "soldier") {
-              target.pendingSpyAlertToSoldier = `تم التحقيق معك من قبل الجاسوس (${p.name}) في الليلة ${dayNumber}.`;
+              target.pendingSpyAlertToSoldier = `تم التحقيق معك من قبل الجاسوسة (${p.name}) في الليلة ${dayNumber}.`;
               spyResultDiv.innerHTML = `<div class="warn-box"><strong>تنبيه:</strong> (${target.name}) هو الجندي وليس مافيا.</div>`;
             } else {
               spyResultDiv.innerHTML = `<div class="alert-box"><strong>نتيجة البحث:</strong> (${target.name}) ليس من المافيا.</div>`;
@@ -2438,22 +3208,23 @@
       }
 
       if (p.role === "mafia") {
-        const mafiaOnlyTeam = players.filter(m => m.alive && m.role === "mafia");
-        const activeKiller = getActiveKillerMafia();
-        const teammates = mafiaOnlyTeam.filter(m => m.id !== p.id);
-
         let infoHtml = `<p><strong>أنت من فريق المافيا.</strong></p>`;
-        if (teammates.length > 0) {
-          infoHtml += `<div class="alert-box"><strong>أعضاء المافيا معك:</strong> ${teammates.map(t => t.name).join("، ")}</div>`;
+        if (selectedGameMode !== "building" && selectedGameMode !== "plane") {
+          const mafiaOnlyTeam = players.filter(m => m.alive && m.role === "mafia");
+          const teammates = mafiaOnlyTeam.filter(m => m.id !== p.id);
+          if (teammates.length > 0) {
+            infoHtml += `<div class="alert-box"><strong>أعضاء المافيا معك:</strong> ${teammates.map(t => t.name).join("، ")}</div>`;
+          }
         }
         actionBox.innerHTML = infoHtml;
 
+        const activeKiller = getActiveKillerMafia();
         if (activeKiller && activeKiller.id === p.id) {
           const title = document.createElement("p");
-          title.innerHTML = "<strong>أنت المسؤول عن تنفيذ القتل هذه الليلة — اختر ضحية:</strong>";
+          title.innerHTML = "<strong>اختر ضحية لقتلها هذه الليلة:</strong>";
           actionBox.appendChild(title);
 
-          players.filter(target => target.alive).forEach(target => {
+          players.filter(target => target.alive && target.id !== p.id).forEach(target => {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "danger" + (nightData.mafiaTargetId === target.id ? " selected" : "");
@@ -2469,7 +3240,7 @@
             actionBox.appendChild(btn);
           });
         } else {
-          actionBox.innerHTML += `<p>حق القتل هذه الليلة بيد عضو المافيا الأول.</p>`;
+          actionBox.innerHTML += `<p>تم تسجيل دور المافيا لهذه الليلة.</p>`;
           afterMainAbility();
         }
         return;
@@ -2491,8 +3262,16 @@
             if (questOwner && questOwner.id === target.id) {
               questOwner.firstNightQuest.completed = true;
             }
-            const isMafiaForDetective = (target.role === "mafia");
-            resultDiv.innerHTML = isMafiaForDetective
+
+            let showsMafia = (target.role === "mafia");
+            if (selectedGameMode === "building") {
+              if (target.role === "mafia_traitor") showsMafia = true;
+              if (target.role === "citizen_traitor") showsMafia = false;
+            } else if (addons.deceiver && target.role === "deceiver") {
+              showsMafia = true;
+            }
+
+            resultDiv.innerHTML = showsMafia
               ? `<div class="warn-box"><strong>نتيجة التحقيق:</strong> (${target.name}) <strong>مافيا</strong>.</div>`
               : `<div class="alert-box"><strong>نتيجة التحقيق:</strong> (${target.name}) <strong>ليس عضواً من أعضاء المافيا</strong>.</div>`;
             [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
@@ -2535,7 +3314,7 @@
           soldierHtml += `<div class="warn-box"><strong>إشعار مهم:</strong> ${p.pendingSpyAlertToSoldier}</div>`;
           p.pendingSpyAlertToSoldier = null;
         } else {
-          soldierHtml += `<div class="alert-box">لم يقم الجاسوس بالتحقيق معك حتى الآن.</div>`;
+          soldierHtml += `<div class="alert-box">لم تقم الجاسوسة بالتحقيق معك حتى الآن.</div>`;
         }
         actionBox.innerHTML = soldierHtml;
         afterMainAbility();
@@ -2560,6 +3339,18 @@
       }
     };
 
+    function findBodyguardProtectingTarget(targetId) {
+      return players.find(
+        bg => bg.alive && bg.role === "bodyguard" && nightData.bodyguardPickById[bg.id] === targetId
+      ) || null;
+    }
+
+    function isProtectedBySurvivalQuest(playerObj) {
+      if (!playerObj || !playerObj.firstNightQuest) return false;
+      if (playerObj.firstNightQuest.type !== "survive_two_nights") return false;
+      return dayNumber === 3 || dayNumber === 4;
+    }
+
     function resolveNightAndShowMorning() {
       applyPhaseBackground("day");
       playPhaseMusic("day");
@@ -2573,44 +3364,139 @@
       if (nightData.werewolfTargetId !== null) {
         const eaten = players.find(p => p.id === nightData.werewolfTargetId);
         if (eaten && eaten.alive) {
-          eaten.alive = false;
-          diedThisMorning.push(eaten);
-          messages.push({
-            type: "warn",
-            text: `تم أكل اللاعب (${eaten.name}).`
-          });
+          if (isProtectedBySurvivalQuest(eaten)) {
+            messages.push({
+              type: "alert",
+              text: `نجا اللاعب (${eaten.name}) بفضل العلاج.`
+            });
+          } else {
+            const bg = findBodyguardProtectingTarget(eaten.id);
+            if (bg) {
+              bg.alive = false;
+              diedThisMorning.push(bg);
+              messages.push({
+                type: "warn",
+                text: `تم تضحية اللاعب (${bg.name}) الحارس الشخصي من أجل إنقاذ اللاعب (${eaten.name}).`
+              });
+            } else {
+              eaten.alive = false;
+              diedThisMorning.push(eaten);
+              messages.push({
+                type: "warn",
+                text: `تم أكل اللاعب (${eaten.name}).`
+              });
+            }
+          }
+        }
+      }
+
+      if (selectedGameMode === "plane" && nightData.hostessPickId !== null && nightData.cookDecision === "allow_poison") {
+        const poisonTarget = players.find(p => p.id === nightData.hostessPickId);
+        if (poisonTarget && poisonTarget.alive) {
+          if (poisonTarget.role === "rich_girl") {
+            messages.push({
+              type: "alert",
+              text: "فشلت محاولة التسميم ومرت الليلة بسلام."
+            });
+          } else if (isProtectedBySurvivalQuest(poisonTarget)) {
+            messages.push({
+              type: "alert",
+              text: `نجا اللاعب (${poisonTarget.name}) بفضل العلاج.`
+            });
+          } else if (nightData.pharmacyTargetId === poisonTarget.id) {
+            messages.push({
+              type: "alert",
+              text: "تم إبطال السم بفضل الصيدلاني ولم يمت أحد."
+            });
+          } else {
+            const bg = findBodyguardProtectingTarget(poisonTarget.id);
+            if (bg) {
+              bg.alive = false;
+              diedThisMorning.push(bg);
+              messages.push({
+                type: "warn",
+                text: `تم تضحية اللاعب (${bg.name}) الحارس الشخصي من أجل إنقاذ اللاعب (${poisonTarget.name}).`
+              });
+            } else {
+              poisonTarget.alive = false;
+              diedThisMorning.push(poisonTarget);
+              messages.push({
+                type: "warn",
+                text: getEliminationTextForPlayer(poisonTarget, "poison")
+              });
+            }
+          }
         }
       }
 
       if (nightData.mafiaTargetId !== null) {
         const target = players.find(p => p.id === nightData.mafiaTargetId);
-        if (selectedGameMode === "mayor" && target && target.role === "mayor") {
-          messages.push({
-            type: "alert",
-            text: "حاولت المافيا استهداف العمدة لكن العمدة لا يموت من المافيا."
-          });
-        } else {
-          const isHealedByDoctor = (nightData.doctorTargetId === target.id);
-          if (isHealedByDoctor) {
+        if (target && target.alive) {
+          if (selectedGameMode === "mayor" && target.role === "mayor") {
             messages.push({
               type: "alert",
-              text: "لم يمت أي لاعب بسبب هجوم المافيا بفضل علاج الطبيب."
+              text: "حاولت المافيا استهداف العمدة لكن العمدة لا يموت من المافيا."
             });
-          } else if (target.role === "soldier") {
-            target.soldierShotNight = dayNumber;
+          } else if (isProtectedBySurvivalQuest(target)) {
             messages.push({
               type: "alert",
-              text: "قاوم الجندي الرصاص هذه الليلة ولم يمت فوراً."
+              text: `نجا اللاعب (${target.name}) بفضل العلاج.`
             });
           } else {
-            target.alive = false;
-            diedThisMorning.push(target);
+            const bg = findBodyguardProtectingTarget(target.id);
+            const isHealed = (nightData.doctorTargetId === target.id) || (nightData.pharmacyTargetId === target.id);
+            if (bg) {
+              bg.alive = false;
+              diedThisMorning.push(bg);
+              messages.push({
+                type: "warn",
+                text: `تم تضحية اللاعب (${bg.name}) الحارس الشخصي من أجل إنقاذ اللاعب (${target.name}).`
+              });
+            } else if (isHealed) {
+              messages.push({
+                type: "alert",
+                text: "لم يمت أي لاعب بسبب هجوم المافيا بفضل العلاج."
+              });
+            } else if (target.role === "soldier") {
+              target.soldierShotNight = dayNumber;
+              messages.push({
+                type: "alert",
+                text: "قاوم الجندي الرصاص هذه الليلة ولم يمت فوراً."
+              });
+            } else {
+              target.alive = false;
+              diedThisMorning.push(target);
+              messages.push({
+                type: "warn",
+                text: getEliminationTextForPlayer(target, "kill_or_vote")
+              });
+            }
+          }
+        }
+      }
+
+      if (selectedGameMode === "plane" && nightData.pilotPickById !== null) {
+        planePilotHelmetHolderId = nightData.pilotPickById;
+        const pilotObj = players.find(p => p.role === "pilot");
+        if (pilotObj && !pilotObj.alive && !pilotObj.pilotLockedTeam) {
+          const holder = players.find(p => p.id === nightData.pilotPickById);
+          if (holder) {
+            pilotObj.pilotLockedTeam = (holder.role === "mafia") ? "mafia" : "passengers";
             messages.push({
-              type: "warn",
-              text: `مات اللاعب (${target.name}) بسبب المافيا.`
+              type: "alert",
+              text: `بما أن الطيار مات، قام (${holder.name}) بتوزيع مظلات النجاة لفريقه.`
             });
           }
         }
+      }
+
+      if (nightData.journalistReports.length > 0) {
+        nightData.journalistReports.forEach(jText => {
+          messages.push({
+            type: "alert",
+            text: jText
+          });
+        });
       }
 
       diedThisMorning.filter(d => d.role === "martyr").forEach(martyrP => {
@@ -2621,7 +3507,7 @@
             pickedPerson.alive = false;
             messages.push({
               type: "warn",
-              text: `لأن (${martyrP.name}) الشهيد مات صباحاً وكان (${pickedPerson.name}) مافيا، فقد مات (${pickedPerson.name}) معه.`
+              text: `لأن (${martyrP.name}) الشهيدة ماتت صباحاً وكان (${pickedPerson.name}) مافيا، فقد مات (${pickedPerson.name}) معه.`
             });
           }
         }
@@ -2633,9 +3519,17 @@
           revived.alive = true;
           messages.push({
             type: "alert",
-            text: `أرجع الكاهن اللاعب (${revived.name}) إلى الحياة في الصباح.`
+            text: `أرجعت القديسة اللاعب (${revived.name}) إلى الحياة في الصباح.`
           });
         }
+      }
+
+      if (dayNumber === 2) {
+        players.forEach(pl => {
+          if (pl.firstNightQuest && pl.firstNightQuest.type === "survive_two_nights" && pl.alive) {
+            pl.firstNightQuest.completed = true;
+          }
+        });
       }
 
       if (addons.messages && dayNumber === 1 && nightData.submittedMessages.length > 0) {
@@ -2665,6 +3559,7 @@
       }
 
       handOffZombieInfectionIfLeaderDied();
+      checkCitizenTraitorActivation();
 
       if (messages.length === 0) {
         messages.push({
@@ -2934,10 +3829,44 @@
       const voter = players[voterIndex];
       document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
 
+      let extraVoterBanner = "";
+      if (selectedGameMode === "plane" && voter.role === "pilot_assistant" && planeAssistantIntelMode === "seats") {
+        const holder = planePilotHelmetHolderId !== null ? players.find(pl => pl.id === planePilotHelmetHolderId) : null;
+        extraVoterBanner = holder
+          ? `<div class="alert-box"><strong>معلومة مساعدة الطيار:</strong> الطيار وضع المظلات في هذا اليوم تحت مقعد اللاعب (${holder.name}).</div>`
+          : `<div class="alert-box"><strong>معلومة مساعدة الطيار:</strong> لم يتم وضع مظلات هذا اليوم بعد.</div>`;
+      }
+
+      if (voter.silentAllianceUnlocked && !voter.silentAllianceConfirmedSecret) {
+        const partner = players.find(pl => pl.id === voter.silentAlliancePartnerId);
+        if (partner && partner.alive) {
+          extraVoterBanner += `<div class="alert-box"><strong>التحالف الصامت:</strong> يمكنك اختيار شخص ليتم إقصاؤه سراً إذا اتفقتما (أو التصويت كالمعتاد):</div>`;
+          players.filter(p => p.alive).forEach(secretTarget => {
+            const sBtn = document.createElement("button");
+            sBtn.type = "button";
+            sBtn.className = "secondary";
+            sBtn.textContent = `اختيار سري للتحالف الصامت: ${secretTarget.name}`;
+            sBtn.onclick = () => {
+              playClickSound();
+              voter.silentAllianceSecretChoiceId = secretTarget.id;
+              voter.silentAllianceConfirmedSecret = true;
+              votes[voter.id] = secretTarget.id;
+              voterIndex++;
+              prepareVoterTurn();
+            };
+            choicesEl.appendChild(sBtn);
+          });
+        }
+      }
+
       if (nightData.jinxTargetId === voter.id) {
-        choicesEl.innerHTML = `<p class="center">أنت ممنوع من التصويت اليوم بسبب قدرة المعضل؛ متاح لك (سكيب) فقط.</p>`;
+        choicesEl.innerHTML = `${extraVoterBanner}<p class="center">أنت ممنوع من التصويت اليوم بسبب قدرة المعضل؛ متاح لك (سكيب) فقط.</p>`;
       } else {
-        choicesEl.innerHTML = `<p class="center">اختر لاعباً للتصويت ضده:</p>`;
+        const headerP = document.createElement("p");
+        headerP.className = "center";
+        headerP.innerHTML = `${extraVoterBanner}اختر لاعباً للتصويت ضده:`;
+        choicesEl.prepend(headerP);
+
         players.filter(p => p.alive).forEach(candidate => {
           const btn = document.createElement("button");
           btn.type = "button";
@@ -2974,15 +3903,28 @@
       choicesEl.classList.remove("hidden");
     };
 
-    function evaluateQuestsAfterVoting(tally) {
-      if (!addons.firstNightQuest || dayNumber !== 1) return;
+    function evaluateQuestsAfterVoting(tally, maxPlayerVotes, topCandidates) {
+      if (!addons.firstNightQuest) return;
       players.forEach(owner => {
         const q = owner.firstNightQuest;
         if (!q || q.completed) return;
 
-        if (q.type === "std_target_two_votes" || q.type === "zombie_two_votes" || q.type === "ww_two_votes") {
-          if (q.targetId !== null && (tally[q.targetId] || 0) >= 2) {
-            q.completed = true;
+        if (dayNumber === 1) {
+          if (q.type === "std_target_two_votes" || q.type === "zombie_two_votes" || q.type === "ww_two_votes") {
+            if (q.targetId !== null && (tally[q.targetId] || 0) >= 2) {
+              q.completed = true;
+            }
+          }
+          if (q.type === "zero_votes_first") {
+            if ((tally[owner.id] || 0) === 0) {
+              q.completed = true;
+            }
+          }
+          if (q.type === "direct_top_votes") {
+            const myVote = votes[owner.id];
+            if (typeof myVote === "number" && maxPlayerVotes > 0 && topCandidates.length === 1 && topCandidates[0] === myVote) {
+              q.completed = true;
+            }
           }
         }
       });
@@ -3109,7 +4051,20 @@
           rawTally[choice] = (rawTally[choice] || 0) + weight;
         }
       });
-      evaluateQuestsAfterVoting(rawTally);
+
+      let rawMax = 0;
+      let rawTop = [];
+      Object.entries(rawTally).forEach(([idStr, cnt]) => {
+        const id = parseInt(idStr, 10);
+        if (cnt > rawMax) {
+          rawMax = cnt;
+          rawTop = [id];
+        } else if (cnt === rawMax && cnt > 0) {
+          rawTop.push(id);
+        }
+      });
+
+      evaluateQuestsAfterVoting(rawTally, rawMax, rawTop);
 
       const hundredVoteOwner = players.find(
         p => p.alive && p.firstNightQuest && p.firstNightQuest.completed && dayNumber === 1 && votes[p.id] !== undefined
@@ -3163,7 +4118,26 @@
       let voteBoxClass = "alert-box";
       let extraMartyrHtml = "";
 
-      if (maxPlayerVotes === 0 && skipCount === 0) {
+      const alliancePair = players.filter(
+        p => p.alive && p.silentAllianceUnlocked && p.silentAlliancePartnerId !== null && p.silentAllianceSecretChoiceId !== null
+      );
+      let silentEliminatedId = null;
+      if (alliancePair.length >= 2) {
+        const a1 = alliancePair[0];
+        const a2 = alliancePair.find(x => x.id === a1.silentAlliancePartnerId);
+        if (a2 && a1.silentAllianceSecretChoiceId === a2.silentAllianceSecretChoiceId) {
+          silentEliminatedId = a1.silentAllianceSecretChoiceId;
+        }
+      }
+
+      if (silentEliminatedId !== null) {
+        const sTarget = players.find(p => p.id === silentEliminatedId);
+        if (sTarget && sTarget.alive) {
+          sTarget.alive = false;
+          voteMessage = `تم إقصاء اللاعب (${sTarget.name}) بقرار تحالف سري.`;
+          voteBoxClass = "warn-box";
+        }
+      } else if (maxPlayerVotes === 0 && skipCount === 0) {
         voteMessage = "لم يتم تسجيل أي أصوات.";
       } else if (skipCount > maxPlayerVotes) {
         voteMessage = "تم تأجيل التصويت ولا يموت أحد.";
@@ -3173,8 +4147,17 @@
         const eliminated = players.find(p => p.id === topCandidates[0]);
         if (eliminated) {
           eliminated.alive = false;
-          voteMessage = `تم طرد اللاعب (${eliminated.name}) بسبب التصويت.`;
+          voteMessage =
+            selectedGameMode === "building"
+              ? `تم رمي اللاعب (${eliminated.name}) من أعلى سطح المبنى بسبب التصويت.`
+              : selectedGameMode === "plane"
+                ? `تم رمي اللاعب (${eliminated.name}) من الطيارة بسبب التصويت.`
+                : `تم طرد اللاعب (${eliminated.name}) بسبب التصويت.`;
           voteBoxClass = "warn-box";
+
+          if (addons.avenger && eliminated.role === "avenger") {
+            pendingAvengerDisableNextNight = true;
+          }
 
           if (eliminated.role === "martyr") {
             const pickedId = nightData.martyrPickById[eliminated.id];
@@ -3182,7 +4165,7 @@
               const pickedTarget = players.find(pl => pl.id === pickedId);
               if (pickedTarget && pickedTarget.alive) {
                 pickedTarget.alive = false;
-                extraMartyrHtml = `<div class="warn-box"><strong>الشهيد:</strong> لأن (${pickedTarget.name}) صوّت ضد الشهيد (${eliminated.name}) وطُرد الشهيد، فقد مات (${pickedTarget.name}) معه.</div>`;
+                extraMartyrHtml = `<div class="warn-box"><strong>الشهيدة:</strong> لأن (${pickedTarget.name}) صوّت ضد الشهيدة (${eliminated.name}) وطُردت، فقد مات (${pickedTarget.name}) معها.</div>`;
               }
             }
           }
@@ -3221,6 +4204,7 @@
       }
 
       handOffZombieInfectionIfLeaderDied();
+      checkCitizenTraitorActivation();
 
       const gameOverBox = document.getElementById("gameOverBox");
       gameOverBox.innerHTML = "";
@@ -3237,7 +4221,28 @@
 
       let gameEnded = false;
 
-      if (selectedGameMode === "mayor") {
+      if (selectedGameMode === "plane") {
+        const pilotObj = players.find(p => p.role === "pilot");
+        const alivePlaneMafia = players.filter(p => p.alive && p.role === "mafia").length;
+        const alivePlaneGood = players.filter(p => p.alive && p.role !== "mafia" && p.role !== "pilot").length;
+        if (alivePlaneMafia === 0) {
+          gameEnded = true;
+          const pilotWonNote = (pilotObj && pilotObj.alive && pilotObj.pilotLockedTeam === "passengers") ? " (وفاز الطيار معهم)" : "";
+          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز ركاب الطيارة والمواطنون${pilotWonNote}.</p></div>`;
+        } else if (alivePlaneMafia >= alivePlaneGood) {
+          gameEnded = true;
+          const pilotWonNote = (pilotObj && pilotObj.alive && pilotObj.pilotLockedTeam === "mafia") ? " (وفاز الطيار مع المافيا)" : "";
+          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">سيطرت المافيا وفازت${pilotWonNote}.</p></div>`;
+        }
+      } else if (selectedGameMode === "building") {
+        if (aliveMafiaCount === 0) {
+          gameEnded = true;
+          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز سكان المبنى والمواطنون بعد القضاء على المافيا وخائن السكان.</p></div>`;
+        } else if (aliveMafiaCount >= aliveCitizensCount) {
+          gameEnded = true;
+          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">سيطرت المافيا وفازت بالجولة.</p></div>`;
+        }
+      } else if (selectedGameMode === "mayor") {
         if (aliveMafiaCount === 0) {
           gameEnded = true;
           gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز المواطنون والوزراء والعمدة والشعب بعد القضاء على المافيا.</p></div>`;
@@ -3256,7 +4261,7 @@
       } else if (selectedGameMode === "zombie") {
         if (aliveZombieCount === 0) {
           gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز المدنيون ومحلل الدم بعد القضاء على الزومبي.</p></div>`;
+          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز المدنيون ومحللة الدم بعد القضاء على الزومبي.</p></div>`;
         } else if (aliveZombieCount >= aliveCitizensCount) {
           gameEnded = true;
           gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">وصل عدد الزومبي إلى عدد المدنيين أو تجاوزه ففاز فريق الزومبي.</p></div>`;
