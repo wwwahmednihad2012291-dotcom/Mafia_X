@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta name="theme-color" content="#0a192f" />
-  <title>لعبة المافيا والأطوار - النسخة المحدثة</title>
+  <title>لعبة المافيا والأطوار - النسخة الكاملة المحدثة</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
   <link rel="apple-touch-icon" href="icon.jpg" />
@@ -313,20 +313,21 @@
 
       <div class="box">
         <h3>2. طور المملكة</h3>
-        <p>• يضم: <strong>الملك</strong>، <strong>مستشارو الملك</strong> (1 إلى 3)، <strong>المافيا</strong> (1 إلى 3)، و<strong>الشعب</strong>.</p>
+        <p>• يضم: <strong>الملك</strong>، <strong>مستشارو الملك</strong> (1 إلى 3)، <strong>المافيا</strong> (1 إلى 3)، و<strong>الشعب</strong>، مع إمكانية تفعيل <strong>الأمير</strong> للعدد 5 فأكثر.</p>
         <p>• مستشارو الملك مواطنون 100% ولا يعرفون بعضهم، وتصل قراراتهم للملك وقت اختيار من يعدمه.</p>
         <p>• الملك لا يموت من المافيا، ويعدم لاعباً واحداً نهاية اليوم بدون تصويت عام، ويُجرى استفتاء للجميع (عدا الملك) على بقائه أو الإطاحة به.</p>
       </div>
 
       <div class="box">
         <h3>3. طور الهكر (3 إلى 12 لاعباً)</h3>
-        <p>• يضم 3 مهن فقط بدون مهام إضافية: <strong>الهكر</strong> (1 إلى 4)، <strong>محققة الأمن السيبراني</strong> (1 إلى 2)، و<strong>مهندس الأمن السيبراني</strong> (إجباري على الأقل 1 أو كل المتبقين).</p>
-        <p>• في المنظومة: <strong>إذا جاء ولو صوت واحد فيروس فسدت المنظومة</strong>، وتظهر نتيجة الإصلاح أو الإفساد بنسبة 50% قبل التصويت وبنسبة 50% بعد التصويت (مع إشعار جاري تحميل بيانات التصويت).</p>
+        <p>• يضم: <strong>الهكر</strong> (1 إلى 4)، <strong>محققة الأمن السيبراني</strong> (1 إلى 2)، <strong>مهندس الأمن السيبراني</strong>، و<strong>قائد مهندسي الأمن السيبراني</strong> (قابل للتشغيل والإطفاء).</p>
+        <p>• في المنظومة: <strong>إذا جاء ولو صوت واحد فيروس فسدت المنظومة</strong> (وإذا كان العدد 4 لاعبين يكفي تخريب واحد فقط)، وتظهر نتيجة الإصلاح أو الإفساد بنسبة 50% قبل التصويت وبنسبة 50% بعد التصويت.</p>
       </div>
 
       <div class="box">
-        <h3>4. طور الفوضى</h3>
-        <p>• اللاعبون في طور الفوضى يحملون اسم مهنة <strong>فوضوي</strong> فقط، وتحدث كل ليلة أحداث عشوائية متعددة تغيّر القوانين والأصوات والمراحل.</p>
+        <h3>4. طور الفوضى والوظائف الجديدة</h3>
+        <p>• في طور الفوضى يحمل اللاعب المواطن اسم <strong>فوضوي</strong>، وتحدث أحداث عشوائية متعددة مع إمكانية اختيار <strong>ملك الفوضى</strong> بين خيارين من أحداث الفوضى الليلية.</p>
+        <p>• تشمل الإضافات أيضاً: <strong>قارئة الفنجان</strong> (9 احتمالات عشوائية تظهر نتائجها في أخبار الصباح)، <strong>الرقاصة</strong> (لا تختار نفس اللاعب مرتين؛ وتنضم للمافيا أو المخادع مع إشعار لقاء سري للمافيا)، <strong>السياف</strong> في طور المستذئب، <strong>القاضي</strong>، <strong>الطفلة</strong> في طور الطيارة، و<strong>حارس المبنى</strong>.</p>
       </div>
 
       <button type="button" id="closeHelpBtn" class="success">رجوع وإكمال اللعب</button>
@@ -460,8 +461,20 @@
             <button type="button" id="toggleJournalist" class="toggle-btn secondary">مطفأ</button>
           </div>
           <div class="toggle-row">
-            <span>المخادع (يظهر للشرطي كأنه مافيا وللمافيا كأنه منهم وهو في الحقيقة مواطن)</span>
+            <span>المخادع (يظهر للشرطي والجاسوس والرقاصة كأنه مافيا وهو مواطن)</span>
             <button type="button" id="toggleDeceiver" class="toggle-btn secondary">مطفأ</button>
+          </div>
+          <div class="toggle-row">
+            <span>قارئة الفنجان (احتمال عشوائي من 9 احتمالات وتظهر نتيجته في أخبار الصباح)</span>
+            <button type="button" id="toggleFortuneTeller" class="toggle-btn secondary">مطفأ</button>
+          </div>
+          <div class="toggle-row">
+            <span>الرقاصة (لا تختار نفس اللاعب مرتين؛ وتنضم للمافيا أو المخادع مع إشعار لقاء سري)</span>
+            <button type="button" id="toggleDancer" class="toggle-btn secondary">مطفأ</button>
+          </div>
+          <div class="toggle-row">
+            <span>القاضي (يحكم في تصويت واحد خلال اللعبة ليعدم من يختاره في التصويت)</span>
+            <button type="button" id="toggleJudge" class="toggle-btn secondary">مطفأ</button>
           </div>
           <div class="toggle-row">
             <span>الجندي (مقاومة الرصاص وتلقي تنبيه تحقيق الجاسوسة)</span>
@@ -504,6 +517,14 @@
           <button type="button" id="toggleCitizenTraitor" class="toggle-btn success">مفعّل</button>
         </div>
         <div class="toggle-row">
+          <span>حارس المبنى (تحقيق واحد طوال اللعبة: يظهر خائن أو غير خائن فقط)</span>
+          <button type="button" id="toggleBuildingGuard" class="toggle-btn success">مفعّل</button>
+        </div>
+        <div class="toggle-row">
+          <span>الرقاصة (لا تختار نفس اللاعب مرتين؛ وتنضم للمافيا مع إشعار لقاء سري)</span>
+          <button type="button" id="toggleBuildingDancer" class="toggle-btn success">مفعّل</button>
+        </div>
+        <div class="toggle-row">
           <span>الجاسوس</span>
           <button type="button" id="toggleBuildingSpy" class="toggle-btn success">مفعّل</button>
         </div>
@@ -532,16 +553,20 @@
           </div>
         </div>
         <div class="toggle-row">
-          <span>مساعدة الطيار</span>
-          <button type="button" id="togglePlaneAssistant" class="toggle-btn success">مفعّل</button>
+          <span>الطفلة (تفحص كل ليلة لمعرفة هل الشخص هو الطيار أم لا)</span>
+          <button type="button" id="togglePlaneGirl" class="toggle-btn success">مفعّل</button>
         </div>
         <div class="toggle-row">
-          <span>المضيفة</span>
+          <span>الطباخة (إذا أُطفئت تُطفأ المضيفة أيضاً)</span>
+          <button type="button" id="togglePlaneCook" class="toggle-btn success">مفعّل</button>
+        </div>
+        <div class="toggle-row">
+          <span>المضيفة (تُطفأ تلقائياً إذا أُطفئت الطباخة)</span>
           <button type="button" id="togglePlaneHostess" class="toggle-btn success">مفعّل</button>
         </div>
         <div class="toggle-row">
-          <span>الطباخة</span>
-          <button type="button" id="togglePlaneCook" class="toggle-btn success">مفعّل</button>
+          <span>مساعدة الطيار</span>
+          <button type="button" id="togglePlaneAssistant" class="toggle-btn success">مفعّل</button>
         </div>
         <div class="toggle-row">
           <span>المحقق</span>
@@ -562,8 +587,16 @@
       </div>
 
       <div id="zombieModeBlock" class="box hidden">
-        <h3>طور الزومبي الخاص</h3>
-        <p>• جميع اللاعبين <strong>مدنيون</strong> ما عدا <strong>زومبي</strong> يحوّل اللاعبين بالليل، و<strong>محللة دم</strong> تحلل الدم كل ليلة لمعرفة من هو الزومبي ومن لا.</p>
+        <h3>طور الزومبي الخاص (5 لاعبين فأكثر)</h3>
+        <p>• يبدأ اللعب بـ <strong>ملك الزومبي</strong> (أول زومبي يحوّل اللاعبين) و<strong>مدنيين</strong>.</p>
+        <div class="toggle-row">
+          <span>ملكة الزومبي (متاحة من 8 لاعبين فأكثر؛ تحوّل بعد موت الملك، وإذا ماتت أو العدد 7 وتحت ومات الملك يتوقف التحويل)</span>
+          <button type="button" id="toggleZombieQueen" class="toggle-btn success">مفعّل</button>
+        </div>
+        <div class="toggle-row">
+          <span>محللة الدم (تحلل الدم كل ليلة لمعرفة من هو الزومبي ومن لا)</span>
+          <button type="button" id="toggleZombieAnalyst" class="toggle-btn success">مفعّل</button>
+        </div>
       </div>
 
       <div id="werewolfModeBlock" class="box hidden">
@@ -575,6 +608,10 @@
             <button type="button" class="count-btn" data-ww="2">2 مستذئب</button>
             <button type="button" class="count-btn" data-ww="3">3 مستذئب</button>
           </div>
+        </div>
+        <div class="toggle-row">
+          <span>السياف (يوجّه سيفه بعدد مرات مساوٍ لعدد الذئاب؛ إذا أصاب كل الذئاب يفوزون)</span>
+          <button type="button" id="toggleSwordsman" class="toggle-btn success">مفعّل</button>
         </div>
       </div>
 
@@ -595,6 +632,10 @@
             <button type="button" class="count-btn selected" data-advisors="2">2 مستشاران</button>
             <button type="button" class="count-btn" data-advisors="3">3 مستشارين</button>
           </div>
+        </div>
+        <div class="toggle-row">
+          <span>الأمير (يُفعّل للعدد 5 فأكثر فقط؛ يمنح 3 خيارات عشوائية؛ يبقى مطفأً إذا العدد 4)</span>
+          <button type="button" id="togglePrince" class="toggle-btn success">مفعّل</button>
         </div>
         <p>• مستشارو الملك مواطنون 100% ولا يعرفون بعضهم، وتصل قراراتهم للملك <strong>وقت ما يختار الملك منو يعدم</strong>.</p>
         <p>• الملك لا يموت من المافيا، ويعدم لاعباً واحداً نهاية اليوم بدون تصويت عام، ويُجرى استفتاء للجميع (عدا الملك) على بقائه أو الإطاحة به.</p>
@@ -622,14 +663,34 @@
           <label>عدد مهندسي الأمن السيبراني (إجباري على الأقل 1 أو كل المتبقين)</label>
           <select id="cyberEngineersSelect"></select>
         </div>
+        <div class="toggle-row">
+          <span>قائد مهندسي الأمن السيبراني (3 خيارات عشوائية في الليلة الأولى)</span>
+          <button type="button" id="toggleChiefEngineer" class="toggle-btn success">مفعّل</button>
+        </div>
         <div id="hackerThresholdInfo" class="alert-box"></div>
         <p>• في الليل تحقق محققة الأمن السيبراني لاعباً واحداً فقط؛ وفي الصباح يتناقشون ويصوّتون لاختيار <strong>القائد</strong>، ثم يختار القائد نصف المتبقين غيره للذهاب إلى المنظومة.</p>
-        <p>• في المنظومة: <strong>ولو صوت واحد بس جاء فيروس تفسد المنظومة</strong>؛ وتظهر نتيجة الإصلاح أو الفشل بنسبة 50% قبل التصويت وبنسبة 50% بعد التصويت (مع رسالة جاري تحميل بيانات التصويت).</p>
+        <p>• في المنظومة: <strong>ولو صوت واحد بس جاء فيروس تفسد المنظومة</strong>؛ وتظهر نتيجة الإصلاح أو الفشل بنسبة 50% قبل التصويت وبنسبة 50% بعد التصويت.</p>
       </div>
 
       <div id="chaosModeBlock" class="box hidden">
         <h3>طور الفوضى</h3>
-        <p>• اللاعبون في طور الفوضى يحملون اسم <strong>فوضوي</strong> فقط، وتحدث كل ليلة أحداث عشوائية متعددة تغيّر القوانين والأصوات والمراحل.</p>
+        <p>• المواطن في طور الفوضى اسمه <strong>فوضوي</strong>، وتحدث كل ليلة أحداث عشوائية متعددة تغيّر القوانين والأصوات والمراحل.</p>
+        <div class="toggle-row">
+          <span>ملك الفوضى (يختار في الليل بين خيارين من أحداث الفوضى لتُضاف إلى أحداث الصباح)</span>
+          <button type="button" id="toggleChaosKing" class="toggle-btn success">مفعّل</button>
+        </div>
+        <div class="toggle-row">
+          <span>قارئة الفنجان (9 احتمالات عشوائية وتظهر نتائجها في أخبار الصباح)</span>
+          <button type="button" id="toggleChaosFortune" class="toggle-btn secondary">مطفأ</button>
+        </div>
+        <div class="toggle-row">
+          <span>الرقاصة (لا تختار نفس اللاعب مرتين؛ وتنضم للمافيا أو المخادع مع إشعار لقاء سري)</span>
+          <button type="button" id="toggleChaosDancer" class="toggle-btn secondary">مطفأ</button>
+        </div>
+        <div class="toggle-row">
+          <span>القاضي (يحكم في تصويت واحد خلال اللعبة ليعدم من يختاره في التصويت)</span>
+          <button type="button" id="toggleChaosJudge" class="toggle-btn secondary">مطفأ</button>
+        </div>
       </div>
 
       <div id="standardAddonsBlock" class="box">
@@ -762,7 +823,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "mafia_modes_saved_state_v5";
+    const STORAGE_KEY = "mafia_modes_saved_state_v6";
 
     function createGeneratedArtworkDataUrl(kind, hexColor) {
       const safeHex = hexColor || "#194878";
@@ -1196,6 +1257,9 @@
       bodyguard: false,
       journalist: false,
       deceiver: false,
+      fortuneTeller: false,
+      dancer: false,
+      judge: false,
       soldier: true,
       priest: true,
       jinx: true,
@@ -1203,17 +1267,29 @@
       bloodAnalyst: true,
       mafiaTraitor: true,
       citizenTraitor: true,
+      buildingGuard: true,
+      buildingDancer: true,
       buildingSpy: true,
       buildingDetective: true,
       buildingMafiaInv: true,
       buildingNurse: true,
+      planeGirl: true,
       planeAssistant: true,
       planeHostess: true,
       planeCook: true,
       planeDetective: true,
       planePharmacist: true,
       planeBodyguard: true,
-      planeRichGirl: true
+      planeRichGirl: true,
+      zombieQueen: true,
+      zombieAnalyst: true,
+      swordsman: true,
+      prince: true,
+      chiefEngineer: true,
+      chaosKing: true,
+      chaosFortune: false,
+      chaosDancer: false,
+      chaosJudge: false
     };
 
     let addons = {
@@ -1257,6 +1333,17 @@
     let hackerMissionVoterCursor = 0;
     let hackerRoundOutcomeHtml = "";
     let hackerRevealAfterElimVote = false;
+    let chiefForcedNoHelpPlayerId = null;
+    let chiefForcedLeaderId = null;
+    let chiefVoteMod = null;
+
+    let swordsmanShotsRemaining = 0;
+    let swordsmanKillsCount = 0;
+    let swordsmanInitialWerewolves = 1;
+
+    let judgeUsedMatch = false;
+    let judgeActiveThisVote = false;
+    let judgeChosenTargetId = null;
 
     let chaosState = {
       events: [],
@@ -1281,6 +1368,8 @@
       zombieChosenById: null,
       werewolfTargetId: null,
       werewolfChosenById: null,
+      swordsmanTargetId: null,
+      swordsmanShotById: null,
       doctorTargetId: null,
       pharmacyTargetId: null,
       bodyguardPickById: {},
@@ -1298,7 +1387,9 @@
       buildingInvestigatorChoice: null,
       advisorSuspects: [],
       submittedMessages: [],
-      doubtTargets: []
+      doubtTargets: [],
+      fortuneAnnouncements: [],
+      dancerSecretNoticesToMafia: []
     };
 
     let votes = {};
@@ -1477,9 +1568,10 @@
     };
 
     function getHackerRequiredThreshold(totalCount) {
+      if (totalCount === 4) return 1;
       if (totalCount >= 10) return 4;
       if (totalCount >= 7) return 3;
-      if (totalCount >= 4) return 2;
+      if (totalCount >= 5) return 2;
       return 1;
     }
 
@@ -1500,15 +1592,20 @@
         sel.appendChild(opt);
       }
       const req = getHackerRequiredThreshold(selectedCount);
+      const fourNote = selectedCount === 4 ? " (لأن العدد 4 لاعبين يكفي تخريب واحد فقط)" : "";
       document.getElementById("hackerThresholdInfo").innerHTML =
-        `<strong>نظام المنظومة:</strong> إذا جاء ولو صوت واحد بس فيروس فسدت المنظومة؛ ويلزم <strong>${req}</strong> عمليات إفساد للهكر أو <strong>${req}</strong> تصليح للمهندسين والمحققة (لعدد ${selectedCount} لاعبين).`;
+        `<strong>نظام المنظومة:</strong> إذا جاء ولو صوت واحد بس فيروس فسدت المنظومة؛ ويلزم <strong>${req}</strong> عمليات إفساد للهكر${fourNote} أو <strong>${req}</strong> تصليح للمهندسين والمحققة (لعدد ${selectedCount} لاعبين).`;
     }
 
     function rebuildPlayerCountButtons() {
-      const minPlayers = selectedGameMode === "hacker" ? 3 : 4;
+      const minPlayers = selectedGameMode === "hacker" ? 3 : (selectedGameMode === "zombie" ? 5 : 4);
       if (selectedCount < minPlayers) selectedCount = minPlayers;
       document.getElementById("playerCountLabel").textContent =
-        selectedGameMode === "hacker" ? "عدد اللاعبين (من 3 إلى 12)" : "عدد اللاعبين (من 4 إلى 12)";
+        selectedGameMode === "hacker"
+          ? "عدد اللاعبين (من 3 إلى 12)"
+          : selectedGameMode === "zombie"
+            ? "عدد اللاعبين (من 5 إلى 12)"
+            : "عدد اللاعبين (من 4 إلى 12)";
 
       const container = document.getElementById("countButtons");
       container.innerHTML = "";
@@ -1578,6 +1675,9 @@
         bodyguard: "toggleBodyguard",
         journalist: "toggleJournalist",
         deceiver: "toggleDeceiver",
+        fortuneTeller: "toggleFortuneTeller",
+        dancer: "toggleDancer",
+        judge: "toggleJudge",
         soldier: "toggleSoldier",
         priest: "togglePriest",
         jinx: "toggleJinx",
@@ -1585,17 +1685,29 @@
         bloodAnalyst: "toggleBloodAnalyst",
         mafiaTraitor: "toggleMafiaTraitor",
         citizenTraitor: "toggleCitizenTraitor",
+        buildingGuard: "toggleBuildingGuard",
+        buildingDancer: "toggleBuildingDancer",
         buildingSpy: "toggleBuildingSpy",
         buildingDetective: "toggleBuildingDetective",
         buildingMafiaInv: "toggleBuildingMafiaInv",
         buildingNurse: "toggleBuildingNurse",
+        planeGirl: "togglePlaneGirl",
         planeAssistant: "togglePlaneAssistant",
         planeHostess: "togglePlaneHostess",
         planeCook: "togglePlaneCook",
         planeDetective: "togglePlaneDetective",
         planePharmacist: "togglePlanePharmacist",
         planeBodyguard: "togglePlaneBodyguard",
-        planeRichGirl: "togglePlaneRichGirl"
+        planeRichGirl: "togglePlaneRichGirl",
+        zombieQueen: "toggleZombieQueen",
+        zombieAnalyst: "toggleZombieAnalyst",
+        swordsman: "toggleSwordsman",
+        prince: "togglePrince",
+        chiefEngineer: "toggleChiefEngineer",
+        chaosKing: "toggleChaosKing",
+        chaosFortune: "toggleChaosFortune",
+        chaosDancer: "toggleChaosDancer",
+        chaosJudge: "toggleChaosJudge"
       };
       Object.entries(roleMap).forEach(([k, id]) => {
         const btn = document.getElementById(id);
@@ -1653,19 +1765,19 @@
 
       if (selectedGameMode === "building") {
         bldBlock.classList.remove("hidden");
-        hintEl.innerHTML = "<strong>طور المبنى:</strong> مافيا، خائن المافيا وخائن السكان، وجاسوس ومحقق ومحقق مافيا وممرضة، وسكان المبنى.";
+        hintEl.innerHTML = "<strong>طور المبنى:</strong> مافيا، خائن المافيا وخائن السكان، حارس المبنى، الرقاصة، جاسوس ومحقق ومحقق مافيا وممرضة، وسكان المبنى.";
       } else if (selectedGameMode === "plane") {
         plnBlock.classList.remove("hidden");
-        hintEl.innerHTML = "<strong>طور الطيارة:</strong> الطيار، المافيا، مساعدة الطيار، المضيفة، الطباخة، المحقق، الصيدلاني، الحارس الشخصي، البنت الغنية.";
+        hintEl.innerHTML = "<strong>طور الطيارة:</strong> الطيار، المافيا، الطفلة، مساعدة الطيار، الطباخة والمضيفة، المحقق، الصيدلاني، الحارس الشخصي، البنت الغنية.";
       } else if (selectedGameMode === "zombie") {
         zomBlock.classList.remove("hidden");
-        hintEl.innerHTML = "<strong>طور الزومبي:</strong> مدنيون + زومبي يحوّلهم + محللة دم تكشف الزومبي.";
+        hintEl.innerHTML = "<strong>طور الزومبي (5 لاعبين فأكثر):</strong> مدنيون + ملك الزومبي (وملكة الزومبي للعدد 8 فأكثر) + محللة الدم.";
       } else if (selectedGameMode === "werewolf") {
         wwBlock.classList.remove("hidden");
-        hintEl.innerHTML = "<strong>طور المستذئب:</strong> مستذئبون (1 إلى 3) وقرويون؛ المستذئب يأكل لاعباً كل ليلة.";
+        hintEl.innerHTML = "<strong>طور المستذئب:</strong> مستذئبون (1 إلى 3)، السياف، وقرويون.";
       } else if (selectedGameMode === "kingdom") {
         kngBlock.classList.remove("hidden");
-        hintEl.innerHTML = "<strong>طور المملكة:</strong> مافيا + مستشارو الملك (1 إلى 3) + الملك + الشعب.";
+        hintEl.innerHTML = "<strong>طور المملكة:</strong> مافيا + مستشارو الملك (1 إلى 3) + الملك + الأمير (5 فأكثر) + الشعب.";
       } else if (selectedGameMode === "hacker") {
         hckBlock.classList.remove("hidden");
         stdAddonsBlock.classList.add("hidden");
@@ -1673,7 +1785,7 @@
         hintEl.innerHTML = "<strong>طور الهكر:</strong> إذا جاء ولو صوت واحد بس فيروس تفسد المنظومة، ونتيجة الإصلاح أو الإفساد 50% قبل التصويت و50% بعد التصويت.";
       } else if (selectedGameMode === "chaos") {
         chsBlock.classList.remove("hidden");
-        hintEl.innerHTML = "<strong>طور الفوضى:</strong> جميع اللاعبين يحملون اسم <strong>فوضوي</strong> فقط مع أحداث عشوائية ليلية.";
+        hintEl.innerHTML = "<strong>طور الفوضى:</strong> المواطن اسمه <strong>فوضوي</strong> مع أحداث عشوائية ليلية وملك الفوضى والوظائف القابلة للتشغيل والإطفاء.";
       } else {
         stdBlock.classList.remove("hidden");
         hintEl.innerHTML = "<strong>الطور العادي:</strong> مواطنون + مافيا + أدوار قابلة للتشغيل والإطفاء.";
@@ -1796,6 +1908,16 @@
         playClickSound();
         if (isSpy) spyManualOverride = true;
         roleToggles[roleKey] = !roleToggles[roleKey];
+
+        if (roleKey === "planeCook" && !roleToggles.planeCook) {
+          roleToggles.planeHostess = false;
+          const hBtn = document.getElementById("togglePlaneHostess");
+          if (hBtn) {
+            hBtn.textContent = "مطفأ";
+            hBtn.className = "toggle-btn secondary";
+          }
+        }
+
         btn.textContent = roleToggles[roleKey] ? "مفعّل" : "مطفأ";
         btn.className = "toggle-btn " + (roleToggles[roleKey] ? "success" : "secondary");
         validateSetup();
@@ -1810,6 +1932,9 @@
     setupRoleToggle("toggleBodyguard", "bodyguard");
     setupRoleToggle("toggleJournalist", "journalist");
     setupRoleToggle("toggleDeceiver", "deceiver");
+    setupRoleToggle("toggleFortuneTeller", "fortuneTeller");
+    setupRoleToggle("toggleDancer", "dancer");
+    setupRoleToggle("toggleJudge", "judge");
     setupRoleToggle("toggleSoldier", "soldier");
     setupRoleToggle("togglePriest", "priest");
     setupRoleToggle("toggleJinx", "jinx");
@@ -1817,10 +1942,13 @@
     setupRoleToggle("toggleBloodAnalyst", "bloodAnalyst");
     setupRoleToggle("toggleMafiaTraitor", "mafiaTraitor");
     setupRoleToggle("toggleCitizenTraitor", "citizenTraitor");
+    setupRoleToggle("toggleBuildingGuard", "buildingGuard");
+    setupRoleToggle("toggleBuildingDancer", "buildingDancer");
     setupRoleToggle("toggleBuildingSpy", "buildingSpy");
     setupRoleToggle("toggleBuildingDetective", "buildingDetective");
     setupRoleToggle("toggleBuildingMafiaInv", "buildingMafiaInv");
     setupRoleToggle("toggleBuildingNurse", "buildingNurse");
+    setupRoleToggle("togglePlaneGirl", "planeGirl");
     setupRoleToggle("togglePlaneAssistant", "planeAssistant");
     setupRoleToggle("togglePlaneHostess", "planeHostess");
     setupRoleToggle("togglePlaneCook", "planeCook");
@@ -1828,6 +1956,15 @@
     setupRoleToggle("togglePlanePharmacist", "planePharmacist");
     setupRoleToggle("togglePlaneBodyguard", "planeBodyguard");
     setupRoleToggle("togglePlaneRichGirl", "planeRichGirl");
+    setupRoleToggle("toggleZombieQueen", "zombieQueen");
+    setupRoleToggle("toggleZombieAnalyst", "zombieAnalyst");
+    setupRoleToggle("toggleSwordsman", "swordsman");
+    setupRoleToggle("togglePrince", "prince");
+    setupRoleToggle("toggleChiefEngineer", "chiefEngineer");
+    setupRoleToggle("toggleChaosKing", "chaosKing");
+    setupRoleToggle("toggleChaosFortune", "chaosFortune");
+    setupRoleToggle("toggleChaosDancer", "chaosDancer");
+    setupRoleToggle("toggleChaosJudge", "chaosJudge");
 
     function setupAddonToggle(id, key) {
       const btn = document.getElementById(id);
@@ -1968,6 +2105,9 @@
         const insCount = Math.min(selectedCyberInspectorCount, Math.max(1, count - hCount - 1));
         for (let i = 0; i < hCount; i++) pool.push("hacker");
         for (let i = 0; i < insCount; i++) pool.push("cyber_inspector");
+        if (roleToggles.chiefEngineer && pool.length < count) {
+          pool.push("chief_engineer");
+        }
         while (pool.length < count) {
           pool.push("cyber_engineer");
         }
@@ -1979,6 +2119,8 @@
         for (let i = 0; i < mCount; i++) pool.push("mafia");
         if (roleToggles.mafiaTraitor && pool.length < count) pool.push("mafia_traitor");
         if (roleToggles.citizenTraitor && pool.length < count) pool.push("citizen_traitor");
+        if (roleToggles.buildingGuard && pool.length < count) pool.push("building_guard");
+        if (roleToggles.buildingDancer && pool.length < count) pool.push("dancer");
         if (roleToggles.buildingMafiaInv && pool.length < count) pool.push("mafia_investigator");
         if (roleToggles.buildingNurse && pool.length < count) pool.push("nurse");
         if (roleToggles.buildingDetective && pool.length < count) pool.push("detective");
@@ -1993,9 +2135,12 @@
         const mCount = Math.min(selectedPlaneMafiaCount, Math.max(1, count - 1));
         for (let i = 0; i < mCount; i++) pool.push("mafia");
         if (pool.length < count) pool.push("pilot");
+        if (roleToggles.planeGirl && pool.length < count) pool.push("plane_girl");
         if (roleToggles.planeAssistant && pool.length < count) pool.push("pilot_assistant");
-        if (roleToggles.planeHostess && pool.length < count) pool.push("hostess");
-        if (roleToggles.planeCook && pool.length < count) pool.push("cook");
+        if (roleToggles.planeCook && pool.length < count) {
+          pool.push("cook");
+          if (roleToggles.planeHostess && pool.length < count) pool.push("hostess");
+        }
         if (roleToggles.planeDetective && pool.length < count) pool.push("detective");
         if (roleToggles.planePharmacist && pool.length < count) pool.push("pharmacist");
         if (roleToggles.planeBodyguard && pool.length < count) pool.push("bodyguard");
@@ -2010,6 +2155,7 @@
         const mCount = Math.min(selectedKingdomMafiaCount, Math.max(1, count - 2));
         for (let i = 0; i < mCount; i++) pool.push("mafia");
         if (pool.length < count) pool.push("king");
+        if (count >= 5 && roleToggles.prince && pool.length < count) pool.push("prince");
         const advCount = Math.min(selectedKingdomAdvisorsCount, Math.max(0, count - pool.length - 1));
         for (let i = 0; i < advCount; i++) pool.push("royal_advisor");
         while (pool.length < count) {
@@ -2021,6 +2167,7 @@
       if (selectedGameMode === "werewolf") {
         const wwCount = Math.min(selectedWerewolfCount, Math.max(1, count - 1));
         for (let i = 0; i < wwCount; i++) pool.push("werewolf");
+        if (roleToggles.swordsman && pool.length < count) pool.push("swordsman");
         while (pool.length < count) {
           pool.push("villager");
         }
@@ -2028,8 +2175,8 @@
       }
 
       if (selectedGameMode === "zombie") {
-        pool.push("zombie_leader");
-        if (count > 1) pool.push("blood_analyst");
+        pool.push("zombie_king");
+        if (roleToggles.zombieAnalyst && count > 1) pool.push("blood_analyst");
         while (pool.length < count) {
           pool.push("civilian");
         }
@@ -2039,6 +2186,10 @@
       if (selectedGameMode === "chaos") {
         const mCount = Math.min(selectedMafiaCount, Math.max(1, count - 1));
         for (let i = 0; i < mCount; i++) pool.push("mafia");
+        if (roleToggles.chaosKing && pool.length < count) pool.push("chaos_king");
+        if (roleToggles.chaosFortune && pool.length < count) pool.push("fortune_teller");
+        if (roleToggles.chaosDancer && pool.length < count) pool.push("dancer");
+        if (roleToggles.chaosJudge && pool.length < count) pool.push("judge");
         while (pool.length < count) {
           pool.push("chaotic");
         }
@@ -2048,13 +2199,16 @@
       const mafiaToAdd = Math.min(selectedMafiaCount, Math.max(1, count - 1));
       for (let i = 0; i < mafiaToAdd; i++) pool.push("mafia");
 
-      if (roleToggles.zombie && pool.length < count) pool.push("zombie_leader");
+      if (roleToggles.zombie && pool.length < count) pool.push("zombie_king");
       if (roleToggles.spy && pool.length < count) pool.push("spy");
       if (roleToggles.detective && pool.length < count) pool.push("detective");
       if (roleToggles.doctor && pool.length < count) pool.push("doctor");
       if (roleToggles.bodyguard && pool.length < count) pool.push("bodyguard");
       if (roleToggles.journalist && pool.length < count) pool.push("journalist");
       if (roleToggles.deceiver && pool.length < count) pool.push("deceiver");
+      if (roleToggles.fortuneTeller && pool.length < count) pool.push("fortune_teller");
+      if (roleToggles.dancer && pool.length < count) pool.push("dancer");
+      if (roleToggles.judge && pool.length < count) pool.push("judge");
       if (roleToggles.soldier && pool.length < count) pool.push("soldier");
       if (roleToggles.priest && pool.length < count) pool.push("priest");
       if (roleToggles.jinx && pool.length < count) pool.push("jinx");
@@ -2069,11 +2223,18 @@
     }
 
     function isZombieTeamMember(p) {
-      return p.role === "zombie_leader" || p.role === "zombie_infected" || (p.role === "spy" && p.turnedZombie);
+      return (
+        p.role === "zombie_king" ||
+        p.role === "zombie_queen" ||
+        p.role === "zombie_leader" ||
+        p.role === "zombie_infected" ||
+        (p.role === "spy" && p.turnedZombie)
+      );
     }
 
     function isMafiaTeamMember(p) {
-      if (p.role === "zombie_leader" || p.role === "zombie_infected") return false;
+      if (isZombieTeamMember(p)) return false;
+      if (p.joinedMafiaByDancer) return true;
       if (p.role === "spy") return !p.turnedZombie;
       if (p.role === "citizen_traitor") return !p.armedCitizenTraitor;
       return p.role === "mafia";
@@ -2099,6 +2260,15 @@
     function getRoleArabicName(role) {
       const map = {
         chaotic: "فوضوي",
+        chaos_king: "ملك الفوضى",
+        fortune_teller: "قارئة الفنجان",
+        dancer: "الرقاصة",
+        judge: "القاضي",
+        swordsman: "السياف",
+        prince: "الأمير",
+        building_guard: "حارس المبنى",
+        plane_girl: "الطفلة",
+        chief_engineer: "قائد مهندسي الأمن السيبراني",
         hacker: "الهكر",
         cyber_inspector: "محققة الأمن السيبراني",
         cyber_engineer: "مهندس الأمن السيبراني",
@@ -2132,6 +2302,8 @@
         jinx: "المعضل",
         martyr: "الشهيدة",
         blood_analyst: "محللة الدم",
+        zombie_king: "ملك الزومبي",
+        zombie_queen: "ملكة الزومبي",
         zombie_leader: "الزومبي",
         zombie_infected: "زومبي متحوّل",
         citizen: "مواطن"
@@ -2140,6 +2312,7 @@
     }
 
     function getTeamArabicName(p) {
+      if (p.joinedMafiaByDancer) return "فريق المافيا (انضمت بالرقص)";
       if (selectedGameMode === "chaos") {
         return p.role === "mafia" ? "فريق المافيا" : "فوضوي";
       }
@@ -2163,6 +2336,7 @@
         return p.role === "mafia" ? "فريق المافيا" : "فريق المملكة والمواطنين";
       }
       if (p.role === "werewolf") return "فريق المستذئبين";
+      if (p.role === "swordsman") return "فريق القرويين (السياف)";
       if (p.role === "villager") return "فريق القرويين";
       if (p.role === "civilian") return "فريق المدنيين";
       if (isZombieTeamMember(p)) return "فريق الزومبي";
@@ -2173,6 +2347,15 @@
     function getRoleDescription(role) {
       const map = {
         chaotic: "فوضوي؛ تشارك في النقاش والتصويت وتواجه أحداث الفوضى الليلية.",
+        chaos_king: "ملك الفوضى؛ يأتيك في الليل خياران من أحداث الفوضى لتختار أحدهما ويُضاف إلى أحداث الصباح.",
+        fortune_teller: "قارئة الفنجان؛ تختار لاعباً فيطلع لك احتمال عشوائي واحد من 9 احتمالات ويتنفذ فعلياً وتظهر نتيجته في أخبار الصباح.",
+        dancer: "الرقاصة؛ لا تختارين نفس اللاعب مرتين؛ إذا اخترتِ المافيا تعرفين وتنضمين لهم ويصل لهم إشعار لقاء سري، وإذا اخترتِ المخادع يظهر لك أنه مافيا وتنضمين لهم وهو مواطن.",
+        judge: "القاضي؛ تحكم في تصويت واحد فقط خلال اللعبة، فيموت من تختاره في التصويت ولا يموت من صوّتوا عليه إلا إذا كان هو نفسه.",
+        swordsman: "السياف؛ في طور المستذئب توجّه سيفك بعدد مرات مساوٍ لعدد الذئاب؛ إذا ذبحتِ كل الذئاب يفوز فريقكم.",
+        prince: "الأمير؛ في طور المملكة تحصل على 3 خيارات عشوائية لتختار واحداً منها.",
+        building_guard: "حارس المبنى؛ في طور المبنى تحقق في ليلة واحدة فقط لتعرف هل اللاعب خائن أو غير خائن فقط.",
+        plane_girl: "الطفلة؛ في طور الطيارة تفحصين لاعباً كل ليلة لمعرفة هل هو الطيار أم لا.",
+        chief_engineer: "قائد مهندسي الأمن السيبراني؛ في الليلة الأولى يظهر لك 3 خيارات عشوائية لتختار واحداً منها.",
         hacker: "من فريق الهكر؛ هدفك وضع فيروس عند الذهاب للمنظومة (ولو صوت واحد بس فيروس تفسد المنظومة) والفوز عند إتمام عمليات الإفساد المطلوبة أو معادلة/تجاوز عدد المهندسين والمحققة.",
         cyber_inspector: "محققة الأمن السيبراني؛ في الليل تحقق لاعباً واحداً لمعرفة هل هو من الهكر أم لا، وعند الذهاب للمنظومة تضع تصليحاً.",
         cyber_engineer: "مهندس الأمن السيبراني؛ مهمتك كشف الهكر عبر النقاش والتصويت ووضع تصليح عند الذهاب للمنظومة.",
@@ -2189,14 +2372,14 @@
         nurse: "الممرضة؛ تعالج لاعباً كل ليلة لحمايته من القتل الليلي.",
         pilot: "الطيار؛ نسبة 50% يتحدد فريقك عشوائياً ونسبة 50% تختار بنفسك بين المواطنين والمافيا. تضع مظلة تحت مقعد لاعب كل ليلة (لا تختاره خلال الليلتين التاليتين)، وإذا متّ ينتهي الكيم فوراً وتُحسم النتيجة حسب صاحب مقعد المظلات.",
         pilot_assistant: "مساعدة الطيار (من المواطنين)؛ في أول ليلة تختار خياراً واحداً فقط ولا يتكرر ولا يتبدل: معرفة مقعد المظلات في كل تصويت، أو معرفة هل الطيار مافيا، أو معرفة هوية الطيار.",
-        hostess: "المضيفة (من المواطنين)؛ صاحب الرقم الأصغر بين المضيفة والطباخة يختار لاعباً لوضع السم في قهوته.",
-        cook: "الطباخة (من المواطنين)؛ صاحب الرقم الأكبر بين المضيفة والطباخة ترى اختيار المضيفة وتقرر إتمام التسميم أو إبطال السم.",
+        hostess: "المضيفة (من المواطنين)؛ تختار لاعباً لوضع السم في قهوته (وتُطفأ تلقائياً إذا أُطفئت الطباخة).",
+        cook: "الطباخة (من المواطنين)؛ ترى اختيار المضيفة وتقرر إتمام التسميم أو إبطال السم.",
         pharmacist: "الصيدلاني؛ تختار لاعباً كل ليلة لعلاجه وحمايته من المافيا والتسميم.",
         bodyguard: "الحارس الشخصي؛ تختار لاعباً كل ليلة، وإذا تعرّض لهجوم قتل أو تسميم (أو كان مافيا دون علمك) تموت بدلاً عنه ويظهر اسمك وتضحيتك.",
         rich_girl: "البنت الغنية؛ تحب الماتشا ولا تشرب القهوة، وإذا اختارتها المضيفة والطباخة تفشل محاولة التسميم وتمر الليلة دون قتل.",
         passenger: "راكب الطيارة؛ تشارك في النقاش والتصويت لكشف المافيا.",
         journalist: "الصحفي؛ تختار لاعباً واحداً فقط طوال اللعبة كاملة لتعرف وظيفته وتختار هل تنشرها صباحاً أو تبقى سرية.",
-        deceiver: "المخادع؛ تظهر للشرطي أنك مافيا وللمافيا كأنك منهم دون أن تعرف هوية المافيا الحقيقيين.",
+        deceiver: "المخادع؛ تظهر للشرطي والجاسوس والرقاصة أنك مافيا وللمافيا كأنك منهم إذا كانوا 2 فأكثر دون أن تعرف هويتهم.",
         mafia: "من فريق المافيا؛ تقتلون لاعباً كل ليلة.",
         spy: "الجاسوسة؛ تبحث عن المافيا وتعرف خائن المافيا كأنه مافيا وخائن السكان كأنه ساكن في المبنى.",
         detective: "الشرطي؛ تحقق مع لاعب كل ليلة لمعرفة هل هو من المافيا أم لا.",
@@ -2206,7 +2389,9 @@
         jinx: "المعضل؛ تختار لاعباً كل يوم ليُمنع من التصويت في اليوم التالي ويظهر له (سكيب) فقط.",
         martyr: "الشهيدة؛ تختارين شخصاً بالليل، وإذا متّ صباحاً وكان هو مافيا يموت معك، وإذا متّ بالتصويت وصوّت عليك يموت معك أياً كان.",
         blood_analyst: "محللة الدم؛ تحللين دم لاعب كل ليلة لمعرفة هل هو زومبي أم لا، ولا تتحولين إلى زومبي أبداً.",
-        zombie_leader: "الزومبي؛ تحوّل لاعباً كل ليلة إلى زومبي ولا تقتل (لا تحوّل المافيا ولا محللة الدم). إذا متّ والعدد 8 فأكثر يصبح أول شخص حوّلته قائد الزومبي.",
+        zombie_king: "ملك الزومبي؛ أول زومبي يحوّل اللاعبين إلى زومبي ولا يقتل (لا يحوّل المافيا ولا محللة الدم).",
+        zombie_queen: "ملكة الزومبي؛ للعدد 8 فأكثر وتُفعّل عند موت ملك الزومبي لتحوّل بعده، وإذا ماتت أو العدد 7 وتحت ومات الملك يتوقف التحويل.",
+        zombie_leader: "الزومبي؛ يحوّل لاعباً كل ليلة إلى زومبي ولا يقتل.",
         zombie_infected: "زومبي متحوّل؛ تحوّلت إلى زومبي وتساعد فريقك على الفوز.",
         citizen: "مواطن؛ مهمتك انتظار انتهاء الوقت والضغط على (التالي)."
       };
@@ -2394,7 +2579,23 @@
           alive: true,
           turnedZombie: false,
           zombieOrder: null,
-          canInfect: rolesPool[i] === "zombie_leader",
+          canInfect: rolesPool[i] === "zombie_king" || rolesPool[i] === "zombie_leader",
+          joinedMafiaByDancer: false,
+          dancedTargetIds: [],
+          blockedAbilityNextNight: false,
+          blockedVoteNextDay: false,
+          extraVotesNextVote: 0,
+          immuneTonightByFortune: false,
+          doomedTonightByFortune: false,
+          immuneVoteTodayByFortune: false,
+          doomedVoteTodayByFortune: false,
+          oneTimeNightKillByFortune: false,
+          soleVoteOverrideNextVote: false,
+          buildingGuardUsed: false,
+          princeChoice: null,
+          princeForcedMafiaKeepRounds: 0,
+          princeForcedMafiaCoupRounds: 0,
+          princeUsedVoteAction: false,
           armedCitizenTraitor: false,
           knownMafiaPairs: [],
           revealedMafiaInvestigatorTo: [],
@@ -2442,6 +2643,17 @@
       hackerMissionVoterCursor = 0;
       hackerRoundOutcomeHtml = "";
       hackerRevealAfterElimVote = false;
+      chiefForcedNoHelpPlayerId = null;
+      chiefForcedLeaderId = null;
+      chiefVoteMod = null;
+
+      swordsmanInitialWerewolves = players.filter(pl => pl.role === "werewolf").length;
+      swordsmanShotsRemaining = swordsmanInitialWerewolves;
+      swordsmanKillsCount = 0;
+
+      judgeUsedMatch = false;
+      judgeActiveThisVote = false;
+      judgeChosenTargetId = null;
 
       chaosState = {
         events: [],
@@ -2505,23 +2717,28 @@
         let extraHtml = "";
         if (p.role === "mafia" && selectedGameMode !== "building") {
           const mafiaTeammates = players.filter(m => m.role === "mafia" && m.id !== p.id);
+          const deceiverMembers = addons.deceiver && mafiaTeammates.length >= 1
+            ? players.filter(pl => pl.role === "deceiver")
+            : [];
+          const shownList = [...mafiaTeammates, ...deceiverMembers];
+
           if (selectedGameMode === "plane") {
-            if (mafiaTeammates.length > 0) {
-              extraHtml += `<div class="alert-box"><strong>أعضاء المافيا معك:</strong> ${mafiaTeammates.map(t => t.name).join("، ")} (لا تعرفون هل الطيار معكم أم لا).</div>`;
+            if (shownList.length > 0) {
+              extraHtml += `<div class="alert-box"><strong>أعضاء المافيا معك:</strong> ${shownList.map(t => t.name).join("، ")} (لا تعرفون هل الطيار معكم أم لا).</div>`;
             } else {
               extraHtml += `<div class="alert-box"><strong>أنت عضو المافيا الوحيد</strong> (ولا تعرف هل الطيار معك أم لا).</div>`;
             }
-          } else if (mafiaTeammates.length > 0) {
-            extraHtml += `<div class="alert-box"><strong>أعضاء المافيا معك:</strong> ${mafiaTeammates.map(t => t.name).join("، ")}</div>`;
+          } else if (shownList.length > 0) {
+            extraHtml += `<div class="alert-box"><strong>أعضاء المافيا معك:</strong> ${shownList.map(t => t.name).join("، ")}</div>`;
           } else {
             extraHtml += `<div class="alert-box"><strong>أنت عضو المافيا الوحيد.</strong></div>`;
           }
         }
 
-        if (p.role === "mafia" && addons.deceiver) {
-          const dec = players.find(pl => pl.role === "deceiver");
-          if (dec) {
-            extraHtml += `<div class="alert-box"><strong>إضافة المخادع:</strong> يظهر معكم اللاعب (${dec.name}) كأنه من فريقكم (وهو لا يعرف هويتكم).</div>`;
+        if (p.role === "deceiver") {
+          const realMafia = players.filter(m => m.role === "mafia");
+          if (realMafia.length >= 2) {
+            extraHtml += `<div class="alert-box"><strong>تنبيه المخادع:</strong> يظهر اسمك مع أعضاء المافيا كأنك منهم، لكنك لا تعرف من هم أعضاء المافيا الحقيقيون.</div>`;
           }
         }
 
@@ -2626,11 +2843,33 @@
       return players.find(p => p.alive && p.role === "werewolf") || null;
     }
 
+    function promoteZombieQueenIfNeeded() {
+      if (players.length < 8 || !roleToggles.zombieQueen) return;
+      const kingAlive = players.some(p => p.alive && p.role === "zombie_king");
+      if (kingAlive) return;
+      const queenAlive = players.find(p => p.alive && p.role === "zombie_queen");
+      if (queenAlive) {
+        queenAlive.canInfect = true;
+        return;
+      }
+      const secondConverted = players.find(
+        p => p.alive && p.zombieOrder === 2 && (p.role === "zombie_infected" || (p.role === "spy" && p.turnedZombie))
+      );
+      if (secondConverted) {
+        secondConverted.role = "zombie_queen";
+        secondConverted.canInfect = true;
+      }
+    }
+
     function handOffZombieInfectionIfLeaderDied() {
+      if (selectedGameMode === "zombie") {
+        promoteZombieQueenIfNeeded();
+        return;
+      }
       if (players.length < 8) return;
-      const anyLeaderAliveWithAbility = players.some(p => p.alive && p.role === "zombie_leader" && p.canInfect);
+      const anyLeaderAliveWithAbility = players.some(p => p.alive && (p.role === "zombie_leader" || p.role === "zombie_king") && p.canInfect);
       if (anyLeaderAliveWithAbility) return;
-      const deadLeader = players.find(p => !p.alive && p.role === "zombie_leader");
+      const deadLeader = players.find(p => !p.alive && (p.role === "zombie_leader" || p.role === "zombie_king"));
       if (!deadLeader) return;
       const firstConverted = players.find(
         p => p.alive && p.zombieOrder === 1 && (p.role === "zombie_infected" || (p.role === "spy" && p.turnedZombie))
@@ -2643,7 +2882,18 @@
 
     function getActiveZombieInfecter() {
       handOffZombieInfectionIfLeaderDied();
-      return players.find(p => p.alive && p.role === "zombie_leader" && p.canInfect) || null;
+      if (selectedGameMode === "zombie") {
+        const king = players.find(p => p.alive && p.role === "zombie_king");
+        if (king) return king;
+        const deadKing = players.some(p => !p.alive && p.role === "zombie_king");
+        if (!deadKing) return null;
+        if (players.length >= 8 && roleToggles.zombieQueen) {
+          const queen = players.find(p => p.alive && p.role === "zombie_queen");
+          return queen || null;
+        }
+        return null;
+      }
+      return players.find(p => p.alive && (p.role === "zombie_leader" || p.role === "zombie_king") && p.canInfect) || null;
     }
 
     function checkCitizenTraitorActivation() {
@@ -2794,6 +3044,13 @@
       handOffZombieInfectionIfLeaderDied();
       checkCitizenTraitorActivation();
 
+      players.forEach(pl => {
+        pl.immuneTonightByFortune = false;
+        pl.doomedTonightByFortune = false;
+        pl.immuneVoteTodayByFortune = false;
+        pl.doomedVoteTodayByFortune = false;
+      });
+
       if (selectedGameMode === "chaos") {
         rollChaosNightEvents();
       }
@@ -2808,6 +3065,8 @@
         zombieChosenById: null,
         werewolfTargetId: null,
         werewolfChosenById: null,
+        swordsmanTargetId: null,
+        swordsmanShotById: null,
         doctorTargetId: null,
         pharmacyTargetId: null,
         bodyguardPickById: {},
@@ -2825,7 +3084,9 @@
         buildingInvestigatorChoice: null,
         advisorSuspects: [],
         submittedMessages: [],
-        doubtTargets: []
+        doubtTargets: [],
+        fortuneAnnouncements: [],
+        dancerSecretNoticesToMafia: []
       };
       nightIndex = 0;
       showScreen("night");
@@ -2926,8 +3187,8 @@
             feedbackDiv.innerHTML = `<div class="warn-box">لا تستطيع تحويل اللاعب (${target.name}).</div>`;
             return;
           }
-          if (isProtectedByTwoDayQuest(target)) {
-            feedbackDiv.innerHTML = `<div class="alert-box">اللاعب (${target.name}) محمي لمدة يومين ولا يتحول إلى زومبي.</div>`;
+          if (isProtectedByTwoDayQuest(target) || target.immuneTonightByFortune) {
+            feedbackDiv.innerHTML = `<div class="alert-box">اللاعب (${target.name}) محمي ولا يتحول إلى زومبي.</div>`;
           } else if (!isZombieTeamMember(target)) {
             const zCount = players.filter(pl => isZombieTeamMember(pl) || pl.role === "zombie_infected").length;
             target.zombieOrder = zCount + 1;
@@ -3139,6 +3400,13 @@
         afterSkillAndMessage();
       };
 
+      if (p.blockedAbilityNextNight) {
+        p.blockedAbilityNextNight = false;
+        actionBox.innerHTML = `<div class="warn-box"><strong>قدرتك معطّلة هذه الليلة</strong> بسبب تأثير سابق.</div>`;
+        afterMainAbility();
+        return;
+      }
+
       if (selectedGameMode === "chaos" && (chaosState.disableAllAbilitiesTonight || chaosState.blockedPlayerIds.includes(p.id))) {
         actionBox.innerHTML = `<div class="warn-box"><strong>قدرتك معطّلة هذه الليلة</strong> بسبب حدث في طور الفوضى.</div>`;
         afterMainAbility();
@@ -3151,7 +3419,139 @@
         return;
       }
 
+      if (p.oneTimeNightKillByFortune) {
+        p.oneTimeNightKillByFortune = false;
+        actionBox.innerHTML = `<p><strong>قدرة القتل الليلي من قراءة الفنجان (لمرة واحدة):</strong> اختر لاعباً لقتله هذه الليلة (ويموت بدلاً عن ضحية المافيا):</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+        players.filter(t => t.alive && t.id !== p.id).forEach(t => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "danger";
+          b.textContent = `قتل ${t.name}`;
+          b.onclick = () => {
+            playClickSound();
+            nightData.mafiaTargetId = t.id;
+            nightData.mafiaChosenById = p.id;
+            resDiv.innerHTML = `<div class="warn-box">تم توجيه الضربة الليلية ضد <strong>${t.name}</strong>.</div>`;
+            [...actionBox.querySelectorAll("button")].forEach(x => x.disabled = true);
+            afterMainAbility();
+          };
+          actionBox.appendChild(b);
+        });
+        return;
+      }
+
       if (selectedGameMode === "hacker") {
+        if (p.role === "chief_engineer") {
+          if (dayNumber !== 1) {
+            actionBox.innerHTML = `<div class="alert-box"><strong>أنت قائد مهندسي الأمن السيبراني:</strong> قدرتك الخاصة خاصة بالليلة الأولى.</div>`;
+            afterMainAbility();
+            return;
+          }
+          const allChoices = [
+            "force_no_help",
+            "lead_night1_and_pick_leader",
+            "force_vote_same",
+            "double_voter_vote",
+            "block_voter_vote",
+            "triple_voter_vote"
+          ];
+          const threeOptions = shuffle(allChoices).slice(0, 3);
+          actionBox.innerHTML = `<p><strong>أنت قائد مهندسي الأمن السيبراني (الليلة الأولى):</strong> اختر واحداً من الخيارات الثلاثة:</p>`;
+          const optArea = document.createElement("div");
+          actionBox.appendChild(optArea);
+
+          threeOptions.forEach(optKey => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "secondary";
+            if (optKey === "force_no_help") {
+              btn.textContent = "جبر شخص على عدم المساعدة والذهاب للتصليح";
+              btn.onclick = () => {
+                playClickSound();
+                optArea.innerHTML = `<p>اختر اللاعب الذي لن يساعد نهائياً ويروح مع فريق التصليح:</p>`;
+                players.filter(pl => pl.alive && pl.id !== p.id).forEach(pl => {
+                  const sub = document.createElement("button");
+                  sub.type = "button";
+                  sub.className = "danger";
+                  sub.textContent = pl.name;
+                  sub.onclick = () => {
+                    playClickSound();
+                    chiefForcedNoHelpPlayerId = pl.id;
+                    optArea.innerHTML = `<div class="alert-box">تم اختيار (${pl.name}) لعدم المساعدة والذهاب مع فريق التصليح.</div>`;
+                    afterMainAbility();
+                  };
+                  optArea.appendChild(sub);
+                });
+              };
+            } else if (optKey === "lead_night1_and_pick_leader") {
+              btn.textContent = "قيادة الليلة الأولى واختيار من يصبح القائد";
+              btn.onclick = () => {
+                playClickSound();
+                optArea.innerHTML = `<p>اختر من سيكون القائد في التصويت:</p>`;
+                players.filter(pl => pl.alive).forEach(pl => {
+                  const sub = document.createElement("button");
+                  sub.type = "button";
+                  sub.className = "success";
+                  sub.textContent = pl.name;
+                  sub.onclick = () => {
+                    playClickSound();
+                    chiefForcedLeaderId = pl.id;
+                    optArea.innerHTML = `<div class="alert-box">تم اختيار (${pl.name}) ليكون القائد.</div>`;
+                    afterMainAbility();
+                  };
+                  optArea.appendChild(sub);
+                });
+              };
+            } else {
+              const labelMap = {
+                force_vote_same: "جبر لاعب على التصويت على شخص تختاره",
+                double_voter_vote: "جعل صوت لاعب بصوتين",
+                block_voter_vote: "منع لاعب من التصويت",
+                triple_voter_vote: "جعل صوت لاعب بثلاثة أصوات"
+              };
+              btn.textContent = labelMap[optKey];
+              btn.onclick = () => {
+                playClickSound();
+                optArea.innerHTML = `<p>اختر اللاعب المستهدف:</p>`;
+                players.filter(pl => pl.alive).forEach(pl => {
+                  const sub = document.createElement("button");
+                  sub.type = "button";
+                  sub.className = "secondary";
+                  sub.textContent = pl.name;
+                  sub.onclick = () => {
+                    playClickSound();
+                    if (optKey === "force_vote_same") {
+                      optArea.innerHTML = `<p>اختر الشخص الذي سيجبر (${pl.name}) على التصويت ضده:</p>`;
+                      players.filter(t => t.alive && t.id !== pl.id).forEach(t => {
+                        const tBtn = document.createElement("button");
+                        tBtn.type = "button";
+                        tBtn.className = "danger";
+                        tBtn.textContent = t.name;
+                        tBtn.onclick = () => {
+                          playClickSound();
+                          chiefVoteMod = { type: "force_target", voterId: pl.id, targetId: t.id };
+                          optArea.innerHTML = `<div class="alert-box">تم ضبط توجيه صوت (${pl.name}) ضد (${t.name}).</div>`;
+                          afterMainAbility();
+                        };
+                        optArea.appendChild(tBtn);
+                      });
+                    } else {
+                      chiefVoteMod = { type: optKey, voterId: pl.id };
+                      optArea.innerHTML = `<div class="alert-box">تم تطبيق الخيار على اللاعب (${pl.name}).</div>`;
+                      afterMainAbility();
+                    }
+                  };
+                  optArea.appendChild(sub);
+                });
+              };
+            }
+            optArea.appendChild(btn);
+          });
+          return;
+        }
+
         if (p.role === "cyber_inspector") {
           actionBox.innerHTML = `<p><strong>أنت محققة الأمن السيبراني:</strong> اختر لاعباً واحداً هذه الليلة لفحصه هل هو من الهكر أم لا.</p>`;
           const resDiv = document.createElement("div");
@@ -3251,6 +3651,297 @@
             nextBtn.textContent = "التالي";
           }
         }, 1000);
+        return;
+      }
+
+      if (p.role === "chaos_king") {
+        const eventPool = [
+          { key: "double_votes_all", label: "مضاعفة أصوات الجميع في التصويت القادم", news: "حدث ملك الفوضى: أصوات الجميع مضاعفة في التصويت القادم." },
+          { key: "skip_vote_tomorrow", label: "إلغاء التصويت في اليوم التالي", news: "حدث ملك الفوضى: تم إلغاء التصويت في هذا اليوم." },
+          { key: "block_abilities_next", label: "تعطيل قدرات لاعبين عشوائيين في الليلة القادمة", news: "حدث ملك الفوضى: تم تعطيل قدرات بعض اللاعبين في الليلة القادمة." },
+          { key: "no_names_law", label: "منع ذكر الأسماء أو الأرقام أثناء النقاش", news: "حدث ملك الفوضى: ممنوع ذكر أسماء أو أرقام اللاعبين أثناء النقاش." }
+        ];
+        const twoChoices = shuffle(eventPool).slice(0, 2);
+        actionBox.innerHTML = `<p><strong>أنت ملك الفوضى:</strong> اختر واحداً من خياري الفوضى التاليين ليُضاف إلى أحداث الصباح:</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        twoChoices.forEach(ch => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "secondary";
+          btn.textContent = ch.label;
+          btn.onclick = () => {
+            playClickSound();
+            if (ch.key === "double_votes_all") {
+              players.filter(pl => pl.alive).forEach(pl => {
+                chaosState.extraVotesByPlayerId[pl.id] = Math.max(chaosState.extraVotesByPlayerId[pl.id] || 1, 2);
+              });
+            } else if (ch.key === "skip_vote_tomorrow") {
+              chaosState.skipVoting = true;
+            } else if (ch.key === "block_abilities_next") {
+              const aliveList = players.filter(pl => pl.alive && pl.id !== p.id);
+              if (aliveList.length > 0) {
+                chaosState.blockedPlayerIds.push(aliveList[Math.floor(Math.random() * aliveList.length)].id);
+              }
+            } else if (ch.key === "no_names_law") {
+              chaosState.noNameOrNumberLaw = true;
+            }
+            chaosState.events.push({ type: "chaos_king_choice", text: ch.news });
+            resDiv.innerHTML = `<div class="alert-box">تم اختيار حدث الفوضى: <strong>${ch.label}</strong> وسيظهر في الصباح.</div>`;
+            [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+            afterMainAbility();
+          };
+          actionBox.appendChild(btn);
+        });
+        return;
+      }
+
+      if (p.role === "fortune_teller") {
+        actionBox.innerHTML = `<p><strong>أنت قارئة الفنجان:</strong> اختر لاعباً لقراءة مستقبله (سيظهر احتمال عشوائي واحد من 9 احتمالات وتُعرض نتيجته في أخبار الصباح):</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        players.filter(target => target.alive && target.id !== p.id).forEach(target => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "secondary";
+          btn.textContent = `قراءة فنجان ${target.name}`;
+          btn.onclick = () => {
+            playClickSound();
+            const roll = Math.floor(Math.random() * 9);
+            let newsLine = "";
+            if (roll === 0) {
+              target.blockedAbilityNextNight = true;
+              newsLine = `قراءة الفنجان: لم يستطع اللاعب (${target.name}) استعمال قدرته في الليلة التالية.`;
+            } else if (roll === 1) {
+              target.blockedVoteNextDay = true;
+              newsLine = `قراءة الفنجان: لم يستطع اللاعب (${target.name}) التصويت في اليوم التالي (سكيب فقط).`;
+            } else if (roll === 2) {
+              const mult = Math.random() < 0.5 ? 2 : 3;
+              target.extraVotesNextVote = mult;
+              newsLine = `قراءة الفنجان: تضاعفت أصوات اللاعب (${target.name}) إلى (${mult}) أصوات.`;
+            } else if (roll === 3) {
+              target.immuneTonightByFortune = true;
+              newsLine = `قراءة الفنجان: حسب قراءة فنجان اللاعب (${target.name}) كان مكتوباً أنه سيهرب، فنجا هذه الليلة.`;
+            } else if (roll === 4) {
+              target.doomedTonightByFortune = true;
+              newsLine = `قراءة الفنجان: سيموت اللاعب (${target.name}) هذه الليلة.`;
+            } else if (roll === 5) {
+              target.immuneVoteTodayByFortune = true;
+              newsLine = `قراءة الفنجان: اللاعب (${target.name}) لا يموت في التصويت اليوم.`;
+            } else if (roll === 6) {
+              target.doomedVoteTodayByFortune = true;
+              newsLine = `قراءة الفنجان: اللاعب (${target.name}) سيموت في التصويت اليوم.`;
+            } else if (roll === 7) {
+              target.oneTimeNightKillByFortune = true;
+              newsLine = `قراءة الفنجان: اللاعب (${target.name}) يستطيع القتل في الليل لمرة واحدة.`;
+            } else {
+              target.soleVoteOverrideNextVote = true;
+              newsLine = `قراءة الفنجان: سيتنفذ صوت اللاعب (${target.name}) فقط ويساوي 100 صوت.`;
+            }
+
+            nightData.fortuneAnnouncements.push(newsLine);
+            resDiv.innerHTML = `<div class="alert-box">تمت قراءة الفنجان للاعب <strong>${target.name}</strong> وستظهر النتيجة في أخبار الصباح.</div>`;
+            [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+            afterMainAbility();
+          };
+          actionBox.appendChild(btn);
+        });
+        return;
+      }
+
+      if (p.role === "dancer") {
+        actionBox.innerHTML = `<p><strong>أنت الرقاصة:</strong> اختاري لاعباً (لا يمكنك اختيار نفس اللاعب مرتين؛ وتمنعينه من قدرته).</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        players.filter(target => target.alive && target.id !== p.id).forEach(target => {
+          const alreadyDanced = p.dancedTargetIds.includes(target.id);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = alreadyDanced ? "secondary" : "danger";
+          btn.disabled = alreadyDanced;
+          btn.textContent = alreadyDanced ? `${target.name} (تم اختياره سابقاً)` : `الرقص مع ${target.name}`;
+          btn.onclick = () => {
+            playClickSound();
+            p.dancedTargetIds.push(target.id);
+            target.blockedAbilityNextNight = true;
+
+            if (target.role === "mafia" || target.role === "deceiver") {
+              p.joinedMafiaByDancer = true;
+              nightData.dancerSecretNoticesToMafia.push(`تم لقاء سري مع الرقاصة (${p.name}).`);
+              resDiv.innerHTML = `<div class="warn-box">عرفتِ أنه من فريق المافيا وانضممتِ إلى المافيا (وتم إشعارهم سراً).</div>`;
+            } else {
+              resDiv.innerHTML = `<div class="alert-box">تم إشغال اللاعب (${target.name}) ومنع قدرته.</div>`;
+            }
+            [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+            afterMainAbility();
+          };
+          actionBox.appendChild(btn);
+        });
+        return;
+      }
+
+      if (p.role === "judge") {
+        actionBox.innerHTML = judgeUsedMatch
+          ? `<div class="alert-box"><strong>أنت القاضي:</strong> لقد استعملت حكمك مسبقاً في هذه اللعبة.</div>`
+          : `<div class="alert-box"><strong>أنت القاضي:</strong> يمكنك تفعيل حكمك في تصويت واحد خلال اللعبة عند وقت التصويت.</div>`;
+        afterMainAbility();
+        return;
+      }
+
+      if (p.role === "swordsman") {
+        if (swordsmanShotsRemaining <= 0) {
+          actionBox.innerHTML = `<div class="alert-box"><strong>أنت السياف:</strong> لقد أنهيت كل توجيهات سيفك (${swordsmanInitialWerewolves}).</div>`;
+          afterMainAbility();
+          return;
+        }
+        actionBox.innerHTML = `<p><strong>أنت السياف:</strong> توجيه السيف (${swordsmanShotsRemaining} متبقية من ${swordsmanInitialWerewolves}) — اختر لاعباً لتوجيه سيفك نحوه:</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        players.filter(target => target.alive && target.id !== p.id).forEach(target => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "danger";
+          btn.textContent = `توجيه السيف إلى ${target.name}`;
+          btn.onclick = () => {
+            playClickSound();
+            swordsmanShotsRemaining--;
+            nightData.swordsmanTargetId = target.id;
+            nightData.swordsmanShotById = p.id;
+            resDiv.innerHTML = `<div class="alert-box">تم توجيه سيفك نحو <strong>${target.name}</strong>.</div>`;
+            [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+            afterMainAbility();
+          };
+          actionBox.appendChild(btn);
+        });
+        return;
+      }
+
+      if (p.role === "prince") {
+        if (players.length < 5 || !roleToggles.prince) {
+          actionBox.innerHTML = `<div class="alert-box"><strong>الأمير:</strong> غير مفعّل في هذه الجولة.</div>`;
+          afterMainAbility();
+          return;
+        }
+        if (p.princeChoice) {
+          actionBox.innerHTML = `<div class="alert-box"><strong>الأمير:</strong> لقد اخترت خيارك مسبقاً.</div>`;
+          afterMainAbility();
+          return;
+        }
+        const princeOptions = [
+          { id: 1, text: "1. معرفة هوية الملك من الليلة الأولى وقبل النهار" },
+          { id: 2, text: "2. معرفة هوية أحد الوزراء (واحد منهم فقط)" },
+          { id: 3, text: "3. الحصول على قدرة الشك مثل الوزراء" },
+          { id: 4, text: "4. اختيار من يموت في أحد التصويتات (بدلاً من قرار الملك)" },
+          { id: 5, text: "5. حسم الانقلاب أو بقاء الملك في أحد التصويتات" },
+          { id: 6, text: "6. إجبار المافيا على التصويت لبقاء الملك خلال تصويتين" },
+          { id: 7, text: "7. إجبار المافيا على التصويت للإطاحة بالملك خلال تصويتين" },
+          { id: 8, text: "8. جعل أحد الوزراء مواطناً عادياً وتصبح وزيراً بداله" }
+        ];
+        const threePrince = shuffle(princeOptions).slice(0, 3);
+        actionBox.innerHTML = `<p><strong>أنت الأمير:</strong> اختر واحداً من الخيارات الثلاثة التالية:</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        threePrince.forEach(opt => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "secondary";
+          btn.textContent = opt.text;
+          btn.onclick = () => {
+            playClickSound();
+            p.princeChoice = opt.id;
+            if (opt.id === 1) {
+              const kObj = players.find(pl => pl.role === "king");
+              resDiv.innerHTML = `<div class="alert-box">هوية الملك هي: <strong>${kObj ? kObj.name : "غير معروف"}</strong>.</div>`;
+            } else if (opt.id === 2) {
+              const advList = players.filter(pl => pl.role === "royal_advisor");
+              const chosenAdv = advList.length > 0 ? advList[Math.floor(Math.random() * advList.length)] : null;
+              resDiv.innerHTML = `<div class="alert-box">أحد الوزراء هو: <strong>${chosenAdv ? chosenAdv.name : "غير متوفر"}</strong>.</div>`;
+            } else if (opt.id === 3) {
+              p.hasNight1DoubtPower = true;
+              resDiv.innerHTML = `<div class="alert-box">تم منحك قدرة الشك مثل الوزراء.</div>`;
+            } else if (opt.id === 6) {
+              p.princeForcedMafiaKeepRounds = 2;
+              resDiv.innerHTML = `<div class="alert-box">ستُجبر المافيا على اختيار بقاء الملك خلال تصويتين.</div>`;
+            } else if (opt.id === 7) {
+              p.princeForcedMafiaCoupRounds = 2;
+              resDiv.innerHTML = `<div class="alert-box">ستُجبر المافيا على اختيار الإطاحة بالملك خلال تصويتين.</div>`;
+            } else if (opt.id === 8) {
+              const advList = players.filter(pl => pl.alive && pl.role === "royal_advisor");
+              if (advList.length > 0) {
+                const swapAdv = advList[0];
+                swapAdv.role = "commoner";
+                p.role = "royal_advisor";
+                resDiv.innerHTML = `<div class="alert-box">أصبح (${swapAdv.name}) من الشعب وأصبحت أنت مستشار الملك.</div>`;
+              } else {
+                resDiv.innerHTML = `<div class="alert-box">تم تسجيل اختيارك.</div>`;
+              }
+            } else {
+              resDiv.innerHTML = `<div class="alert-box">تم تسجيل خيارك رقم (${opt.id}) لاستخدامه وقت التصويت.</div>`;
+            }
+            [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+            afterMainAbility();
+          };
+          actionBox.appendChild(btn);
+        });
+        return;
+      }
+
+      if (p.role === "building_guard") {
+        if (p.buildingGuardUsed) {
+          actionBox.innerHTML = `<div class="alert-box"><strong>أنت حارس المبنى:</strong> لقد استعملت تحقيقك الواحد مسبقاً.</div>`;
+          afterMainAbility();
+          return;
+        }
+        actionBox.innerHTML = `<p><strong>أنت حارس المبنى:</strong> اختر لاعباً للتحقيق معه (تحقيق واحد فقط في اللعبة؛ يظهر خائن أو غير خائن فقط):</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        players.filter(target => target.alive && target.id !== p.id).forEach(target => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "secondary";
+          btn.textContent = `تحقيق مع ${target.name}`;
+          btn.onclick = () => {
+            playClickSound();
+            p.buildingGuardUsed = true;
+            const isTraitor = target.role === "mafia_traitor" || target.role === "citizen_traitor";
+            resDiv.innerHTML = isTraitor
+              ? `<div class="warn-box">نتيجة التحقيق: اللاعب (${target.name}) <strong>خائن</strong>.</div>`
+              : `<div class="alert-box">نتيجة التحقيق: اللاعب (${target.name}) <strong>غير خائن</strong>.</div>`;
+            [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+            afterMainAbility();
+          };
+          actionBox.appendChild(btn);
+        });
+        return;
+      }
+
+      if (p.role === "plane_girl") {
+        actionBox.innerHTML = `<p><strong>أنت الطفلة:</strong> اختاري لاعباً لمعرفة هل هو الطيار أم لا:</p>`;
+        const resDiv = document.createElement("div");
+        actionBox.appendChild(resDiv);
+
+        players.filter(target => target.alive && target.id !== p.id).forEach(target => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "secondary";
+          btn.textContent = `فحص ${target.name}`;
+          btn.onclick = () => {
+            playClickSound();
+            const isPilot = target.role === "pilot";
+            resDiv.innerHTML = isPilot
+              ? `<div class="alert-box">نعم، (${target.name}) هو <strong>الطيار</strong>.</div>`
+              : `<div class="alert-box">لا، (${target.name}) <strong>ليس الطيار</strong>.</div>`;
+            [...actionBox.querySelectorAll("button")].forEach(b => b.disabled = true);
+            afterMainAbility();
+          };
+          actionBox.appendChild(btn);
+        });
         return;
       }
 
@@ -3411,6 +4102,11 @@
       }
 
       if (p.role === "hostess") {
+        if (!roleToggles.planeCook) {
+          actionBox.innerHTML = `<div class="alert-box"><strong>المضيفة:</strong> مطفأة لأن الطباخة مطفأة.</div>`;
+          afterMainAbility();
+          return;
+        }
         actionBox.innerHTML = `<p><strong>أنت المضيفة (الرقم الأصغر — من المواطنين):</strong> اختر لاعباً لوضع السم في قهوته.</p>`;
         const resDiv = document.createElement("div");
         actionBox.appendChild(resDiv);
@@ -3872,15 +4568,26 @@
           if (visibleToMafia.length > 0) {
             infoHtml += `<div class="alert-box"><strong>يظهرون كأعضاء مافيا:</strong> ${visibleToMafia.map(t => t.name).join("، ")}</div>`;
           }
-        } else if (selectedGameMode === "plane") {
-          if (teammates.length > 0) {
-            infoHtml += `<div class="alert-box"><strong>أعضاء المافيا معك:</strong> ${teammates.map(t => t.name).join("، ")} (ولا تعرفون إن كان الطيار معكم أم لا).</div>`;
-          } else {
-            infoHtml += `<div class="alert-box"><strong>أنت عضو المافيا الوحيد</strong> (ولا تعرف إن كان الطيار معك أم لا).</div>`;
+        } else {
+          const deceiverList = addons.deceiver && mafiaOnlyTeam.length >= 2
+            ? players.filter(pl => pl.alive && pl.role === "deceiver")
+            : [];
+          const visibleToMafia = [...teammates, ...deceiverList];
+          if (selectedGameMode === "plane") {
+            if (visibleToMafia.length > 0) {
+              infoHtml += `<div class="alert-box"><strong>أعضاء المافيا معك:</strong> ${visibleToMafia.map(t => t.name).join("، ")} (ولا تعرفون إن كان الطيار معكم أم لا).</div>`;
+            } else {
+              infoHtml += `<div class="alert-box"><strong>أنت عضو المافيا الوحيد</strong> (ولا تعرف إن كان الطيار معك أم لا).</div>`;
+            }
+          } else if (visibleToMafia.length > 0) {
+            infoHtml += `<div class="alert-box"><strong>أعضاء المافيا معك:</strong> ${visibleToMafia.map(t => t.name).join("، ")}</div>`;
           }
-        } else if (teammates.length > 0) {
-          infoHtml += `<div class="alert-box"><strong>أعضاء المافيا معك:</strong> ${teammates.map(t => t.name).join("، ")}</div>`;
         }
+
+        if (nightData.dancerSecretNoticesToMafia.length > 0) {
+          infoHtml += `<div class="warn-box"><strong>إشعار سري:</strong> ${nightData.dancerSecretNoticesToMafia.join(" | ")}</div>`;
+        }
+
         actionBox.innerHTML = infoHtml;
 
         const activeKiller = getActiveKillerMafia();
@@ -4072,6 +4779,36 @@
       const diedThisMorning = [];
       instantPlaneGameOverHtml = "";
 
+      if (nightData.fortuneAnnouncements.length > 0) {
+        nightData.fortuneAnnouncements.forEach(fText => {
+          messages.push({ type: "alert", text: fText });
+        });
+      }
+
+      if (selectedGameMode === "werewolf" && nightData.swordsmanTargetId !== null) {
+        const swTarget = players.find(pl => pl.id === nightData.swordsmanTargetId);
+        if (swTarget && swTarget.alive && swTarget.role === "werewolf") {
+          swTarget.alive = false;
+          swordsmanKillsCount++;
+          diedThisMorning.push(swTarget);
+          messages.push({
+            type: "warn",
+            text: `تم ذبح المستذئب (${swTarget.name}) من قبل السياف.`
+          });
+        }
+      }
+
+      players.forEach(pl => {
+        if (pl.alive && pl.doomedTonightByFortune && !pl.immuneTonightByFortune && !isProtectedByTwoDayQuest(pl)) {
+          pl.alive = false;
+          diedThisMorning.push(pl);
+          messages.push({
+            type: "warn",
+            text: `مات اللاعب (${pl.name}) هذه الليلة حسب قراءة الفنجان.`
+          });
+        }
+      });
+
       if (selectedGameMode === "chaos" && chaosState.events.length > 0) {
         chaosState.events.forEach(ev => {
           messages.push({
@@ -4089,20 +4826,20 @@
             chaosState.assassinationChoices[pact.p2Id] === "agree";
 
           if (bothAgree && vic && vic.alive) {
-            if (isProtectedByTwoDayQuest(vic)) {
-              messages.push({ type: "alert", text: `نجا اللاعب (${vic.name}) من الاغتيال الليلي بفضل حماية المهمة.` });
+            if (isProtectedByTwoDayQuest(vic) || vic.immuneTonightByFortune) {
+              messages.push({ type: "alert", text: `نجا اللاعب (${vic.name}) من الاغتيال الليلي.` });
             } else {
               vic.alive = false;
               diedThisMorning.push(vic);
               messages.push({ type: "warn", text: `تم اغتيال اللاعب (${vic.name}) عبر التحالف الليلي.` });
             }
           } else {
-            if (p1 && p1.alive && !isProtectedByTwoDayQuest(p1)) {
+            if (p1 && p1.alive && !isProtectedByTwoDayQuest(p1) && !p1.immuneTonightByFortune) {
               p1.alive = false;
               diedThisMorning.push(p1);
               messages.push({ type: "warn", text: `مات اللاعب (${p1.name}) لعدم إتمام تحالف الاغتيال.` });
             }
-            if (p2 && p2.alive && p2.id !== (p1 ? p1.id : -1) && !isProtectedByTwoDayQuest(p2)) {
+            if (p2 && p2.alive && p2.id !== (p1 ? p1.id : -1) && !isProtectedByTwoDayQuest(p2) && !p2.immuneTonightByFortune) {
               p2.alive = false;
               diedThisMorning.push(p2);
               messages.push({ type: "warn", text: `مات اللاعب (${p2.name}) لعدم إتمام تحالف الاغتيال.` });
@@ -4114,10 +4851,10 @@
       if (nightData.werewolfTargetId !== null) {
         const eaten = players.find(p => p.id === nightData.werewolfTargetId);
         if (eaten && eaten.alive) {
-          if (isProtectedByTwoDayQuest(eaten)) {
+          if (isProtectedByTwoDayQuest(eaten) || eaten.immuneTonightByFortune) {
             messages.push({
               type: "alert",
-              text: `نجا اللاعب (${eaten.name}) من الأكل الليلي بفضل حماية المهمة.`
+              text: `نجا اللاعب (${eaten.name}) من الأكل الليلي.`
             });
           } else {
             const bg = findBodyguardProtectingTarget(eaten.id);
@@ -4140,7 +4877,7 @@
         }
       }
 
-      if (selectedGameMode === "plane" && nightData.hostessPickId !== null && nightData.cookDecision === "allow_poison") {
+      if (selectedGameMode === "plane" && roleToggles.planeCook && nightData.hostessPickId !== null && nightData.cookDecision === "allow_poison") {
         const poisonTarget = players.find(p => p.id === nightData.hostessPickId);
         if (poisonTarget && poisonTarget.alive) {
           if (poisonTarget.role === "rich_girl") {
@@ -4148,10 +4885,10 @@
               type: "alert",
               text: "فشلت محاولة التسميم ومرت الليلة بسلام."
             });
-          } else if (isProtectedByTwoDayQuest(poisonTarget)) {
+          } else if (isProtectedByTwoDayQuest(poisonTarget) || poisonTarget.immuneTonightByFortune) {
             messages.push({
               type: "alert",
-              text: `نجا اللاعب (${poisonTarget.name}) من التسميم بفضل حماية المهمة.`
+              text: `نجا اللاعب (${poisonTarget.name}) من التسميم.`
             });
           } else if (nightData.pharmacyTargetId === poisonTarget.id) {
             messages.push({
@@ -4187,10 +4924,10 @@
               type: "alert",
               text: "حاولت المافيا استهداف الملك لكن الملك لا يموت من المافيا."
             });
-          } else if (isProtectedByTwoDayQuest(target)) {
+          } else if (isProtectedByTwoDayQuest(target) || target.immuneTonightByFortune) {
             messages.push({
               type: "alert",
-              text: `نجا اللاعب (${target.name}) من القتل الليلي بفضل حماية المهمة.`
+              text: `نجا اللاعب (${target.name}) من القتل الليلي.`
             });
           } else {
             const bg = findBodyguardProtectingTarget(target.id);
@@ -4261,6 +4998,13 @@
             text: `أرجعت القديسة اللاعب (${revived.name}) إلى الحياة في الصباح.`
           });
         }
+      }
+
+      if (selectedGameMode === "werewolf" && swordsmanInitialWerewolves > 0 && swordsmanKillsCount >= swordsmanInitialWerewolves) {
+        const swWinHtml = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">نجح السياف في ذبح جميع الذئاب (${swordsmanKillsCount} من ${swordsmanInitialWerewolves}) وفاز فريق القرويين والسياف.</p></div>`;
+        applyMorningUI(messages, swWinHtml);
+        showScreen("morning");
+        return;
       }
 
       const pilotEndHtml = checkInstantPlanePilotDeathGameOver();
@@ -4354,814 +5098,675 @@
       }
 
       remainingDiscussionSeconds = discussionMinutes * 60;
-      updateDiscussionTimerDisplay();
+      renderDiscussionTimer();
       showScreen("discussion");
 
-      clearInterval(discussionInterval);
       if (autoJumpToVote) {
-        beginVotingProcess();
+        beginVotingPhase();
         return;
       }
 
+      clearInterval(discussionInterval);
       discussionInterval = setInterval(() => {
         remainingDiscussionSeconds--;
-        updateDiscussionTimerDisplay();
+        renderDiscussionTimer();
         if (remainingDiscussionSeconds <= 0) {
           clearInterval(discussionInterval);
-          beginVotingProcess();
+          beginVotingPhase();
         }
       }, 1000);
     }
 
-    function updateDiscussionTimerDisplay() {
-      const m = String(Math.floor(remainingDiscussionSeconds / 60)).padStart(2, "0");
-      const s = String(remainingDiscussionSeconds % 60).padStart(2, "0");
-      document.getElementById("discussionTimer").textContent = `${m}:${s}`;
+    function renderDiscussionTimer() {
+      const m = Math.floor(remainingDiscussionSeconds / 60);
+      const s = remainingDiscussionSeconds % 60;
+      document.getElementById("discussionTimer").textContent =
+        `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
     document.getElementById("openVotingNowBtn").onclick = () => {
       playClickSound();
       clearInterval(discussionInterval);
-      beginVotingProcess();
+      beginVotingPhase();
     };
 
-    function beginVotingProcess() {
-      applyPhaseBackground("vote");
-      playPhaseMusic("vote");
-      document.getElementById("openVotingNowBtn").classList.add("hidden");
-      document.getElementById("votingSection").classList.remove("hidden");
-      votes = {};
-      kingdomExecutedId = null;
-
+    function beginVotingPhase() {
       if (selectedGameMode === "chaos" && chaosState.skipVoting) {
-        finishVotingAndShowResult(true);
+        renderZeroVoteSkipResult();
         return;
       }
 
+      applyPhaseBackground("vote");
+      playPhaseMusic("vote");
+      document.getElementById("openVotingNowBtn").classList.add("hidden");
+      const voteSec = document.getElementById("votingSection");
+      voteSec.classList.remove("hidden");
+
       if (selectedGameMode === "hacker") {
+        hackerRoundOutcomeHtml = "";
+        hackerRevealAfterElimVote = false;
         votingStage = "hacker_leader_vote";
-        document.getElementById("votingSectionTitle").textContent = "اختيار القائد (بالترتيب)";
+        votes = {};
         voterIndex = 0;
-        prepareVoterTurn();
+        if (chiefForcedLeaderId !== null) {
+          const forcedL = players.find(pl => pl.id === chiefForcedLeaderId && pl.alive);
+          if (forcedL) {
+            hackerLeaderId = forcedL.id;
+            chiefForcedLeaderId = null;
+            beginHackerLeaderTeamSelection();
+            return;
+          }
+        }
+        document.getElementById("votingSectionTitle").textContent = "اختيار القائد بالتصويت السري (بالترتيب)";
+        prepareNextVoter();
         return;
       }
 
       if (selectedGameMode === "kingdom") {
-        votingStage = "kingdom_execute";
-        document.getElementById("votingSectionTitle").textContent = "قرار الملك المباشر (بدون تصويت عام)";
         const aliveKing = players.find(p => p.alive && p.role === "king");
-        if (!aliveKing) {
-          startKingdomReferendumStage();
-          return;
+        if (aliveKing) {
+          votingStage = "kingdom_king_execute";
+          kingdomExecutedId = null;
+          document.getElementById("votingSectionTitle").textContent = "قرار الملك بالإعدام";
+          renderKingExecuteStep(aliveKing);
+        } else {
+          votingStage = "kingdom_coup_poll";
+          votes = {};
+          voterIndex = 0;
+          document.getElementById("votingSectionTitle").textContent = "التصويت العام للانقلاب / الحكم";
+          prepareNextVoter();
         }
-        document.getElementById("voterPrompt").textContent =
-          `مرّر الهاتف إلى الملك (${aliveKing.name}) فقط ليختار لاعباً واحداً لإعدامه مباشرة.`;
-        document.getElementById("revealVoteOptionsBtn").classList.remove("hidden");
-        const choicesEl = document.getElementById("voteChoices");
-        choicesEl.classList.add("hidden");
-        choicesEl.innerHTML = "";
         return;
       }
 
       votingStage = "standard_vote";
-      document.getElementById("votingSectionTitle").textContent = "التصويت السري (بالترتيب)";
+      judgeActiveThisVote = false;
+      judgeChosenTargetId = null;
+      votes = {};
       voterIndex = 0;
-      prepareVoterTurn();
+      document.getElementById("votingSectionTitle").textContent = "التصويت السري (بالترتيب)";
+      prepareNextVoter();
     }
 
-    function startHackerTeamSelectionStage() {
+    function renderZeroVoteSkipResult() {
+      applyPhaseBackground("day");
+      playPhaseMusic("day");
+      document.getElementById("voteResultBox").innerHTML = `<p class="center">تم تخطي التصويت في هذا اليوم بسبب حدث فوضى.</p>`;
+      document.getElementById("soldierEndDayBox").innerHTML = "";
+      document.getElementById("gameOverBox").innerHTML = "";
+      document.getElementById("nextNightBtn").classList.remove("hidden");
+      document.getElementById("fullRestartBtn").classList.add("hidden");
+      showScreen("voteResult");
+    }
+
+    function beginHackerLeaderTeamSelection() {
       votingStage = "hacker_team_select";
       hackerSelectedTeamIds = [];
       const leader = players.find(p => p.id === hackerLeaderId);
-      const othersAlive = players.filter(p => p.alive && (!leader || p.id !== leader.id));
-      const neededTeamSize = Math.max(1, Math.floor(othersAlive.length / 2));
+      const eligible = players.filter(p => p.alive && p.id !== hackerLeaderId && p.id !== chiefForcedNoHelpPlayerId);
+      const forcedMember = chiefForcedNoHelpPlayerId !== null
+        ? players.find(p => p.id === chiefForcedNoHelpPlayerId && p.alive)
+        : null;
+      const neededCount = Math.max(1, Math.floor(eligible.length / 2));
 
-      document.getElementById("votingSectionTitle").textContent = "اختيار فريق إصلاح المنظومة";
-      document.getElementById("voterPrompt").textContent =
-        `مرّر الهاتف إلى القائد (${leader ? leader.name : ""}) ليختار (${neededTeamSize}) لاعبين من المتبقين غيره (${othersAlive.length} متبقٍ).`;
+      document.getElementById("votingSectionTitle").textContent = "اختيار فريق المنظومة";
+      document.getElementById("voterPrompt").innerHTML =
+        `مرّر الهاتف إلى القائد <strong>${leader ? leader.name : ""}</strong> ليختار <strong>${neededCount}</strong> من المتبقين غيره للذهاب إلى المنظومة${forcedMember ? ` (ويذهب معهم إجبارياً ${forcedMember.name})` : ""}:`;
       document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
+      const choicesDiv = document.getElementById("voteChoices");
+      choicesDiv.classList.remove("hidden");
+      choicesDiv.innerHTML = "";
 
-      const choicesEl = document.getElementById("voteChoices");
-      choicesEl.innerHTML = "";
-      choicesEl.classList.remove("hidden");
-
-      const statusP = document.createElement("p");
-      statusP.className = "center";
-      choicesEl.appendChild(statusP);
+      eligible.forEach(cand => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "secondary";
+        btn.textContent = cand.name;
+        btn.onclick = () => {
+          playClickSound();
+          if (hackerSelectedTeamIds.includes(cand.id)) {
+            hackerSelectedTeamIds = hackerSelectedTeamIds.filter(id => id !== cand.id);
+            btn.classList.remove("selected");
+          } else {
+            if (hackerSelectedTeamIds.length >= neededCount) return;
+            hackerSelectedTeamIds.push(cand.id);
+            btn.classList.add("selected");
+          }
+          confirmBtn.disabled = hackerSelectedTeamIds.length !== neededCount;
+        };
+        choicesDiv.appendChild(btn);
+      });
 
       const confirmBtn = document.createElement("button");
       confirmBtn.type = "button";
       confirmBtn.className = "success";
-      confirmBtn.textContent = "إرسال الفريق إلى المنظومة";
       confirmBtn.disabled = true;
-
-      const refreshSelectionUI = () => {
-        statusP.innerHTML = `المختارون: <strong>${hackerSelectedTeamIds.length}</strong> من <strong>${neededTeamSize}</strong>`;
-        confirmBtn.disabled = hackerSelectedTeamIds.length !== neededTeamSize;
-      };
-
-      othersAlive.forEach(cand => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "secondary";
-        b.textContent = cand.name;
-        b.onclick = () => {
-          playClickSound();
-          const idx = hackerSelectedTeamIds.indexOf(cand.id);
-          if (idx >= 0) {
-            hackerSelectedTeamIds.splice(idx, 1);
-            b.classList.remove("selected");
-          } else if (hackerSelectedTeamIds.length < neededTeamSize) {
-            hackerSelectedTeamIds.push(cand.id);
-            b.classList.add("selected");
-          }
-          refreshSelectionUI();
-        };
-        choicesEl.appendChild(b);
-      });
-
+      confirmBtn.textContent = `تأكيد إرسال (${neededCount}) إلى المنظومة`;
       confirmBtn.onclick = () => {
         playClickSound();
+        if (forcedMember && !hackerSelectedTeamIds.includes(forcedMember.id)) {
+          hackerSelectedTeamIds.push(forcedMember.id);
+        }
+        chiefForcedNoHelpPlayerId = null;
         hackerMissionVotes = {};
         hackerMissionVoterCursor = 0;
-        startHackerMissionVoteStage();
+        beginHackerMissionVoting();
       };
-
-      choicesEl.appendChild(confirmBtn);
-      refreshSelectionUI();
+      choicesDiv.appendChild(confirmBtn);
     }
 
-    function startHackerMissionVoteStage() {
-      votingStage = "hacker_mission_action";
-      document.getElementById("votingSectionTitle").textContent = "تصويت المنظومة السري (تصليح / فيروس)";
-      prepareHackerMissionVoterTurn();
-    }
-
-    function prepareHackerMissionVoterTurn() {
-      if (hackerMissionVoterCursor >= hackerSelectedTeamIds.length) {
-        resolveHackerMissionActionAndStartEliminationVote();
-        return;
-      }
+    function beginHackerMissionVoting() {
+      votingStage = "hacker_mission_vote";
       const memberId = hackerSelectedTeamIds[hackerMissionVoterCursor];
       const member = players.find(p => p.id === memberId);
-      document.getElementById("voterPrompt").textContent =
-        `دور (${member ? member.name : ""}) في المنظومة — مرّر الهاتف إليه فقط.`;
-      document.getElementById("revealVoteOptionsBtn").classList.remove("hidden");
-      const choicesEl = document.getElementById("voteChoices");
-      choicesEl.classList.add("hidden");
-      choicesEl.innerHTML = "";
+      if (!member) {
+        finishHackerMissionAndResolve();
+        return;
+      }
+
+      document.getElementById("votingSectionTitle").textContent = "تصويت المنظومة السري";
+      document.getElementById("voterPrompt").innerHTML =
+        `مرّر الهاتف إلى <strong>${member.name}</strong> ليختار سراً: <strong>تصليح</strong> أو <strong>فيروس</strong>.`;
+      document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
+      const choicesDiv = document.getElementById("voteChoices");
+      choicesDiv.classList.remove("hidden");
+      choicesDiv.innerHTML = "";
+
+      const repairBtn = document.createElement("button");
+      repairBtn.type = "button";
+      repairBtn.className = "success";
+      repairBtn.textContent = "تصليح المنظومة";
+      repairBtn.onclick = () => {
+        playClickSound();
+        hackerMissionVotes[member.id] = "repair";
+        advanceHackerMissionVoter();
+      };
+
+      const virusBtn = document.createElement("button");
+      virusBtn.type = "button";
+      virusBtn.className = "danger";
+      virusBtn.textContent = "فيروس (إفساد المنظومة)";
+      virusBtn.onclick = () => {
+        playClickSound();
+        hackerMissionVotes[member.id] = "virus";
+        advanceHackerMissionVoter();
+      };
+
+      choicesDiv.appendChild(repairBtn);
+      choicesDiv.appendChild(virusBtn);
     }
 
-    function resolveHackerMissionActionAndStartEliminationVote() {
-      const choices = Object.values(hackerMissionVotes);
-      const virusCount = choices.filter(c => c === "virus").length;
-      const repairCount = choices.filter(c => c === "repair").length;
+    function advanceHackerMissionVoter() {
+      hackerMissionVoterCursor++;
+      if (hackerMissionVoterCursor < hackerSelectedTeamIds.length) {
+        beginHackerMissionVoting();
+      } else {
+        finishHackerMissionAndResolve();
+      }
+    }
 
-      if (virusCount >= 1) {
+    function finishHackerMissionAndResolve() {
+      const vals = Object.values(hackerMissionVotes);
+      const hasAnyVirus = vals.includes("virus");
+      if (hasAnyVirus) {
         hackerSabotageCount++;
-        hackerRoundOutcomeHtml = `<div class="warn-box"><strong>نتيجة المنظومة:</strong> فسدت المنظومة لأنها استقبلت فيروساً (الإفساد الكلي: ${hackerSabotageCount} من ${hackerRequiredOps}).</div>`;
+        hackerRoundOutcomeHtml = `<div class="warn-box"><strong>نتيجة المنظومة:</strong> فسدت المنظومة بسبب وجود صوت <strong>فيروس</strong> (إجمالي الإفساد: ${hackerSabotageCount} من ${hackerRequiredOps}).</div>`;
       } else {
         hackerRepairCount++;
-        hackerRoundOutcomeHtml = `<div class="alert-box"><strong>نتيجة المنظومة:</strong> تم إصلاح المنظومة بنجاح (التصليح الكلي: ${hackerRepairCount} من ${hackerRequiredOps}).</div>`;
+        hackerRoundOutcomeHtml = `<div class="alert-box"><strong>نتيجة المنظومة:</strong> تم <strong>تصليح</strong> المنظومة بنجاح (إجمالي التصليح: ${hackerRepairCount} من ${hackerRequiredOps}).</div>`;
       }
 
-      hackerRevealAfterElimVote = Math.random() < 0.5;
-      votingStage = "hacker_elim_vote";
-      votes = {};
-      voterIndex = 0;
+      const showBeforeVote = Math.random() < 0.5;
+      if (showBeforeVote) {
+        hackerRevealAfterElimVote = false;
+        votingStage = "hacker_elim_vote";
+        votes = {};
+        voterIndex = 0;
+        document.getElementById("votingSectionTitle").textContent = "تصويت إقصاء مشتبه به";
+        prepareNextVoter();
+      } else {
+        hackerRevealAfterElimVote = true;
+        votingStage = "hacker_elim_vote";
+        votes = {};
+        voterIndex = 0;
+        document.getElementById("votingSectionTitle").textContent = "تصويت إقصاء مشتبه به";
+        prepareNextVoter();
+      }
+    }
 
-      if (!hackerRevealAfterElimVote) {
-        const choicesEl = document.getElementById("voteChoices");
-        document.getElementById("votingSectionTitle").textContent = "تصويت استبعاد المشتبه به (بالترتيب)";
-        document.getElementById("voterPrompt").textContent = "نتيجة المنظومة مؤجلة إلى ما بعد التصويت — مرّر الهاتف للتصويت بالترتيب.";
-        choicesEl.classList.remove("hidden");
-        choicesEl.innerHTML = `
-          ${hackerRoundOutcomeHtml}
-          <button type="button" id="startHackerElimVoteBtn" class="success">متابعة إلى تصويت الاستبعاد</button>
-        `;
-        document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
-        document.getElementById("startHackerElimVoteBtn").onclick = () => {
+    function renderKingExecuteStep(kingPlayer) {
+      document.getElementById("voterPrompt").innerHTML =
+        `مرّر الهاتف إلى الملك <strong>${kingPlayer.name}</strong> ليطلع على قرارات المستشارين ويختار لاعباً واحداً لإعدامه الآن:`;
+      document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
+      const choicesDiv = document.getElementById("voteChoices");
+      choicesDiv.classList.remove("hidden");
+      choicesDiv.innerHTML = "";
+
+      if (nightData.advisorSuspects.length > 0) {
+        const advBox = document.createElement("div");
+        advBox.className = "alert-box";
+        advBox.innerHTML = `<strong>قرارات مستشاري الملك:</strong><br>${nightData.advisorSuspects.join("<br>")}`;
+        choicesDiv.appendChild(advBox);
+      }
+
+      const directExecQuestOwner = players.find(
+        pl => pl.alive && pl.firstNightQuest && pl.firstNightQuest.completed && pl.firstNightQuest.reward === "direct_execute"
+      );
+      if (directExecQuestOwner) {
+        const qBox = document.createElement("div");
+        qBox.className = "warn-box";
+        qBox.innerHTML = `<strong>مكافأة مهمة مكتملة:</strong> اللاعب (${directExecQuestOwner.name}) يملك إعداماً مباشراً بدلاً من الملك.`;
+        choicesDiv.appendChild(qBox);
+      }
+
+      players.filter(p => p.alive && p.id !== kingPlayer.id).forEach(cand => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "danger";
+        btn.textContent = `إعدام ${cand.name}`;
+        btn.onclick = () => {
           playClickSound();
-          prepareVoterTurn();
+          kingdomExecutedId = cand.id;
+          votingStage = "kingdom_coup_poll";
+          votes = {};
+          voterIndex = 0;
+          document.getElementById("votingSectionTitle").textContent = "الاستفتاء العام على بقاء الملك أو الإطاحة به";
+          prepareNextVoter();
         };
-        return;
-      }
+        choicesDiv.appendChild(btn);
+      });
 
-      document.getElementById("votingSectionTitle").textContent = "تصويت استبعاد المشتبه به (بالترتيب)";
-      prepareVoterTurn();
+      const skipExecBtn = document.createElement("button");
+      skipExecBtn.type = "button";
+      skipExecBtn.className = "secondary";
+      skipExecBtn.textContent = "عدم إعدام أحد اليوم";
+      skipExecBtn.onclick = () => {
+        playClickSound();
+        kingdomExecutedId = null;
+        votingStage = "kingdom_coup_poll";
+        votes = {};
+        voterIndex = 0;
+        document.getElementById("votingSectionTitle").textContent = "الاستفتاء العام على بقاء الملك أو الإطاحة به";
+        prepareNextVoter();
+      };
+      choicesDiv.appendChild(skipExecBtn);
     }
 
-    function startKingdomReferendumStage() {
-      votingStage = "kingdom_referendum";
-      document.getElementById("votingSectionTitle").textContent = "استفتاء بقاء الملك أو الإطاحة به";
-      votes = {};
-      voterIndex = 0;
-      prepareVoterTurn();
-    }
-
-    function startRevealCandidateVoteStage() {
-      votingStage = "reveal_candidate_vote";
-      document.getElementById("votingSectionTitle").textContent = "التصويت الثاني: اختيار مرشح الكشف";
-      votes = {};
-      voterIndex = 0;
-      prepareVoterTurn();
-    }
-
-    function prepareVoterTurn() {
-      while (voterIndex < players.length) {
-        const candidateVoter = players[voterIndex];
-        if (!candidateVoter.alive) {
-          voterIndex++;
-          continue;
-        }
-        if (votingStage === "kingdom_referendum" && candidateVoter.role === "king") {
-          voterIndex++;
-          continue;
-        }
-        break;
-      }
-
+    function prepareNextVoter() {
       if (voterIndex >= players.length) {
-        if (votingStage === "hacker_leader_vote") {
-          const tally = {};
-          Object.values(votes).forEach(v => {
-            if (typeof v === "number") tally[v] = (tally[v] || 0) + 1;
-          });
-          let bestId = null;
-          let bestCnt = -1;
-          Object.entries(tally).forEach(([idStr, c]) => {
-            if (c > bestCnt) {
-              bestCnt = c;
-              bestId = parseInt(idStr, 10);
-            }
-          });
-          if (bestId === null) {
-            const aliveList = players.filter(p => p.alive);
-            bestId = aliveList[Math.floor(Math.random() * aliveList.length)].id;
-          }
-          hackerLeaderId = bestId;
-          startHackerTeamSelectionStage();
-          return;
-        }
-        if (votingStage === "reveal_candidate_vote") {
-          finishRevealCandidateVote();
-        } else {
-          finishVotingAndShowResult(false);
-        }
+        finalizeVoting();
         return;
       }
 
-      const voter = players[voterIndex];
-      document.getElementById("voterPrompt").textContent =
-        `دور (${voter.name}) للتصويت سراً — مرّر الهاتف إليه فقط ثم اضغط إظهار خيارات التصويت.`;
+      const p = players[voterIndex];
+      const hasAnyPrinceConstraint = players.some(
+        pl => pl.alive && pl.role === "prince" && (pl.princeForcedMafiaKeepRounds > 0 || pl.princeForcedMafiaCoupRounds > 0)
+      );
+      const skipDueToStage =
+        (votingStage === "kingdom_coup_poll" && p.role === "king" && !hasAnyPrinceConstraint) ||
+        (votingStage === "hacker_leader_vote" && p.id === chiefForcedNoHelpPlayerId);
+
+      if (!p.alive || skipDueToStage || p.blockedVoteNextDay || (chiefVoteMod && chiefVoteMod.type === "block_voter_vote" && chiefVoteMod.voterId === p.id)) {
+        if (p.blockedVoteNextDay) p.blockedVoteNextDay = false;
+        voterIndex++;
+        prepareNextVoter();
+        return;
+      }
+
+      document.getElementById("voterPrompt").textContent = `مرّر الهاتف إلى (${p.name}) للتصويت سراً.`;
       document.getElementById("revealVoteOptionsBtn").classList.remove("hidden");
-      const choicesEl = document.getElementById("voteChoices");
-      choicesEl.classList.add("hidden");
-      choicesEl.innerHTML = "";
+      document.getElementById("voteChoices").classList.add("hidden");
+      document.getElementById("voteChoices").innerHTML = "";
     }
 
     document.getElementById("revealVoteOptionsBtn").onclick = () => {
       playClickSound();
-      const choicesEl = document.getElementById("voteChoices");
-      choicesEl.innerHTML = "";
+      const voter = players[voterIndex];
+      document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
+      const choicesDiv = document.getElementById("voteChoices");
+      choicesDiv.classList.remove("hidden");
+      choicesDiv.innerHTML = "";
 
-      if (votingStage === "hacker_leader_vote") {
-        document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
-        choicesEl.innerHTML = `<p class="center">صوّت لاختيار القائد الذي سيختار فريق المنظومة:</p>`;
-        players.filter(p => p.alive).forEach(cand => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "secondary";
-          btn.textContent = `ترشيح ${cand.name} قائداً`;
-          btn.onclick = () => {
-            playClickSound();
-            votes[players[voterIndex].id] = cand.id;
-            voterIndex++;
-            prepareVoterTurn();
-          };
-          choicesEl.appendChild(btn);
-        });
-        choicesEl.classList.remove("hidden");
-        return;
+      if (selectedGameMode === "plane" && planeAssistantIntelMode === "seats") {
+        const holder = planePilotHelmetHolderId !== null
+          ? players.find(pl => pl.id === planePilotHelmetHolderId)
+          : null;
+        const seatBox = document.createElement("div");
+        seatBox.className = "alert-box";
+        seatBox.innerHTML = holder
+          ? `<strong>معلومة مساعدة الطيار:</strong> المظلة موضوعة تحت مقعد اللاعب <strong>${holder.name}</strong>.`
+          : `<strong>معلومة مساعدة الطيار:</strong> لا توجد مظلة موضوعة تحت مقعد أي لاعب حالياً.`;
+        choicesDiv.appendChild(seatBox);
       }
 
-      if (votingStage === "hacker_mission_action") {
-        const memberId = hackerSelectedTeamIds[hackerMissionVoterCursor];
-        const member = players.find(p => p.id === memberId);
-        document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
-
-        const othersInTeam = hackerSelectedTeamIds
-          .filter(id => id !== memberId)
-          .map(id => players.find(p => p.id === id))
-          .filter(Boolean);
-
-        choicesEl.innerHTML = `<p class="center">اختر إجراءك في المنظومة (لا تصوّت لنفسك):</p>`;
-
-        const repairBtn = document.createElement("button");
-        repairBtn.type = "button";
-        repairBtn.className = "success";
-        repairBtn.textContent = "وضع تصليح للمنظومة";
-        repairBtn.onclick = () => {
-          playClickSound();
-          hackerMissionVotes[member.id] = "repair";
-          hackerMissionVoterCursor++;
-          prepareHackerMissionVoterTurn();
-        };
-        choicesEl.appendChild(repairBtn);
-
-        if (member && member.role === "hacker") {
-          const virusBtn = document.createElement("button");
-          virusBtn.type = "button";
-          virusBtn.className = "danger";
-          virusBtn.textContent = "وضع فيروس وإفساد المنظومة";
-          virusBtn.onclick = () => {
-            playClickSound();
-            hackerMissionVotes[member.id] = "virus";
-            hackerMissionVoterCursor++;
-            prepareHackerMissionVoterTurn();
-          };
-          choicesEl.appendChild(virusBtn);
-        }
-
-        if (othersInTeam.length > 0) {
-          const noteP = document.createElement("p");
-          noteP.style.marginTop = "10px";
-          noteP.innerHTML = `<strong>أعضاء آخرون معك في المنظومة:</strong> ${othersInTeam.map(o => o.name).join("، ")}`;
-          choicesEl.appendChild(noteP);
-        }
-
-        choicesEl.classList.remove("hidden");
-        return;
+      let voteMultiplier = 1;
+      if (isFirstVoteEver && voter.hasDoubleFirstVote) {
+        voteMultiplier = 2;
+      }
+      if (voter.extraVotesNextVote > 0) {
+        voteMultiplier = Math.max(voteMultiplier, voter.extraVotesNextVote);
+      }
+      if (selectedGameMode === "chaos" && chaosState.extraVotesByPlayerId[voter.id]) {
+        voteMultiplier = Math.max(voteMultiplier, chaosState.extraVotesByPlayerId[voter.id]);
+      }
+      if (chiefVoteMod && chiefVoteMod.voterId === voter.id) {
+        if (chiefVoteMod.type === "double_voter_vote") voteMultiplier = 2;
+        if (chiefVoteMod.type === "triple_voter_vote") voteMultiplier = 3;
       }
 
-      if (votingStage === "kingdom_execute") {
-        const aliveKing = players.find(p => p.alive && p.role === "king");
-        document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
-
-        let advHtml = "";
-        if (nightData.advisorSuspects.length > 0) {
-          advHtml = `<div class="alert-box"><strong>قرارات مستشاري الملك إليك:</strong><br>${nightData.advisorSuspects.join("<br>")}</div>`;
+      const recordVote = (choiceKey) => {
+        if (chiefVoteMod && chiefVoteMod.voterId === voter.id && chiefVoteMod.type === "force_target") {
+          choiceKey = `p_${chiefVoteMod.targetId}`;
+          chiefVoteMod = null;
         }
-        choicesEl.innerHTML = `${advHtml}<p class="center">اختر لاعباً لإعدامه فوراً (بدون تصويت):</p>`;
-
-        players.filter(p => p.alive && aliveKing && p.id !== aliveKing.id).forEach(target => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "danger";
-          btn.textContent = `إعدام: ${target.name}`;
-          btn.onclick = () => {
-            playClickSound();
-            kingdomExecutedId = target.id;
-            const questOwner = players.find(pl => pl.firstNightQuest && pl.firstNightQuest.type === "kingdom_votes_target");
-            if (questOwner && questOwner.firstNightQuest.targetId === target.id) {
-              questOwner.firstNightQuest.completed = true;
-            }
-            startKingdomReferendumStage();
-          };
-          choicesEl.appendChild(btn);
-        });
-        const noExecBtn = document.createElement("button");
-        noExecBtn.type = "button";
-        noExecBtn.className = "secondary";
-        noExecBtn.textContent = "عدم إعدام أحد اليوم";
-        noExecBtn.onclick = () => {
-          playClickSound();
-          kingdomExecutedId = null;
-          startKingdomReferendumStage();
-        };
-        choicesEl.appendChild(noExecBtn);
-        choicesEl.classList.remove("hidden");
-        return;
-      }
-
-      if (votingStage === "kingdom_referendum") {
-        const voter = players[voterIndex];
-        document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
-
-        const canUseDirectExecuteReward = Boolean(
-          voter.firstNightQuest && voter.firstNightQuest.completed && voter.firstNightQuest.reward === "direct_execute" && dayNumber === 1
-        );
-
-        if (canUseDirectExecuteReward) {
-          choicesEl.innerHTML = `<p class="center">مكافأة مهمتك (إعدام مباشر بدلاً من الملك): اختر أي لاعب لإعدامه:</p>`;
-          players.filter(p => p.alive).forEach(target => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "danger";
-            btn.textContent = `إعدام مباشر: ${target.name}`;
-            btn.onclick = () => {
-              playClickSound();
-              votes[voter.id] = { mode: "quest_exec", targetId: target.id };
-              voterIndex++;
-              prepareVoterTurn();
-            };
-            choicesEl.appendChild(btn);
-          });
-          choicesEl.classList.remove("hidden");
+        if (voter.soleVoteOverrideNextVote) {
+          voter.soleVoteOverrideNextVote = false;
+          votes = {};
+          votes[choiceKey] = 100;
+          voterIndex = players.length;
+          finalizeVoting();
           return;
         }
+        if (voter.extraVotesNextVote > 0) {
+          voter.extraVotesNextVote = 0;
+        }
+        votes[choiceKey] = (votes[choiceKey] || 0) + voteMultiplier;
 
-        choicesEl.innerHTML = `<p class="center">صوّت على بقاء الملك أو الإطاحة به:</p>`;
+        if (selectedGameMode === "werewolf" && choiceKey.startsWith("p_")) {
+          const tId = parseInt(choiceKey.replace("p_", ""), 10);
+          const questOwner = players.find(pl => pl.firstNightQuest && pl.firstNightQuest.type === "ww_votes_target");
+          if (questOwner && questOwner.firstNightQuest.targetId === tId && voter.role === "werewolf") {
+            questOwner.firstNightQuest.completed = true;
+          }
+        }
+
+        if (selectedGameMode === "kingdom" && voter.role === "royal_advisor" && choiceKey === "coup_yes") {
+          const questOwner = players.find(pl => pl.firstNightQuest && pl.firstNightQuest.type === "kingdom_advisor_coup");
+          if (questOwner) {
+            questOwner.firstNightQuest.completed = true;
+          }
+        }
+
+        voterIndex++;
+        prepareNextVoter();
+      };
+
+      if (votingStage === "standard_vote" && (roleToggles.judge || (selectedGameMode === "chaos" && roleToggles.chaosJudge)) && voter.role === "judge" && !judgeUsedMatch) {
+        const judgeBox = document.createElement("div");
+        judgeBox.className = "warn-box";
+        judgeBox.innerHTML = `<strong>قدرة القاضي (مرة واحدة في اللعبة):</strong> هل تريد الحكم في هذا التصويت ليعدم من تختاره في التصويت ولا يموت من يصوّت عليه الآخرون إلا إذا كان هو نفسه؟`;
+        const actJudgeBtn = document.createElement("button");
+        actJudgeBtn.type = "button";
+        actJudgeBtn.className = "danger";
+        actJudgeBtn.textContent = "تفعيل حكم القاضي في هذا التصويت";
+        actJudgeBtn.onclick = () => {
+          playClickSound();
+          judgeUsedMatch = true;
+          judgeActiveThisVote = true;
+          judgeBox.innerHTML = `<div class="alert-box">تم تفعيل حكم القاضي في هذا التصويت.</div>`;
+        };
+        judgeBox.appendChild(actJudgeBtn);
+        choicesDiv.appendChild(judgeBox);
+      }
+
+      if (votingStage === "kingdom_coup_poll") {
+        const forcedKeepPrince = players.find(pl => pl.alive && pl.role === "prince" && pl.princeForcedMafiaKeepRounds > 0);
+        const forcedCoupPrince = players.find(pl => pl.alive && pl.role === "prince" && pl.princeForcedMafiaCoupRounds > 0);
 
         const keepBtn = document.createElement("button");
         keepBtn.type = "button";
         keepBtn.className = "success";
-        keepBtn.textContent = "بقاء الملك";
-        keepBtn.onclick = () => {
-          playClickSound();
-          votes[voter.id] = "keep";
-          voterIndex++;
-          prepareVoterTurn();
-        };
-        choicesEl.appendChild(keepBtn);
+        keepBtn.textContent = "بقاء الملك في الحكم";
 
         const coupBtn = document.createElement("button");
         coupBtn.type = "button";
         coupBtn.className = "danger";
         coupBtn.textContent = "الإطاحة بالملك (انقلاب)";
-        coupBtn.onclick = () => {
-          playClickSound();
-          votes[voter.id] = "coup";
-          if (voter.role === "royal_advisor") {
-            const coupQuestOwner = players.find(pl => pl.firstNightQuest && pl.firstNightQuest.type === "kingdom_advisor_coup");
-            if (coupQuestOwner) {
-              coupQuestOwner.firstNightQuest.completed = true;
-            }
-          }
-          voterIndex++;
-          prepareVoterTurn();
-        };
-        choicesEl.appendChild(coupBtn);
 
-        choicesEl.classList.remove("hidden");
-        return;
-      }
-
-      if (votingStage === "reveal_candidate_vote") {
-        document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
-        choicesEl.innerHTML = `<p class="center">اختر لاعباً ليكون مرشح الكشف (ممنوع السكيب):</p>`;
-        players.filter(p => p.alive).forEach(candidate => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "secondary";
-          btn.textContent = `ترشيح ${candidate.name} للكشف`;
-          btn.onclick = () => {
-            playClickSound();
-            votes[players[voterIndex].id] = candidate.id;
-            voterIndex++;
-            prepareVoterTurn();
-          };
-          choicesEl.appendChild(btn);
-        });
-        choicesEl.classList.remove("hidden");
-        return;
-      }
-
-      const voter = players[voterIndex];
-      document.getElementById("revealVoteOptionsBtn").classList.add("hidden");
-
-      let extraVoterBanner = "";
-      if (selectedGameMode === "plane" && voter.role === "pilot_assistant" && planeAssistantIntelMode === "seats") {
-        const holder = planePilotHelmetHolderId !== null ? players.find(pl => pl.id === planePilotHelmetHolderId) : null;
-        extraVoterBanner = holder
-          ? `<div class="alert-box"><strong>معلومة مساعدة الطيار:</strong> الطيار وضع المظلة في هذا اليوم تحت مقعد اللاعب (${holder.name}).</div>`
-          : `<div class="alert-box"><strong>معلومة مساعدة الطيار:</strong> لم يتم وضع مظلة هذا اليوم بعد.</div>`;
-      }
-
-      if (voter.silentAllianceUnlocked && !voter.silentAllianceConfirmedSecret) {
-        const partner = players.find(pl => pl.id === voter.silentAlliancePartnerId);
-        if (partner && partner.alive) {
-          extraVoterBanner += `<div class="alert-box"><strong>التحالف الصامت:</strong> يمكنك اختيار شخص ليتم إقصاؤه سراً إذا اتفقتما (أو التصويت كالمعتاد):</div>`;
-          players.filter(p => p.alive).forEach(secretTarget => {
-            const sBtn = document.createElement("button");
-            sBtn.type = "button";
-            sBtn.className = "secondary";
-            sBtn.textContent = `اختيار سري للتحالف الصامت: ${secretTarget.name}`;
-            sBtn.onclick = () => {
-              playClickSound();
-              voter.silentAllianceSecretChoiceId = secretTarget.id;
-              voter.silentAllianceConfirmedSecret = true;
-              votes[voter.id] = secretTarget.id;
-              voterIndex++;
-              prepareVoterTurn();
-            };
-            choicesEl.appendChild(sBtn);
-          });
+        if (voter.role === "mafia" && forcedKeepPrince) {
+          coupBtn.disabled = true;
+        } else if (voter.role === "mafia" && forcedCoupPrince) {
+          keepBtn.disabled = true;
         }
+
+        keepBtn.onclick = () => { playClickSound(); recordVote("keep_king"); };
+        coupBtn.onclick = () => { playClickSound(); recordVote("coup_yes"); };
+
+        choicesDiv.appendChild(keepBtn);
+        choicesDiv.appendChild(coupBtn);
+        return;
       }
 
-      if (nightData.jinxTargetId === voter.id) {
-        choicesEl.innerHTML = `${extraVoterBanner}<p class="center">أنت ممنوع من التصويت اليوم بسبب قدرة المعضل؛ متاح لك (سكيب) فقط.</p>`;
-      } else {
-        const headerP = document.createElement("p");
-        headerP.className = "center";
-        headerP.innerHTML = `${extraVoterBanner}اختر لاعباً للتصويت ضده:`;
-        choicesEl.prepend(headerP);
-
-        players.filter(p => p.alive).forEach(candidate => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "danger";
-          btn.textContent = `تصويت ضد: ${candidate.name}`;
-          btn.onclick = () => {
-            playClickSound();
-            votes[voter.id] = candidate.id;
-
-            const wwQuestOwner = players.find(pl => pl.firstNightQuest && pl.firstNightQuest.type === "ww_votes_target");
-            if (wwQuestOwner && voter.role === "werewolf" && wwQuestOwner.firstNightQuest.targetId === candidate.id) {
-              wwQuestOwner.firstNightQuest.completed = true;
-            }
-
-            voterIndex++;
-            prepareVoterTurn();
-          };
-          choicesEl.appendChild(btn);
-        });
-      }
+      players.filter(target => target.alive).forEach(target => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "secondary";
+        btn.textContent = target.name;
+        btn.onclick = () => {
+          playClickSound();
+          if (votingStage === "standard_vote" && judgeActiveThisVote && voter.role === "judge") {
+            judgeChosenTargetId = target.id;
+          }
+          recordVote(`p_${target.id}`);
+        };
+        choicesDiv.appendChild(btn);
+      });
 
       const skipBtn = document.createElement("button");
       skipBtn.type = "button";
       skipBtn.className = "secondary";
-      skipBtn.textContent = "تخطي التصويت (سكيب)";
+      skipBtn.textContent = "سكيب (عدم التصويت على أحد)";
       skipBtn.onclick = () => {
         playClickSound();
-        votes[voter.id] = "skip";
-        voterIndex++;
-        prepareVoterTurn();
+        recordVote("skip");
       };
-      choicesEl.appendChild(skipBtn);
+      choicesDiv.appendChild(skipBtn);
+    };
 
-      choicesEl.classList.remove("hidden");
-    }
+    function evaluateFirstNightQuestsAfterVoting(eliminatedPlayerId) {
+      const topEntry = Object.entries(votes)
+        .filter(([k]) => k.startsWith("p_"))
+        .sort((a, b) => b[1] - a[1])[0];
+      const topPlayerId = topEntry ? parseInt(topEntry[0].replace("p_", ""), 10) : null;
 
-    function evaluateQuestsAfterVoting(tally, maxPlayerVotes, topCandidates) {
-      if (!addons.firstNightQuest) return;
-      players.forEach(owner => {
-        const q = owner.firstNightQuest;
-        if (!q || q.completed) return;
+      players.forEach(pl => {
+        const q = pl.firstNightQuest;
+        if (!q) return;
 
-        if (dayNumber === 1) {
-          if (q.type === "std_target_two_votes" || q.type === "zombie_two_votes" || q.type === "ww_two_votes") {
-            if (q.targetId !== null && (tally[q.targetId] || 0) >= 2) {
-              q.completed = true;
-            }
-          }
-          if (q.type === "zero_votes_first") {
-            if ((tally[owner.id] || 0) === 0) {
-              q.completed = true;
-            }
-          }
-          if (q.type === "direct_top_votes") {
-            const myVote = votes[owner.id];
-            if (typeof myVote === "number" && maxPlayerVotes > 0 && topCandidates.length === 1 && topCandidates[0] === myVote) {
-              q.completed = true;
-            }
-          }
+        if (q.type === "zero_votes_first") {
+          const gotVotes = votes[`p_${pl.id}`] || 0;
+          if (gotVotes === 0) q.completed = true;
         }
-      });
-    }
 
-    function finishRevealCandidateVote() {
-      const tally = {};
-      Object.values(votes).forEach(choice => {
-        if (typeof choice === "number") {
-          tally[choice] = (tally[choice] || 0) + 1;
+        if (q.type === "direct_top_votes" && topPlayerId !== null) {
+          q.completed = true;
+        }
+
+        if ((q.type === "std_target_two_votes" || q.type === "zombie_two_votes" || q.type === "ww_two_votes") && q.targetId !== null) {
+          const tVotes = votes[`p_${q.targetId}`] || 0;
+          if (tVotes >= 2) q.completed = true;
+        }
+
+        if (q.type === "kingdom_votes_target" && kingdomExecutedId === q.targetId) {
+          q.completed = true;
         }
       });
 
-      let maxV = 0;
-      let top = [];
-      Object.entries(tally).forEach(([idStr, cnt]) => {
-        const id = parseInt(idStr, 10);
-        if (cnt > maxV) {
-          maxV = cnt;
-          top = [id];
-        } else if (cnt === maxV && cnt > 0) {
-          top.push(id);
+      const multiplierWinners = players.filter(
+        pl => pl.alive && pl.firstNightQuest && pl.firstNightQuest.completed && pl.firstNightQuest.reward === "x100_votes"
+      );
+      if (multiplierWinners.length > 0 && eliminatedPlayerId !== null) {
+        const elimObj = players.find(p => p.id === eliminatedPlayerId);
+        if (elimObj && !elimObj.alive) {
+          elimObj.alive = true;
         }
-      });
-
-      let pickedId = null;
-      if (top.length > 0) {
-        pickedId = top[Math.floor(Math.random() * top.length)];
-      } else {
-        const aliveList = players.filter(p => p.alive);
-        if (aliveList.length > 0) {
-          pickedId = aliveList[Math.floor(Math.random() * aliveList.length)].id;
+        const bestWinner = multiplierWinners[0];
+        const fallbackTarget = players.find(p => p.alive && p.id !== bestWinner.id);
+        if (fallbackTarget) {
+          fallbackTarget.alive = false;
+          return fallbackTarget;
         }
       }
-
-      const resultBox = document.getElementById("voteResultBox");
-      if (pickedId !== null) {
-        const chosenP = players.find(p => p.id === pickedId);
-        if (chosenP) {
-          chosenP.canRevealRoleTonight = true;
-          resultBox.innerHTML += `<div class="alert-box"><strong>التصويت الثاني (الكشف):</strong> تم اختيار (${chosenP.name}) وسيحصل على قدرة كشف مهنة لاعب في الليلة القادمة.</div>`;
-        }
-      }
-      finalizeEndOfDayAndWinCheck();
+      return null;
     }
 
-    function getVoteWeightForVoter(voterObj) {
-      let w = 1;
-      if (isFirstVoteEver && voterObj && voterObj.hasDoubleFirstVote) {
-        w = Math.max(w, 2);
-      }
-      if (selectedGameMode === "chaos" && voterObj && chaosState.extraVotesByPlayerId[voterObj.id]) {
-        w = Math.max(w, chaosState.extraVotesByPlayerId[voterObj.id]);
-      }
-      if (
-        voterObj &&
-        voterObj.firstNightQuest &&
-        voterObj.firstNightQuest.completed &&
-        voterObj.firstNightQuest.reward === "x100_votes"
-      ) {
-        w = Math.max(w, 100);
-      }
-      return w;
-    }
-
-    function finishVotingAndShowResult(skippedVotePhase = false) {
+    function finalizeVoting() {
       applyPhaseBackground("day");
       playPhaseMusic("day");
-      const resultBox = document.getElementById("voteResultBox");
-      resultBox.innerHTML = "";
 
-      if (skippedVotePhase) {
-        resultBox.innerHTML = `<div class="alert-box">تم تخطي مرحلة التصويت اليوم بسبب حدث في طور الفوضى.</div>`;
-        finalizeEndOfDayAndWinCheck();
+      const princeForcedKeep = players.find(pl => pl.alive && pl.role === "prince" && pl.princeForcedMafiaKeepRounds > 0);
+      if (princeForcedKeep) princeForcedKeep.princeForcedMafiaKeepRounds--;
+      const princeForcedCoup = players.find(pl => pl.alive && pl.role === "prince" && pl.princeForcedMafiaCoupRounds > 0);
+      if (princeForcedCoup) princeForcedCoup.princeForcedMafiaCoupRounds--;
+
+      if (selectedGameMode === "hacker") {
+        if (votingStage === "hacker_leader_vote") {
+          const candidateEntries = Object.entries(votes).filter(([k]) => k.startsWith("p_"));
+          if (candidateEntries.length === 0) {
+            const aliveList = players.filter(p => p.alive);
+            hackerLeaderId = aliveList[Math.floor(Math.random() * aliveList.length)].id;
+          } else {
+            candidateEntries.sort((a, b) => b[1] - a[1]);
+            hackerLeaderId = parseInt(candidateEntries[0][0].replace("p_", ""), 10);
+          }
+          beginHackerLeaderTeamSelection();
+          return;
+        }
+
+        let elimHtml = `<p class="center">لم يتم إقصاء أحد في هذا التصويت.</p>`;
+        const entries = Object.entries(votes).sort((a, b) => b[1] - a[1]);
+        if (entries.length > 0) {
+          const [topKey, topCount] = entries[0];
+          const secondCount = entries[1] ? entries[1][1] : 0;
+          if (topKey !== "skip" && topCount > secondCount) {
+            const targetId = parseInt(topKey.replace("p_", ""), 10);
+            const target = players.find(p => p.id === targetId);
+            if (target && target.alive) {
+              target.alive = false;
+              elimHtml = `<p class="center"><strong>${getEliminationTextForPlayer(target, "kill_or_vote")}</strong></p>`;
+            }
+          }
+        }
+
+        const outcomePart = hackerRevealAfterElimVote ? `${elimHtml}${hackerRoundOutcomeHtml}` : `${hackerRoundOutcomeHtml}${elimHtml}`;
+        document.getElementById("voteResultBox").innerHTML = outcomePart;
+        document.getElementById("soldierEndDayBox").innerHTML = "";
+        const winHtml = checkWinCondition();
+        renderEndButtons(winHtml);
+        showScreen("voteResult");
         return;
       }
 
       if (selectedGameMode === "kingdom") {
-        const summaryLines = [];
+        let resultHtml = "";
         if (kingdomExecutedId !== null) {
-          const execPlayer = players.find(p => p.id === kingdomExecutedId);
-          if (execPlayer && execPlayer.alive) {
-            execPlayer.alive = false;
-            summaryLines.push(`<div class="warn-box"><strong>قرار الملك:</strong> تم إعدام اللاعب (${execPlayer.name}) مباشرة.</div>`);
+          const execP = players.find(p => p.id === kingdomExecutedId);
+          if (execP && execP.alive) {
+            execP.alive = false;
+            resultHtml += `<p class="center"><strong>قرار الملك:</strong> تم إعدام (${execP.name}) بأمر الملك.</p>`;
           }
         } else {
-          summaryLines.push(`<div class="alert-box"><strong>قرار الملك:</strong> لم يعدم الملك أحداً اليوم.</div>`);
+          resultHtml += `<p class="center"><strong>قرار الملك:</strong> لم يعدم الملك أحداً اليوم.</p>`;
         }
 
-        const questExecEntry = Object.entries(votes).find(([, v]) => v && typeof v === "object" && v.mode === "quest_exec");
+        const keepVotes = votes["keep_king"] || 0;
+        const coupVotes = votes["coup_yes"] || 0;
+        const currentKing = players.find(p => p.alive && p.role === "king");
 
-        if (questExecEntry) {
-          const qTarget = players.find(p => p.id === questExecEntry[1].targetId);
-          if (qTarget && qTarget.alive) {
-            qTarget.alive = false;
-            summaryLines.push(`<div class="warn-box"><strong>إعدام مباشر (مكافأة المهمة):</strong> تم إعدام اللاعب (${qTarget.name}).</div>`);
+        if (coupVotes > keepVotes && currentKing) {
+          currentKing.alive = false;
+          resultHtml += `<div class="warn-box"><strong>انقلاب ناجح!</strong> تمت الإطاحة بالملك (${currentKing.name}).</div>`;
+          const remainingAlive = players.filter(p => p.alive);
+          if (remainingAlive.length > 0) {
+            const nextKing = remainingAlive[Math.floor(Math.random() * remainingAlive.length)];
+            nextKing.role = "king";
+            newKingNoticePlayerId = nextKing.id;
+            resultHtml += `<div class="alert-box">تم اختيار ملك جديد عشوائياً وسيصله إشعار بذلك في الليل.</div>`;
           }
         } else {
-          let keepVotes = 0;
-          let coupVotes = 0;
-          Object.entries(votes).forEach(([vidStr, v]) => {
-            const voterObj = players.find(p => p.id === parseInt(vidStr, 10));
-            const weight = getVoteWeightForVoter(voterObj);
-            if (v === "keep") keepVotes += weight;
-            if (v === "coup") coupVotes += weight;
-          });
-
-          if (coupVotes > keepVotes) {
-            const oldKing = players.find(p => p.alive && p.role === "king");
-            if (oldKing) {
-              oldKing.alive = false;
-              summaryLines.push(`<div class="warn-box"><strong>الاستفتاء:</strong> نجحت الإطاحة بالملك (${oldKing.name}) فمات.</div>`);
-            }
-            const eligibleCommoners = players.filter(p => p.alive && p.role === "commoner");
-            if (eligibleCommoners.length > 0) {
-              const chosenNextKing = eligibleCommoners[Math.floor(Math.random() * eligibleCommoners.length)];
-              chosenNextKing.role = "king";
-              newKingNoticePlayerId = chosenNextKing.id;
-              summaryLines.push(`<div class="alert-box"><strong>ملك جديد:</strong> تم اختيار لاعب جديد عشوائياً من الشعب ليكون الملك وسيصله إشعار في دوره.</div>`);
-            }
-          } else {
-            summaryLines.push(`<div class="alert-box"><strong>الاستفتاء:</strong> بقي الملك في منصبه.</div>`);
-          }
+          resultHtml += `<div class="alert-box"><strong>الاستفتاء:</strong> بقي الملك في منصبه (${keepVotes} مقابل ${coupVotes}).</div>`;
         }
 
-        isFirstVoteEver = false;
-        resultBox.innerHTML = summaryLines.join("");
-        finalizeEndOfDayAndWinCheck();
+        const bonusElim = evaluateFirstNightQuestsAfterVoting(kingdomExecutedId);
+        if (bonusElim) {
+          resultHtml += `<div class="warn-box"><strong>مكافأة مهمة (×100):</strong> تم إعدام (${bonusElim.name}).</div>`;
+        }
+
+        document.getElementById("voteResultBox").innerHTML = resultHtml;
+        document.getElementById("soldierEndDayBox").innerHTML = "";
+        const winHtml = checkWinCondition();
+        renderEndButtons(winHtml);
+        showScreen("voteResult");
         return;
       }
 
-      const rawTally = {};
-      Object.entries(votes).forEach(([vidStr, choice]) => {
-        const voterObj = players.find(p => p.id === parseInt(vidStr, 10));
-        const weight = getVoteWeightForVoter(voterObj);
-        if (choice !== "skip") {
-          rawTally[choice] = (rawTally[choice] || 0) + weight;
-        }
-      });
-
-      let rawMax = 0;
-      let rawTop = [];
-      Object.entries(rawTally).forEach(([idStr, cnt]) => {
-        const id = parseInt(idStr, 10);
-        if (cnt > rawMax) {
-          rawMax = cnt;
-          rawTop = [id];
-        } else if (cnt === rawMax && cnt > 0) {
-          rawTop.push(id);
-        }
-      });
-
-      evaluateQuestsAfterVoting(rawTally, rawMax, rawTop);
-
-      let skipCount = 0;
-      const tally = {};
-
-      Object.entries(votes).forEach(([vidStr, choice]) => {
-        const voterObj = players.find(p => p.id === parseInt(vidStr, 10));
-        const weight = getVoteWeightForVoter(voterObj);
-        if (choice === "skip") {
-          skipCount += weight;
+      if (judgeActiveThisVote && judgeChosenTargetId !== null) {
+        const chosenByJudge = players.find(p => p.id === judgeChosenTargetId && p.alive);
+        let judgeHtml = `<p class="center"><strong>حكم القاضي نُفّذ في هذا التصويت.</strong></p>`;
+        if (chosenByJudge) {
+          chosenByJudge.alive = false;
+          judgeHtml += `<p class="center"><strong>${getEliminationTextForPlayer(chosenByJudge, "kill_or_vote")}</strong></p>`;
         } else {
-          tally[choice] = (tally[choice] || 0) + weight;
+          judgeHtml += `<p class="center">لم يتم إعدام أحد.</p>`;
         }
-      });
-
-      let maxPlayerVotes = 0;
-      let topCandidates = [];
-
-      Object.entries(tally).forEach(([idStr, count]) => {
-        const id = parseInt(idStr, 10);
-        if (count > maxPlayerVotes) {
-          maxPlayerVotes = count;
-          topCandidates = [id];
-        } else if (count === maxPlayerVotes && count > 0) {
-          topCandidates.push(id);
-        }
-      });
-
-      let voteMessage = "";
-      let voteBoxClass = "alert-box";
-      let extraMartyrHtml = "";
-
-      const alliancePair = players.filter(
-        p => p.alive && p.silentAllianceUnlocked && p.silentAlliancePartnerId !== null && p.silentAllianceSecretChoiceId !== null
-      );
-      let silentEliminatedId = null;
-      if (alliancePair.length >= 2) {
-        const a1 = alliancePair[0];
-        const a2 = alliancePair.find(x => x.id === a1.silentAlliancePartnerId);
-        if (a2 && a1.silentAllianceSecretChoiceId === a2.silentAllianceSecretChoiceId) {
-          silentEliminatedId = a1.silentAllianceSecretChoiceId;
-        }
+        document.getElementById("voteResultBox").innerHTML = judgeHtml;
+        document.getElementById("soldierEndDayBox").innerHTML = "";
+        const winHtml = checkWinCondition();
+        renderEndButtons(winHtml);
+        showScreen("voteResult");
+        return;
       }
 
-      if (silentEliminatedId !== null) {
-        const sTarget = players.find(p => p.id === silentEliminatedId);
-        if (sTarget && sTarget.alive) {
-          sTarget.alive = false;
-          voteMessage = `تم إقصاء اللاعب (${sTarget.name}) بقرار تحالف سري.`;
-          voteBoxClass = "warn-box";
-        }
-      } else if (maxPlayerVotes === 0 && skipCount === 0) {
-        voteMessage = "لم يتم تسجيل أي أصوات.";
-      } else if (skipCount > maxPlayerVotes) {
-        voteMessage = "تم تأجيل التصويت ولا يموت أحد.";
-      } else if (topCandidates.length > 1 || (topCandidates.length === 1 && skipCount === maxPlayerVotes)) {
-        voteMessage = "تم تعادل التصويت ولا يموت أحد.";
+      const entries = Object.entries(votes).sort((a, b) => b[1] - a[1]);
+      let resultHtml = "";
+      let eliminatedPlayerId = null;
+
+      if (entries.length === 0) {
+        resultHtml = `<p class="center">لم يصوّت أحد، ولم يمت أي لاعب اليوم.</p>`;
       } else {
-        const topTargetId = topCandidates[0];
-        const canChaosCoup = selectedGameMode === "chaos" && Math.random() < 0.35;
-        if (canChaosCoup) {
-          const topPlayer = players.find(p => p.id === topTargetId);
-          const othersAlive = players.filter(p => p.alive && p.id !== topTargetId);
-          if (topPlayer && othersAlive.length > 0) {
-            const chosenByCoup = othersAlive[Math.floor(Math.random() * othersAlive.length)];
-            chosenByCoup.alive = false;
-            voteMessage = `حدث انقلاب في التصويت: اللاعب (${topPlayer.name}) صاحب أعلى الأصوات اختار إعدام (${chosenByCoup.name}) بدلاً عنه.`;
-            voteBoxClass = "warn-box";
-          }
+        const [topKey, topCount] = entries[0];
+        const secondCount = entries[1] ? entries[1][1] : 0;
+
+        if (topKey === "skip") {
+          resultHtml = `<p class="center">الأغلبية اختارت (سكيب)، ولم يمت أي لاعب اليوم.</p>`;
+        } else if (topCount === secondCount) {
+          resultHtml = `<p class="center">تعادل في الأصوات (${topCount} صوت لكل منهما)، ولم يمت أي لاعب اليوم.</p>`;
         } else {
-          const eliminated = players.find(p => p.id === topTargetId);
-          if (eliminated) {
-            eliminated.alive = false;
-            voteMessage =
-              selectedGameMode === "hacker"
-                ? `تم رمي اللاعب (${eliminated.name}) من فوق البرج بسبب التصويت.`
-                : selectedGameMode === "building"
-                  ? `تم رمي اللاعب (${eliminated.name}) من أعلى سطح المبنى بسبب التصويت.`
-                  : selectedGameMode === "plane"
-                    ? `تم رمي اللاعب (${eliminated.name}) من الطيارة بسبب التصويت.`
-                    : `تم طرد اللاعب (${eliminated.name}) بسبب التصويت.`;
-            voteBoxClass = "warn-box";
+          const targetId = parseInt(topKey.replace("p_", ""), 10);
+          const target = players.find(p => p.id === targetId);
+          if (target && target.alive) {
+            if (target.immuneVoteTodayByFortune) {
+              resultHtml = `<p class="center">حسب قراءة الفنجان: اللاعب (${target.name}) <strong>لا يموت في التصويت اليوم</strong>.</p>`;
+            } else {
+              target.alive = false;
+              eliminatedPlayerId = target.id;
+              resultHtml = `<p class="center"><strong>${getEliminationTextForPlayer(target, "kill_or_vote")}</strong></p>`;
 
-            if (addons.avenger && eliminated.role === "avenger") {
-              pendingAvengerDisableNextNight = true;
-            }
+              if (addons.reveal) {
+                const votersOnTarget = players.filter(v => v.alive && v.id !== target.id);
+                if (votersOnTarget.length > 0) {
+                  const chosenRevealer = votersOnTarget[Math.floor(Math.random() * votersOnTarget.length)];
+                  chosenRevealer.canRevealRoleTonight = true;
+                  resultHtml += `<div class="alert-box"><strong>إضافة الكشف:</strong> تم اختيار (${chosenRevealer.name}) من المصوّتين ليكشف مهنة لاعب في الليلة التالية.</div>`;
+                }
+              }
 
-            if (eliminated.role === "martyr") {
-              const pickedId = nightData.martyrPickById[eliminated.id];
-              if (pickedId !== undefined && pickedId !== null && votes[pickedId] === eliminated.id) {
-                const pickedTarget = players.find(pl => pl.id === pickedId);
-                if (pickedTarget && pickedTarget.alive) {
-                  pickedTarget.alive = false;
-                  extraMartyrHtml = `<div class="warn-box"><strong>الشهيدة:</strong> لأن (${pickedTarget.name}) صوّت ضد الشهيدة (${eliminated.name}) وطُردت، فقد مات (${pickedTarget.name}) معها.</div>`;
+              if (addons.avenger && target.role === "avenger") {
+                pendingAvengerDisableNextNight = true;
+                resultHtml += `<div class="warn-box"><strong>المنتقم!</strong> لأن (${target.name}) خرج بالتصويت، ستُعطّل قدرات المهن لليلة كاملة (مع بقاء المهارات والمهام).</div>`;
+              }
+
+              if (target.role === "martyr") {
+                const pickedId = nightData.martyrPickById[target.id];
+                if (pickedId !== undefined && pickedId !== null) {
+                  const pickedPerson = players.find(pl => pl.id === pickedId);
+                  if (pickedPerson && pickedPerson.alive) {
+                    const votedAgainstMartyr = (votes[`p_${target.id}`] || 0) > 0;
+                    if (votedAgainstMartyr) {
+                      pickedPerson.alive = false;
+                      resultHtml += `<div class="warn-box">لأن (${target.name}) الشهيدة طُردت بالتصويت، فقد مات معها (${pickedPerson.name}).</div>`;
+                    }
+                  }
                 }
               }
             }
@@ -5169,182 +5774,146 @@
         }
       }
 
-      isFirstVoteEver = false;
+      players.forEach(pl => {
+        if (pl.alive && pl.doomedVoteTodayByFortune && !pl.immuneVoteTodayByFortune) {
+          pl.alive = false;
+          resultHtml += `<div class="warn-box">حسب قراءة الفنجان: مات اللاعب (${pl.name}) في التصويت اليوم.</div>`;
+        }
+      });
 
-      if (selectedGameMode === "hacker" && !hackerRevealAfterElimVote && hackerRoundOutcomeHtml) {
-        resultBox.innerHTML = `<div class="alert-box"><strong>جاري تحميل بيانات التصويت...</strong></div>`;
-        showScreen("voteResult");
-        setTimeout(() => {
-          resultBox.innerHTML = `<div class="${voteBoxClass}"><strong>نتيجة التصويت:</strong> ${voteMessage}</div>${hackerRoundOutcomeHtml}${extraMartyrHtml}`;
-          finalizeEndOfDayAndWinCheck();
-        }, 1200);
-        return;
+      const bonusElim = evaluateFirstNightQuestsAfterVoting(eliminatedPlayerId);
+      if (bonusElim) {
+        resultHtml += `<div class="warn-box"><strong>مكافأة مهمة (×100):</strong> تم إعدام (${bonusElim.name}).</div>`;
       }
 
-      const prefixHtml = selectedGameMode === "hacker" && hackerRoundOutcomeHtml ? hackerRoundOutcomeHtml : "";
-      resultBox.innerHTML = `${prefixHtml}<div class="${voteBoxClass}"><strong>نتيجة التصويت:</strong> ${voteMessage}</div>${extraMartyrHtml}`;
+      document.getElementById("voteResultBox").innerHTML = resultHtml;
 
-      if (addons.reveal && dayNumber === 1 && selectedGameMode !== "hacker") {
-        showScreen("discussion");
-        document.getElementById("votingSection").classList.remove("hidden");
-        startRevealCandidateVoteStage();
-        return;
-      }
-
-      finalizeEndOfDayAndWinCheck();
-    }
-
-    function finalizeEndOfDayAndWinCheck() {
-      const soldierEndDayBox = document.getElementById("soldierEndDayBox");
-      soldierEndDayBox.innerHTML = "";
-
-      const delayedSoldier = players.find(
-        p => p.role === "soldier" && p.alive && p.soldierShotNight !== null && p.soldierShotNight < dayNumber
+      const soldierEndBox = document.getElementById("soldierEndDayBox");
+      soldierEndBox.innerHTML = "";
+      const delayedSoldiers = players.filter(
+        p => p.alive && p.role === "soldier" && p.soldierShotNight !== null && p.soldierShotNight < dayNumber
       );
+      delayedSoldiers.forEach(s => {
+        s.alive = false;
+        s.soldierDiedEndOfDay = true;
+        const div = document.createElement("div");
+        div.className = "warn-box";
+        div.innerHTML = `انتهت مقاومة الجندي (${s.name}) بنهاية اليوم ومات متأثراً بإصابته.`;
+        soldierEndBox.appendChild(div);
+      });
 
-      if (delayedSoldier) {
-        delayedSoldier.alive = false;
-        delayedSoldier.soldierDiedEndOfDay = true;
-        soldierEndDayBox.innerHTML = `
-          <div class="warn-box">
-            <strong>نهاية اليوم:</strong> لم يستطع اللاعب (${delayedSoldier.name}) الذي هو <strong>الجندي</strong> مقاومة الرصاص أكثر فمات.
-          </div>
-        `;
-      }
-
+      isFirstVoteEver = false;
       handOffZombieInfectionIfLeaderDied();
       checkCitizenTraitorActivation();
 
+      const winHtml = checkWinCondition();
+      renderEndButtons(winHtml);
+      showScreen("voteResult");
+    }
+
+    function renderEndButtons(winHtml) {
       const gameOverBox = document.getElementById("gameOverBox");
-      gameOverBox.innerHTML = "";
       const nextNightBtn = document.getElementById("nextNightBtn");
-      const restartBtn = document.getElementById("fullRestartBtn");
+      const fullRestartBtn = document.getElementById("fullRestartBtn");
 
-      const aliveWWCount = players.filter(p => p.alive && p.role === "werewolf").length;
-      const aliveVillagersCount = players.filter(p => p.alive && p.role === "villager").length;
-      const aliveZombieCount = players.filter(p => p.alive && isZombieTeamMember(p)).length;
-      const aliveMafiaCount = getAliveMafia().length;
-      const aliveCitizensCount = players.filter(
-        p => p.alive && !isZombieTeamMember(p) && !isMafiaTeamMember(p) && p.role !== "werewolf" && p.role !== "villager"
-      ).length;
+      if (winHtml) {
+        gameOverBox.innerHTML = winHtml;
+        nextNightBtn.classList.add("hidden");
+        fullRestartBtn.classList.remove("hidden");
+      } else {
+        gameOverBox.innerHTML = "";
+        nextNightBtn.classList.remove("hidden");
+        fullRestartBtn.classList.add("hidden");
+      }
+    }
 
-      let gameEnded = false;
-
+    function checkWinCondition() {
       if (selectedGameMode === "hacker") {
         const aliveHackers = players.filter(p => p.alive && p.role === "hacker").length;
-        const aliveEngAndIns = players.filter(
-          p => p.alive && (p.role === "cyber_engineer" || p.role === "cyber_inspector")
-        ).length;
+        const aliveDefenders = players.filter(p => p.alive && p.role !== "hacker").length;
 
-        if (hackerSabotageCount >= hackerRequiredOps) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">اكتملت عمليات الإفساد المطلوبة (${hackerSabotageCount} من ${hackerRequiredOps}) وفاز <strong>فريق الهكر</strong>.</p></div>`;
-        } else if (hackerRepairCount >= hackerRequiredOps) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">تم إصلاح المنظومة بالكامل (${hackerRepairCount} من ${hackerRequiredOps}) وفاز <strong>فريق المهندسين والمحققة</strong>.</p></div>`;
-        } else if (aliveHackers === 0) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">تم استبعاد جميع الهكر وفاز <strong>فريق المهندسين والمحققة</strong>.</p></div>`;
-        } else if (aliveHackers > 0 && aliveHackers >= aliveEngAndIns) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">تساوى عدد الهكر مع المهندسين والمحققة أو تجاوزوهم ففاز <strong>فريق الهكر</strong>.</p></div>`;
+        if (hackerSabotageCount >= hackerRequiredOps || (aliveHackers > 0 && aliveHackers >= aliveDefenders)) {
+          return `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز <strong>فريق الهكر</strong> بإفساد المنظومة.</p></div>`;
         }
-      } else if (selectedGameMode === "plane") {
-        const pilotEndHtml = checkInstantPlanePilotDeathGameOver();
-        if (pilotEndHtml) {
-          gameEnded = true;
-          gameOverBox.innerHTML = pilotEndHtml;
-        } else {
-          const alivePlaneMafia = players.filter(p => p.alive && p.role === "mafia").length;
-          const alivePlaneGood = players.filter(p => p.alive && p.role !== "mafia" && p.role !== "pilot").length;
-          if (alivePlaneMafia === 0) {
-            gameEnded = true;
-            gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز ركاب الطيارة والمواطنون.</p></div>`;
-          } else if (alivePlaneMafia >= alivePlaneGood) {
-            gameEnded = true;
-            gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">سيطرت المافيا وفازت.</p></div>`;
+        if (hackerRepairCount >= hackerRequiredOps || aliveHackers === 0) {
+          return `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز <strong>فريق المنظومة والأمن السيبراني</strong>.</p></div>`;
+        }
+        return null;
+      }
+
+      if (selectedGameMode === "plane") {
+        const pilotObj = players.find(p => p.role === "pilot");
+        if (pilotObj && !pilotObj.alive) {
+          const holder = planePilotHelmetHolderId !== null
+            ? players.find(p => p.id === planePilotHelmetHolderId)
+            : null;
+          if (holder && holder.role === "mafia") {
+            return `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">مات الطيار، وصاحب مقعد المظلة (${holder.name}) مافيا، ففاز <strong>فريق المافيا</strong>.</p></div>`;
           }
-        }
-      } else if (selectedGameMode === "building") {
-        if (aliveMafiaCount === 0) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز سكان المبنى والمواطنون بعد القضاء على المافيا وخائن السكان.</p></div>`;
-        } else if (aliveMafiaCount >= aliveCitizensCount) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">سيطرت المافيا وفازت بالجولة.</p></div>`;
-        }
-      } else if (selectedGameMode === "kingdom") {
-        if (aliveMafiaCount === 0) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز المواطنون ومستشارو الملك والملك والشعب بعد القضاء على المافيا.</p></div>`;
-        } else if (aliveMafiaCount >= aliveCitizensCount) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">سيطرت المافيا وفازت بالجولة.</p></div>`;
-        }
-      } else if (selectedGameMode === "werewolf") {
-        if (aliveWWCount === 0) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز القرويون بعد القضاء على جميع المستذئبين.</p></div>`;
-        } else if (aliveWWCount >= aliveVillagersCount) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">وصل عدد المستذئبين إلى عدد القرويين أو تجاوزه ففاز المستذئبون.</p></div>`;
-        }
-      } else if (selectedGameMode === "zombie") {
-        if (aliveZombieCount === 0) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز المدنيون ومحللة الدم بعد القضاء على الزومبي.</p></div>`;
-        } else if (aliveZombieCount >= aliveCitizensCount) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">وصل عدد الزومبي إلى عدد المدنيين أو تجاوزه ففاز فريق الزومبي.</p></div>`;
-        }
-      } else {
-        const zombieWonByMafiaClear = (aliveMafiaCount === 0 && aliveZombieCount >= aliveCitizensCount && aliveZombieCount > 0);
-        if (zombieWonByMafiaClear) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">مات كل المافيا وكان عدد الزومبي مساوياً لعدد المواطنين أو أكثر ففاز فريق الزومبي.</p></div>`;
-        } else if (aliveMafiaCount === 0 && aliveZombieCount === 0) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز المواطنون.</p></div>`;
-        } else if (aliveZombieCount >= aliveCitizensCount && aliveZombieCount > 0) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">وصل عدد الزومبي إلى عدد المواطنين أو تجاوزه ففاز فريق الزومبي.</p></div>`;
-        } else if (aliveMafiaCount >= aliveCitizensCount && aliveMafiaCount > 0) {
-          gameEnded = true;
-          gameOverBox.innerHTML = `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">سيطرت المافيا وفازت بالجولة.</p></div>`;
+          return `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">مات الطيار، وصاحب مقعد المظلة مواطن، ففاز <strong>فريق المواطنين</strong>.</p></div>`;
         }
       }
 
-      if (gameEnded) {
-        nextNightBtn.classList.add("hidden");
-        restartBtn.classList.remove("hidden");
-      } else {
-        if (selectedGameMode === "chaos" && chaosState.repeatVoteNext) {
-          chaosState.repeatVoteNext = false;
-          nextNightBtn.textContent = "إجراء التصويت الثاني (حدث فوضى)";
-        } else if (selectedGameMode === "chaos" && chaosState.repeatDayNext) {
-          chaosState.repeatDayNext = false;
-          nextNightBtn.textContent = "بدء نهار إضافي (حدث فوضى)";
-        } else {
-          nextNightBtn.textContent = "بدء الليلة التالية";
+      const alive = players.filter(p => p.alive);
+      const aliveMafia = alive.filter(p => isMafiaTeamMember(p)).length;
+      const aliveWerewolves = alive.filter(p => p.role === "werewolf").length;
+      const aliveZombies = alive.filter(p => isZombieTeamMember(p)).length;
+      const aliveCitizens = alive.filter(p => !isMafiaTeamMember(p) && !isZombieTeamMember(p) && p.role !== "werewolf").length;
+
+      if (selectedGameMode === "werewolf") {
+        if (aliveWerewolves === 0) {
+          return `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز <strong>فريق القرويين</strong> بعد القضاء على المستذئب.</p></div>`;
         }
-        nextNightBtn.classList.remove("hidden");
-        restartBtn.classList.add("hidden");
+        if (aliveWerewolves >= aliveCitizens) {
+          return `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز <strong>المستذئب</strong> بعد أن تساوى أو تفوق عدده.</p></div>`;
+        }
+        return null;
       }
 
-      showScreen("voteResult");
+      if (selectedGameMode === "zombie") {
+        if (aliveZombies === 0) {
+          return `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز <strong>فريق المدنيين</strong> بعد القضاء على الزومبي.</p></div>`;
+        }
+        if (aliveZombies >= aliveCitizens) {
+          return `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز <strong>فريق الزومبي</strong> بعد أن تساوى أو تفوق عددهم.</p></div>`;
+        }
+        return null;
+      }
+
+      if (aliveZombies > 0 && aliveZombies >= (aliveCitizens + aliveMafia)) {
+        return `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز <strong>فريق الزومبي</strong> بعد أن أصبح عددهم مساوياً أو أكبر من البقية.</p></div>`;
+      }
+
+      if (aliveMafia === 0 && aliveZombies === 0) {
+        return `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز <strong>فريق المواطنين</strong> بعد القضاء على المافيا.</p></div>`;
+      }
+
+      if (aliveMafia > 0 && aliveMafia >= aliveCitizens && aliveZombies === 0) {
+        return `<div class="box"><h3>انتهت اللعبة!</h3><p class="center">فاز <strong>فريق المافيا</strong> بعد أن تساوى أو تفوق عددهم.</p></div>`;
+      }
+
+      return null;
     }
 
     document.getElementById("nextNightBtn").onclick = () => {
       playClickSound();
-      if (selectedGameMode === "chaos" && chaosState.repeatVoteNext) {
-        chaosState.repeatVoteNext = false;
-        beginVotingProcess();
-        return;
-      }
-      if (selectedGameMode === "chaos" && chaosState.repeatDayNext) {
-        chaosState.repeatDayNext = false;
-        startDiscussionPhase(false);
-        return;
+      if (selectedGameMode === "chaos") {
+        if (chaosState.repeatVoteNext) {
+          chaosState.repeatVoteNext = false;
+          beginVotingPhase();
+          return;
+        }
+        if (chaosState.repeatDayNext) {
+          chaosState.repeatDayNext = false;
+          dayNumber++;
+          startDiscussionPhase(false);
+          return;
+        }
+        if (chaosState.repeatNightNext) {
+          chaosState.repeatNightNext = false;
+          startNight();
+          return;
+        }
       }
       dayNumber++;
       startNight();
@@ -5372,13 +5941,6 @@
     updateMusicUI();
     applyPhaseBackground("start");
     playPhaseMusic("start");
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
-    }
   </script>
 </body>
 </html>
- 
